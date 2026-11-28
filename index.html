@@ -1,0 +1,3242 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BloomNow — Đặt Hoa Tươi, Bánh Ra Lò Theo Mẻ &amp; Quà Thủ Công Gần Bạn</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500;1,600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Be Vietnam Pro"', 'system-ui', '-apple-system', 'sans-serif'],
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
+          },
+          colors: {
+            bn: {
+              bg: '#FAF7F2',
+              cream: '#F4EFE6',
+              surface: '#FFFFFF',
+              border: '#E8E0D5',
+              primary: '#C84B31',
+              primaryHover: '#AD3B23',
+              primarySoft: '#FCF0EC',
+              green: '#234E38',
+              greenSoft: '#E9F3ED',
+              amber: '#B86B14',
+              amberSoft: '#FEF4E2',
+              ink: '#231F1D',
+              muted: '#6E655F',
+            }
+          },
+          boxShadow: {
+            'soft': '0 8px 28px -8px rgba(35, 31, 29, 0.06), 0 2px 6px -1px rgba(35, 31, 29, 0.03)',
+            'card-hover': '0 20px 38px -14px rgba(35, 31, 29, 0.13), 0 4px 12px -2px rgba(35, 31, 29, 0.05)',
+            'float': '0 18px 42px -10px rgba(35, 31, 29, 0.22)',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    html, body {
+      font-family: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+      background-color: #FAF7F2;
+      color: #231F1D;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .line-clamp-2 {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #FAF7F2; }
+    ::-webkit-scrollbar-thumb { background: #D8CFC2; border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #C2B6A6; }
+
+    /* Ken Burns close-up video motion */
+    @keyframes closeUpPan {
+      0%   { transform: scale(1.06) translate(0%, 0%); }
+      35%  { transform: scale(1.24) translate(-4%, -3%); }
+      70%  { transform: scale(1.28) translate(4%, 2%); }
+      100% { transform: scale(1.12) translate(0%, -1%); }
+    }
+    .video-playing {
+      animation: closeUpPan 12s ease-in-out infinite;
+    }
+    .video-paused {
+      animation: closeUpPan 12s ease-in-out infinite;
+      animation-play-state: paused;
+    }
+
+    /* Subtle pulse for live indicators */
+    @keyframes softPulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(1.35); }
+    }
+    .live-dot {
+      animation: softPulse 2.2s ease-in-out infinite;
+    }
+
+    /* Modal subtle entrance */
+    @keyframes modalRise {
+      from { opacity: 0; transform: translateY(10px) scale(0.985); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .modal-panel {
+      animation: modalRise 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* Warm editorial mesh background for hero */
+    .hero-atelier-bg {
+      background-color: #FAF7F2;
+      background-image:
+        radial-gradient(at 12% 15%, rgba(200, 75, 49, 0.08) 0px, transparent 52%),
+        radial-gradient(at 88% 20%, rgba(35, 78, 56, 0.08) 0px, transparent 50%),
+        radial-gradient(at 55% 90%, rgba(217, 119, 6, 0.06) 0px, transparent 55%);
+    }
+  </style>
+</head>
+<body class="bg-[#FAF7F2] text-[#231F1D] selection:bg-[#FCF0EC] selection:text-[#C84B31]">
+
+  <!-- ==================== TOP ARTISAN ANNOUNCEMENT BAR ==================== -->
+  <div class="bg-[#231F1D] text-[#F4EFE6] text-[11px] py-1.5 px-4 border-b border-white/10 hidden sm:block">
+    <div class="max-w-7xl mx-auto flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <span class="inline-flex items-center gap-1.5 font-medium text-[#A7E3C1]">
+          <span class="w-1.5 h-1.5 rounded-full bg-[#4ADE80] live-dot"></span>
+          Tồn kho thời gian thực theo từng mẻ bánh &amp; bó hoa
+        </span>
+        <span class="text-white/25">|</span>
+        <span class="text-[#D8CFC2]">100% ảnh chụp thật tại tiệm • Khóa mẫu độc bản 10 phút khi thanh toán</span>
+      </div>
+      <div class="flex items-center gap-3 text-[#D8CFC2]">
+        <span>Áp mã <strong class="text-[#FCD34D] font-mono">CUOINGAY20</strong> giảm 20% cuối ngày</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 1. STICKY GLASS HEADER & LOCATION SELECTOR ==================== -->
+  <header class="sticky top-0 z-40 bg-[#FAF7F2]/90 backdrop-blur-xl border-b border-[#E8E0D5]/90 transition-all">
+    <div class="max-w-7xl mx-auto px-3.5 sm:px-6">
+      <div class="h-[70px] flex items-center justify-between gap-2.5 sm:gap-4">
+
+        <!-- Brand + Near Me Location Dropdown -->
+        <div class="flex items-center gap-2.5 sm:gap-4 min-w-0">
+          <a href="#" onclick="resetAllFilters(); return false;" class="group flex items-center gap-2.5 shrink-0">
+            <span class="w-10 h-10 rounded-2xl bg-gradient-to-br from-[#C84B31] to-[#9E331D] text-white flex items-center justify-center shadow-md shadow-[#C84B31]/20 group-hover:scale-105 transition-transform">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 21V11m0 0C12 6.5 8.5 3.5 4 3.5c0 4.5 3 7.5 8 7.5Zm0 0c0-4.5 3.5-7.5 8-7.5 0 4.5-3 7.5-8 7.5Z"/>
+              </svg>
+            </span>
+            <div class="leading-none">
+              <div class="text-lg sm:text-xl font-serif font-bold tracking-tight text-[#231F1D]">
+                Bloom<span class="text-[#C84B31] italic">Now</span>
+              </div>
+              <div class="text-[10px] font-medium tracking-wide uppercase text-[#6E655F] mt-0.5 hidden sm:block">Atelier Hoa &amp; Bánh</div>
+            </div>
+          </a>
+
+          <!-- Location Selector Pill -->
+          <div class="relative min-w-0">
+            <button id="locTriggerBtn" onclick="toggleLocationPopover()" class="group flex items-center gap-2 py-1.5 px-3 rounded-full bg-white hover:bg-[#FCF0EC]/60 border border-[#E8E0D5] hover:border-[#C84B31]/40 shadow-sm transition-all text-left max-w-[175px] sm:max-w-[255px]">
+              <span class="w-6 h-6 rounded-full bg-[#FCF0EC] text-[#C84B31] flex items-center justify-center shrink-0">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"/>
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z"/>
+                </svg>
+              </span>
+              <div class="min-w-0 leading-tight pr-0.5">
+                <div class="text-[10px] font-medium text-[#6E655F] hidden sm:block">Giao đến gần bạn</div>
+                <div class="text-xs font-bold text-[#231F1D] flex items-center gap-1 truncate">
+                  <span id="headerLocationText" class="truncate">Bình Thạnh • 218 Điện Biên Phủ</span>
+                  <svg class="w-3.5 h-3.5 text-[#6E655F] group-hover:text-[#C84B31] shrink-0 transition-colors" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5"/></svg>
+                </div>
+              </div>
+            </button>
+
+            <!-- Location Popover (District dropdown + Editable Street Address) -->
+            <div id="locationPopover" class="hidden absolute left-0 mt-2.5 w-72 sm:w-80 bg-white border border-[#E8E0D5] rounded-2xl shadow-float p-4 z-50 space-y-3.5 modal-panel">
+              <div class="flex items-center justify-between pb-2 border-b border-[#F4EFE6]">
+                <div class="flex items-center gap-2">
+                  <span class="w-2 h-2 rounded-full bg-[#C84B31]"></span>
+                  <span class="text-xs font-bold text-[#231F1D]">Vị trí nhận hàng (TP.HCM)</span>
+                </div>
+                <button onclick="toggleLocationPopover(false)" class="p-1 rounded-lg text-[#6E655F] hover:text-[#231F1D] hover:bg-[#FAF7F2]">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12"/></svg>
+                </button>
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-[#6E655F] mb-1.5">Quận / Thành phố</label>
+                <select id="districtSelect" onchange="applyLocationChange()" class="w-full px-3.5 py-2.5 text-xs font-semibold bg-[#FAF7F2] border border-[#E8E0D5] rounded-xl focus:outline-none focus:border-[#C84B31] focus:bg-white transition-colors">
+                  <option value="binh-thanh">Quận Bình Thạnh</option>
+                  <option value="quan-1">Quận 1</option>
+                  <option value="quan-3">Quận 3</option>
+                  <option value="phu-nhuan">Quận Phú Nhuận</option>
+                  <option value="thu-duc">TP. Thủ Đức</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-[#6E655F] mb-1.5">Địa chỉ chi tiết (số nhà, tên đường)</label>
+                <input id="streetAddressInput" type="text" value="218 Điện Biên Phủ, P.17" placeholder="Nhập địa chỉ nhận hàng..." class="w-full px-3.5 py-2.5 text-xs bg-[#FAF7F2] border border-[#E8E0D5] rounded-xl focus:outline-none focus:border-[#C84B31] focus:bg-white transition-colors" />
+              </div>
+              <button onclick="applyLocationChange(true)" class="w-full py-2.5 text-xs font-bold text-white bg-[#C84B31] hover:bg-[#AD3B23] rounded-xl shadow-sm shadow-[#C84B31]/25 transition-all">
+                Cập nhật khoảng cách &amp; ETA
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Search Bar (Desktop) -->
+        <div class="hidden lg:block flex-1 max-w-md relative">
+          <svg class="w-4 h-4 text-[#6E655F] absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="11" cy="11" r="8"/><path stroke-linecap="round" d="m21 21-4.3-4.3"/>
+          </svg>
+          <input
+            id="desktopSearch"
+            type="text"
+            placeholder="Tìm croissant, tulip, mã SKU (BN-BK01) hoặc tên tiệm..."
+            oninput="handleSearch(this.value)"
+            class="w-full pl-10 pr-9 py-2.5 text-xs sm:text-[13px] bg-white border border-[#E8E0D5] rounded-full shadow-sm placeholder:text-[#9A9088] focus:outline-none focus:border-[#C84B31] focus:ring-4 focus:ring-[#C84B31]/10 transition-all"
+          />
+          <button id="clearSearchBtn" onclick="handleSearch('')" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-[#6E655F] hover:text-[#231F1D] p-1 rounded-full hover:bg-[#FAF7F2]">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12"/></svg>
+          </button>
+        </div>
+
+        <!-- Right Navigation Actions -->
+        <div class="flex items-center gap-2 shrink-0">
+          <!-- Order Tracker Button -->
+          <button onclick="openOrderTrackerModal()" class="inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-2 text-xs font-semibold text-[#231F1D] bg-white hover:bg-[#E9F3ED] border border-[#E8E0D5] hover:border-[#234E38]/30 rounded-full shadow-sm transition-all">
+            <svg class="w-4 h-4 text-[#234E38]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 18.75a1.5 1.5 0 0 1-3 0m3 0a1.5 1.5 0 0 0-3 0m3 0h6m-9 0H3.375a1.125 1.125 0 0 1-1.125-1.125V14.25m17.25 4.5a1.5 1.5 0 0 1-3 0m3 0a1.5 1.5 0 0 0-3 0m3 0h1.125c.621 0 1.129-.504 1.09-1.124a17.902 17.902 0 0 0-3.213-9.193 2.056 2.056 0 0 0-1.58-.86H14.25M16.5 18.75h-2.25m0-11.177v-.958c0-.568-.422-1.048-.987-1.106a48.554 48.554 0 0 0-10.026 0 1.106 1.106 0 0 0-.987 1.106v7.635m12-6.677v6.677m0 4.5v-4.5m0 0h-12"/>
+            </svg>
+            <span class="hidden sm:inline">Theo dõi đơn</span>
+            <span id="trackerCountBadge" class="inline-flex items-center justify-center min-w-[18px] h-[18px] px-1 text-[10px] font-bold bg-[#234E38] text-white rounded-full tabular-nums">0</span>
+          </button>
+
+          <!-- Phase 2 Partner & B2B Button -->
+          <button onclick="openPhase2Modal('seller')" class="hidden md:inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-[#6E655F] hover:text-[#231F1D] bg-white/70 hover:bg-white border border-[#E8E0D5] rounded-full transition-all">
+            <svg class="w-4 h-4 text-[#C84B31]" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 21v-7.5a.75.75 0 0 1 .75-.75h3a.75.75 0 0 1 .75.75V21m-4.5 0H2.36m11.14 0H18m0 0h3.64m-1.39 0V9.349M3.75 21V9.349m0 0a3.001 3.001 0 0 0 3.75-.615A2.993 2.993 0 0 0 9.75 9.75c.896 0 1.7-.393 2.25-1.016a2.993 2.993 0 0 0 2.25 1.016c.896 0 1.7-.393 2.25-1.015a3.001 3.001 0 0 0 3.75.614m-16.5 0a3.004 3.004 0 0 1-.621-4.72l1.189-1.19A1.5 1.5 0 0 1 5.378 3h13.243a1.5 1.5 0 0 1 1.06.44l1.19 1.189a3 3 0 0 1-.621 4.72M6.75 18h3.75a.75.75 0 0 0 .75-.75V13.5a.75.75 0 0 0-.75-.75H6.75a.75.75 0 0 0-.75.75v3.75c0 .414.336.75.75.75Z"/>
+            </svg>
+            <span>Đối tác &amp; B2B</span>
+          </button>
+
+          <!-- Cart Button -->
+          <button onclick="openCartDrawer()" class="inline-flex items-center gap-2 px-3.5 sm:px-4 py-2 text-xs font-bold text-white bg-[#231F1D] hover:bg-[#3A3330] rounded-full shadow-md shadow-[#231F1D]/15 transition-all active:scale-95">
+            <svg class="w-4 h-4 text-[#F8C6B9]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5V6a3.75 3.75 0 1 0-7.5 0v4.5m11.356-1.993 1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 0 1-1.12-1.243l1.264-12A1.125 1.125 0 0 1 5.513 7.5h12.974c.576 0 1.059.435 1.119 1.007Z"/>
+            </svg>
+            <span class="hidden sm:inline">Giỏ hàng</span>
+            <span id="cartCountBadge" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 text-[11px] font-bold bg-[#C84B31] text-white rounded-full tabular-nums">0</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Search & Quick B2B Row -->
+      <div class="lg:hidden pb-3 flex items-center gap-2">
+        <div class="relative flex-1">
+          <svg class="w-4 h-4 text-[#6E655F] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="11" cy="11" r="8"/><path stroke-linecap="round" d="m21 21-4.3-4.3"/>
+          </svg>
+          <input
+            id="mobileSearch"
+            type="text"
+            placeholder="Tìm bánh, hoa, mã SKU hoặc tên tiệm..."
+            oninput="handleSearch(this.value)"
+            class="w-full pl-9 pr-3 py-2 text-xs bg-white border border-[#E8E0D5] rounded-full focus:outline-none focus:border-[#C84B31]"
+          />
+        </div>
+        <button onclick="openPhase2Modal('seller')" class="md:hidden shrink-0 px-3.5 py-2 text-xs font-semibold text-[#231F1D] bg-white border border-[#E8E0D5] rounded-full">Đối tác/B2B</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== 2. EDITORIAL ATELIER HERO & PARTNER STRIP ==================== -->
+  <section class="hero-atelier-bg border-b border-[#E8E0D5] relative overflow-hidden">
+    <!-- Decorative botanical line art watermark -->
+    <svg class="hidden lg:block absolute -right-10 -top-8 w-80 h-80 text-[#C84B31]/[0.05] pointer-events-none" viewBox="0 0 200 200" fill="currentColor">
+      <path d="M100 15C118 48 152 62 185 65C152 82 135 115 135 152C112 125 88 125 65 152C65 115 48 82 15 65C48 62 82 48 100 15Z"/>
+    </svg>
+
+    <div class="max-w-7xl mx-auto px-3.5 sm:px-6 py-6 sm:py-8 relative">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+        <div class="space-y-3 max-w-2xl">
+          <div class="flex flex-wrap items-center gap-2 text-xs">
+            <span class="inline-flex items-center gap-2 font-semibold text-[#234E38] bg-[#E9F3ED] border border-[#234E38]/15 px-3 py-1 rounded-full shadow-sm">
+              <span class="w-2 h-2 rounded-full bg-[#234E38] live-dot"></span>
+              Bảng tin “Vừa Ra Lò” quanh <strong id="stripDistrictName" class="underline decoration-[#234E38]/40 underline-offset-2">Quận Bình Thạnh</strong>
+            </span>
+            <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-[#6E655F] bg-white/80 border border-[#E8E0D5] px-2.5 py-1 rounded-full">
+              4 tiệm thủ công đang mở mẻ mới
+            </span>
+          </div>
+
+          <h1 class="text-2xl sm:text-3xl lg:text-[34px] font-serif font-bold text-[#231F1D] leading-[1.2] tracking-tight">
+            Bánh nóng ra lò &amp; hoa tươi vừa cắm,<br class="hidden sm:inline" />
+            <span class="italic font-medium text-[#C84B31]">giao hỏa tốc 15–60 phút</span> từ tiệm sát bên bạn.
+          </h1>
+
+          <div class="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-[#6E655F] pt-0.5">
+            <span class="inline-flex items-center gap-1.5">
+              <svg class="w-4 h-4 text-[#234E38]" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5"/></svg>
+              Ảnh chụp thật tại quầy 100%
+            </span>
+            <span class="inline-flex items-center gap-1.5">
+              <svg class="w-4 h-4 text-[#234E38]" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5"/></svg>
+              Giá niêm yết công khai, không cần chờ inbox
+            </span>
+            <span class="inline-flex items-center gap-1.5">
+              <svg class="w-4 h-4 text-[#234E38]" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5"/></svg>
+              Tự ẩn ngay khi hết mẻ
+            </span>
+          </div>
+        </div>
+
+        <!-- Quick Partner Shop Cards (Click opens Store Profile Modal) -->
+        <div class="lg:max-w-md w-full space-y-2">
+          <div class="flex items-center justify-between text-[11px] font-semibold uppercase tracking-wider text-[#6E655F]">
+            <span>Tiệm đối tác gần bạn nhất</span>
+            <span class="text-[#234E38] normal-case font-medium">Chạm để xem hồ sơ tiệm →</span>
+          </div>
+          <div id="quickShopsRow" class="flex items-center gap-2.5 overflow-x-auto no-scrollbar pb-1"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 3. MAIN MARKETPLACE FEED ==================== -->
+  <main class="max-w-7xl mx-auto px-3.5 sm:px-6 py-6 pb-28 lg:pb-16 space-y-5">
+
+    <!-- CATEGORY PILLS WITH ARTISANAL ICONS -->
+    <div class="flex items-center gap-2 overflow-x-auto no-scrollbar py-0.5">
+      <button onclick="setCategory('all')" data-cat="all" class="cat-pill shrink-0 inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full text-xs font-bold bg-[#231F1D] text-white shadow-sm transition-all">
+        <span>✦ Tất cả mẻ mới</span>
+      </button>
+      <button onclick="setCategory('banh-me')" data-cat="banh-me" class="cat-pill shrink-0 inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full text-xs font-semibold bg-white text-[#231F1D] border border-[#E8E0D5] hover:border-[#C84B31]/50 hover:bg-[#FCF0EC]/40 transition-all">
+        <span>🥐 Bánh ra lò theo mẻ</span>
+      </button>
+      <button onclick="setCategory('hoa-mini')" data-cat="hoa-mini" class="cat-pill shrink-0 inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full text-xs font-semibold bg-white text-[#231F1D] border border-[#E8E0D5] hover:border-[#C84B31]/50 hover:bg-[#FCF0EC]/40 transition-all">
+        <span>🌷 Hoa mini để bàn</span>
+      </button>
+      <button onclick="setCategory('do-uong')" data-cat="do-uong" class="cat-pill shrink-0 inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full text-xs font-semibold bg-white text-[#231F1D] border border-[#E8E0D5] hover:border-[#C84B31]/50 hover:bg-[#FCF0EC]/40 transition-all">
+        <span>🍊 Đồ uống thủ công</span>
+      </button>
+      <button onclick="setCategory('banh-kem')" data-cat="banh-kem" class="cat-pill shrink-0 inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full text-xs font-semibold bg-white text-[#231F1D] border border-[#E8E0D5] hover:border-[#C84B31]/50 hover:bg-[#FCF0EC]/40 transition-all">
+        <span>🎂 Bánh kem thiết kế</span>
+      </button>
+      <button onclick="setCategory('hoa-nghe-thuat')" data-cat="hoa-nghe-thuat" class="cat-pill shrink-0 inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full text-xs font-semibold bg-white text-[#231F1D] border border-[#E8E0D5] hover:border-[#C84B31]/50 hover:bg-[#FCF0EC]/40 transition-all">
+        <span>💐 Hoa nghệ thuật</span>
+      </button>
+      <button onclick="setCategory('uu-dai')" data-cat="uu-dai" class="cat-pill shrink-0 inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full text-xs font-bold bg-[#FEF4E2] text-[#B86B14] border border-[#F3D299] hover:bg-[#FDE9C4] transition-all">
+        <span>🏷️ Ưu đãi cuối ngày</span>
+      </button>
+    </div>
+
+    <!-- UNIFIED FILTER DOCK: HOURLY FEED TABS + DISTANCE RADIUS + SORT PANEL -->
+    <div class="bg-white border border-[#E8E0D5] rounded-2xl p-4 shadow-soft space-y-3.5">
+      <!-- Hourly Batch Filter Tabs -->
+      <div class="flex items-center gap-2 overflow-x-auto no-scrollbar">
+        <span class="text-[11px] font-bold uppercase tracking-wider text-[#6E655F] shrink-0 inline-flex items-center gap-1.5 mr-1">
+          <span class="w-6 h-6 rounded-full bg-[#E9F3ED] text-[#234E38] inline-flex items-center justify-center">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" d="M12 7v5l3 2"/></svg>
+          </span>
+          Khung giờ:
+        </span>
+        <button onclick="setSlot('all')" data-slot="all" class="slot-pill shrink-0 px-3 py-1.5 rounded-full text-xs font-bold bg-[#E9F3ED] text-[#234E38] border border-[#234E38]/25 transition-all">Tất cả khung giờ</button>
+        <button onclick="setSlot('07:30')" data-slot="07:30" class="slot-pill shrink-0 px-3 py-1.5 rounded-full text-xs font-medium bg-[#FAF7F2] text-[#6E655F] border border-[#E8E0D5] hover:text-[#231F1D] transition-all">Mẻ sáng 07:30</button>
+        <button onclick="setSlot('11:30')" data-slot="11:30" class="slot-pill shrink-0 px-3 py-1.5 rounded-full text-xs font-medium bg-[#FAF7F2] text-[#6E655F] border border-[#E8E0D5] hover:text-[#231F1D] transition-all">Mẻ trưa 11:30</button>
+        <button onclick="setSlot('15:30')" data-slot="15:30" class="slot-pill shrink-0 px-3 py-1.5 rounded-full text-xs font-medium bg-[#FAF7F2] text-[#6E655F] border border-[#E8E0D5] hover:text-[#231F1D] transition-all">Mẻ chiều 15:30</button>
+        <button onclick="setSlot('16:00')" data-slot="16:00" class="slot-pill shrink-0 px-3 py-1.5 rounded-full text-xs font-medium bg-[#FAF7F2] text-[#6E655F] border border-[#E8E0D5] hover:text-[#231F1D] transition-all">Hoa vừa cắm 16:00</button>
+        <button onclick="setSlot('eod')" data-slot="eod" class="slot-pill shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold bg-[#FEF4E2] text-[#B86B14] border border-[#F3D299] hover:bg-[#FDE9C4] transition-all">Ưu đãi cuối ngày</button>
+      </div>
+
+      <!-- Distance Radius & Sort Controls -->
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-[#F4EFE6]">
+        <div class="flex items-center gap-1.5 flex-wrap">
+          <span class="text-[11px] font-semibold text-[#6E655F] mr-1">Bán kính quanh bạn:</span>
+          <div class="inline-flex items-center p-1 bg-[#FAF7F2] border border-[#E8E0D5] rounded-full gap-1">
+            <button onclick="setRadius(99)" data-rad="99" class="rad-pill px-3 py-1 rounded-full text-xs font-bold bg-[#231F1D] text-white shadow-sm transition-all">Tất cả</button>
+            <button onclick="setRadius(1.5)" data-rad="1.5" class="rad-pill px-3 py-1 rounded-full text-xs font-medium text-[#6E655F] hover:text-[#231F1D] transition-all">≤ 1.5 km</button>
+            <button onclick="setRadius(3)" data-rad="3" class="rad-pill px-3 py-1 rounded-full text-xs font-medium text-[#6E655F] hover:text-[#231F1D] transition-all">≤ 3 km</button>
+            <button onclick="setRadius(5)" data-rad="5" class="rad-pill px-3 py-1 rounded-full text-xs font-medium text-[#6E655F] hover:text-[#231F1D] transition-all">≤ 5 km</button>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 ml-auto">
+          <label for="sortSelect" class="text-[11px] font-semibold text-[#6E655F]">Sắp xếp:</label>
+          <select id="sortSelect" onchange="renderFeed()" class="text-xs font-semibold bg-[#FAF7F2] hover:bg-[#F4EFE6] border border-[#E8E0D5] rounded-full px-3.5 py-1.5 text-[#231F1D] focus:outline-none focus:border-[#C84B31] cursor-pointer transition-colors">
+            <option value="nearest">Gần nhất (Near Me)</option>
+            <option value="freshest">Vừa ra lò mới nhất</option>
+            <option value="bestselling">Bán chạy nhất</option>
+            <option value="price-asc">Giá thấp đến cao</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- RESULT META + AUTO-HIDE OUT-OF-STOCK STATUS BAR -->
+    <div class="flex flex-wrap items-center justify-between gap-2 text-xs px-1">
+      <div id="feedCountText" class="font-semibold text-[#6E655F]">Đang hiển thị 12 sản phẩm sẵn giao</div>
+      <div id="autoHideBar" class="hidden flex items-center gap-2 bg-white border border-[#E8E0D5] rounded-full px-3.5 py-1.5 text-[11px] text-[#6E655F] shadow-sm">
+        <span class="w-2 h-2 rounded-full bg-[#B86B14]"></span>
+        <span id="autoHideText">Đã tự động ẩn 0 sản phẩm hết hàng trong mẻ này</span>
+        <label class="inline-flex items-center gap-1.5 ml-1 pl-2.5 border-l border-[#E8E0D5] font-semibold text-[#231F1D] cursor-pointer">
+          <input type="checkbox" id="showSoldOutToggle" onchange="toggleShowSoldOut(this.checked)" class="accent-[#C84B31] rounded" />
+          <span>Xem lịch sử đã hết</span>
+        </label>
+      </div>
+    </div>
+
+    <!-- PRODUCT GRID -->
+    <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
+
+  </main>
+
+  <!-- ==================== 4. EDITORIAL FOOTER ==================== -->
+  <footer class="bg-[#231F1D] text-[#D8CFC2] pt-12 pb-28 lg:pb-12 border-t border-[#38312E]">
+    <div class="max-w-7xl mx-auto px-3.5 sm:px-6">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-8 pb-9 border-b border-white/10 text-xs">
+        <div class="space-y-3">
+          <div class="flex items-center gap-2.5">
+            <span class="w-8 h-8 rounded-xl bg-[#C84B31] text-white flex items-center justify-center">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 21V11m0 0C12 6.5 8.5 3.5 4 3.5c0 4.5 3 7.5 8 7.5Zm0 0c0-4.5 3.5-7.5 8-7.5 0 4.5-3 7.5-8 7.5Z"/>
+              </svg>
+            </span>
+            <span class="text-xl font-serif font-bold text-white">Bloom<span class="text-[#E97A62] italic">Now</span></span>
+          </div>
+          <p class="leading-relaxed text-[#B8AEA2]">Nền tảng thương mại điện tử kết nối trực tiếp các lò bánh thủ công và tiệm hoa nghệ thuật theo bán kính gần bạn tại TP.HCM. Cập nhật tồn kho theo khung giờ thực, giá niêm yết 100%.</p>
+        </div>
+
+        <div class="space-y-2.5">
+          <div class="font-bold text-white uppercase tracking-wider text-[11px]">Trải nghiệm khách hàng</div>
+          <ul class="space-y-2 text-[#B8AEA2]">
+            <li class="flex items-center gap-2"><span class="w-1 h-1 rounded-full bg-[#E97A62]"></span>Lọc cửa hàng gần nhất (ETA 15–60 phút)</li>
+            <li class="flex items-center gap-2"><span class="w-1 h-1 rounded-full bg-[#E97A62]"></span>Bảng tin “Vừa Ra Lò” tự ẩn khi hết hàng</li>
+            <li class="flex items-center gap-2"><span class="w-1 h-1 rounded-full bg-[#E97A62]"></span>Khóa giỏ hàng 10 phút chống bán trùng</li>
+            <li class="flex items-center gap-2"><span class="w-1 h-1 rounded-full bg-[#E97A62]"></span>Chat trực tiếp &amp; gửi ảnh mẫu thiết kế riêng</li>
+          </ul>
+        </div>
+
+        <div class="space-y-2.5">
+          <div class="font-bold text-white uppercase tracking-wider text-[11px]">Thanh toán &amp; Giao nhận</div>
+          <ul class="space-y-2 text-[#B8AEA2]">
+            <li class="flex items-center gap-2"><span class="w-1 h-1 rounded-full bg-[#A7E3C1]"></span>Trả trước 100% qua VietQR / MoMo / ZaloPay</li>
+            <li class="flex items-center gap-2"><span class="w-1 h-1 rounded-full bg-[#A7E3C1]"></span>Đặt cọc 50% cho đơn thiết kế riêng / đặt trước</li>
+            <li class="flex items-center gap-2"><span class="w-1 h-1 rounded-full bg-[#A7E3C1]"></span>GrabExpress, Ahamove &amp; Tự đến lấy (Mô phỏng)</li>
+            <li class="flex items-center gap-2"><span class="w-1 h-1 rounded-full bg-[#A7E3C1]"></span>Theo dõi lộ trình 4 bước minh bạch</li>
+          </ul>
+        </div>
+
+        <div class="space-y-3">
+          <div class="font-bold text-white uppercase tracking-wider text-[11px]">Quản trị &amp; Doanh nghiệp</div>
+          <p class="leading-relaxed text-[#B8AEA2]">Trải nghiệm mô phỏng quy trình đăng mẻ hàng cho cửa hàng đối tác và ký hợp đồng/hóa đơn VAT B2B (Giai đoạn 2).</p>
+          <button onclick="openPhase2Modal('seller')" class="inline-flex items-center gap-2 px-4 py-2.5 font-bold text-[#231F1D] bg-[#FAF7F2] hover:bg-white rounded-full transition-colors">
+            <span>Mở Seller Dashboard &amp; B2B</span>
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="pt-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-[#9A9088]">
+        <span>© 2026 BloomNow Vietnam — Hyperlocal Artisan Bakery &amp; Floral Marketplace.</span>
+        <span>Hotline CSKH: 1900 638 824 • TP. Hồ Chí Minh</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== FLOATING DIRECT STORE CHAT BUTTON ==================== -->
+  <button onclick="openChatModal()" class="fixed bottom-20 lg:bottom-6 right-4 lg:right-6 z-30 group inline-flex items-center gap-2.5 pl-3.5 pr-4 py-3 bg-[#231F1D] hover:bg-[#C84B31] text-white text-xs font-bold rounded-full shadow-float border border-white/15 transition-all duration-200 active:scale-95">
+    <span class="relative flex h-6 w-6 items-center justify-center rounded-full bg-white/15">
+      <svg class="w-3.5 h-3.5 text-[#FCD34D] group-hover:text-white transition-colors" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M8.625 12a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H8.25m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H12m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0h-.375M21 12c0 4.556-4.03 8.25-9 8.25a9.764 9.764 0 0 1-2.555-.337A5.972 5.972 0 0 1 5.41 20.97a5.969 5.969 0 0 1-.474-.065 4.48 4.48 0 0 0 .978-2.025c.09-.457-.133-.901-.467-1.226C3.93 16.178 3 14.189 3 12c0-4.556 4.03-8.25 9-8.25s9 3.694 9 8.25Z"/>
+      </svg>
+      <span class="absolute -top-0.5 -right-0.5 w-2 h-2 rounded-full bg-[#4ADE80] ring-2 ring-[#231F1D]"></span>
+    </span>
+    <span>Chat với cửa hàng</span>
+  </button>
+
+  <!-- ==================== MOBILE STICKY BOTTOM BAR ==================== -->
+  <div class="lg:hidden fixed bottom-0 left-0 right-0 z-30 bg-white/95 backdrop-blur-lg border-t border-[#E8E0D5] px-4 py-3 flex items-center justify-between gap-3 shadow-[0_-8px_24px_rgba(35,31,29,0.08)]">
+    <div>
+      <div class="text-[11px] font-medium text-[#6E655F]" id="mobileCartSub">0 sản phẩm</div>
+      <div class="text-base font-extrabold text-[#C84B31] tabular-nums" id="mobileCartTotal">0đ</div>
+    </div>
+    <button onclick="openCartDrawer()" class="px-5 py-2.5 text-xs font-bold text-white bg-[#C84B31] hover:bg-[#AD3B23] rounded-full shadow-md shadow-[#C84B31]/25">
+      Mở giỏ hàng →
+    </button>
+  </div>
+
+  <!-- ==================== PRODUCT DETAIL MODAL (ZOOM + 12S VIDEO + REVIEWS) ==================== -->
+  <div id="productModal" class="hidden fixed inset-0 z-50 bg-[#1B1715]/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5 overflow-y-auto">
+    <div class="bg-[#FAF7F2] rounded-3xl max-w-4xl w-full max-h-[92vh] overflow-y-auto shadow-float border border-[#E8E0D5] my-auto modal-panel">
+      <div class="sticky top-0 bg-[#FAF7F2]/95 backdrop-blur-md px-5 sm:px-6 py-4 border-b border-[#E8E0D5] flex items-center justify-between z-20">
+        <div class="flex items-center gap-2.5 text-xs min-w-0">
+          <span id="pmSkuBadge" class="px-2.5 py-1 rounded-full bg-white border border-[#E8E0D5] font-mono font-semibold text-[#231F1D] tabular-nums shrink-0">SKU</span>
+          <span id="pmShopLink" class="font-semibold text-[#234E38] hover:underline cursor-pointer truncate"></span>
+        </div>
+        <button onclick="closeProductModal()" class="w-8 h-8 flex items-center justify-center text-[#6E655F] hover:text-[#231F1D] bg-white hover:bg-[#F4EFE6] border border-[#E8E0D5] rounded-full transition-colors">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div id="productModalBody" class="p-4 sm:p-6"></div>
+    </div>
+  </div>
+
+  <!-- ==================== STORE PROFILE MODAL ==================== -->
+  <div id="storeModal" class="hidden fixed inset-0 z-50 bg-[#1B1715]/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5 overflow-y-auto">
+    <div class="bg-[#FAF7F2] rounded-3xl max-w-4xl w-full max-h-[90vh] overflow-y-auto shadow-float border border-[#E8E0D5] my-auto modal-panel">
+      <div class="sticky top-0 bg-[#FAF7F2]/95 backdrop-blur-md px-5 sm:px-6 py-4 border-b border-[#E8E0D5] flex items-center justify-between z-10">
+        <div class="flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-[#234E38]"></span>
+          <span class="text-xs font-bold uppercase tracking-wider text-[#6E655F]">Hồ sơ Atelier &amp; Lò bánh đối tác</span>
+        </div>
+        <button onclick="closeStoreModal()" class="w-8 h-8 flex items-center justify-center text-[#6E655F] hover:text-[#231F1D] bg-white hover:bg-[#F4EFE6] border border-[#E8E0D5] rounded-full transition-colors">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div id="storeModalBody" class="p-5 sm:p-6"></div>
+    </div>
+  </div>
+
+  <!-- ==================== DIRECT STORE CHAT MODAL ==================== -->
+  <div id="chatModal" class="hidden fixed inset-0 z-50 bg-[#1B1715]/55 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-[#FAF7F2] w-full sm:max-w-lg sm:rounded-3xl rounded-t-3xl shadow-float border border-[#E8E0D5] flex flex-col h-[84vh] sm:h-[640px] overflow-hidden modal-panel">
+      <!-- Chat Header -->
+      <div class="px-5 py-4 bg-[#231F1D] text-white flex items-center justify-between gap-3">
+        <div class="flex-1 min-w-0">
+          <div class="flex items-center gap-1.5 text-[11px] text-[#D8CFC2] font-medium">
+            <span class="w-2 h-2 rounded-full bg-[#4ADE80] live-dot"></span>
+            <span>Chat trực tiếp với tiệm (Đặt thiết kế riêng / Duyệt mẫu)</span>
+          </div>
+          <select id="chatShopSelect" onchange="switchChatShop(this.value)" class="mt-1.5 w-full bg-white/10 hover:bg-white/15 text-white text-xs font-bold px-3 py-2 rounded-xl border border-white/15 focus:outline-none cursor-pointer"></select>
+        </div>
+        <button onclick="closeChatModal()" class="w-8 h-8 flex items-center justify-center text-[#D8CFC2] hover:text-white bg-white/10 rounded-full">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <!-- Custom Deposit Shortcut Bar -->
+      <div class="px-4 py-3 bg-[#FCF0EC] border-b border-[#F3D1C8] flex items-center justify-between gap-2.5 text-xs">
+        <div class="min-w-0">
+          <div class="font-bold text-[#9B2F1D]">Đặt bánh vẽ / bó hoa theo ảnh riêng?</div>
+          <div class="text-[11px] text-[#7A271A]/80">Tiệm chụp ảnh duyệt mẫu trước khi giao</div>
+        </div>
+        <button onclick="createCustomDepositOrder()" class="shrink-0 px-3.5 py-2 font-bold text-white bg-[#C84B31] hover:bg-[#AD3B23] rounded-full shadow-sm transition-colors">
+          Tạo đơn riêng (Cọc 50%)
+        </button>
+      </div>
+
+      <!-- Messages Area -->
+      <div id="chatMessagesContainer" class="flex-1 overflow-y-auto p-4 sm:p-5 space-y-3 bg-[#FAF7F2] text-xs"></div>
+
+      <!-- Chat Input + Upload Sample Photo -->
+      <form onsubmit="sendChatMessage(event)" class="p-3.5 bg-white border-t border-[#E8E0D5] space-y-2.5">
+        <div id="chatImagePreviewWrap" class="hidden flex items-center gap-2.5 bg-[#FAF7F2] p-2.5 rounded-xl border border-[#E8E0D5]">
+          <img id="chatImagePreview" src="" alt="Ảnh mẫu" class="w-12 h-12 rounded-lg object-cover border border-[#E8E0D5]" />
+          <div class="text-[11px] font-medium text-[#6E655F] flex-1">Ảnh mẫu tham khảo đã sẵn sàng gửi</div>
+          <button type="button" onclick="clearChatImage()" class="text-xs font-bold text-[#C84B31] px-2">Bỏ</button>
+        </div>
+        <div class="flex items-center gap-2">
+          <label title="Tải ảnh mẫu thiết kế" class="cursor-pointer w-10 h-10 flex items-center justify-center bg-[#FAF7F2] hover:bg-[#F4EFE6] border border-[#E8E0D5] rounded-full text-[#231F1D] shrink-0 transition-colors">
+            <input id="chatImageInput" type="file" accept="image/*" onchange="handleChatImageUpload(event)" class="hidden" />
+            <svg class="w-4 h-4 text-[#C84B31]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="m2.25 15.75 5.159-5.159a2.25 2.25 0 0 1 3.182 0l5.159 5.159m-1.5-1.5 1.409-1.409a2.25 2.25 0 0 1 3.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 0 0 1.5-1.5V6a1.5 1.5 0 0 0-1.5-1.5H3.75A1.5 1.5 0 0 0 2.25 6v12a1.5 1.5 0 0 0 1.5 1.5Zm10.5-11.25h.008v.008h-.008V8.25Zm.375 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Z"/>
+            </svg>
+          </label>
+          <input id="chatTextInput" type="text" placeholder="Nhắn tông màu hoa, vị bánh hoặc gửi ảnh mẫu..." class="flex-1 px-4 py-2.5 text-xs bg-[#FAF7F2] border border-[#E8E0D5] rounded-full focus:outline-none focus:bg-white focus:border-[#C84B31]" />
+          <button type="submit" class="px-4 py-2.5 text-xs font-bold text-white bg-[#231F1D] hover:bg-[#C84B31] rounded-full shrink-0 transition-colors">Gửi</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== SLIDE-OVER CART DRAWER ==================== -->
+  <div id="cartOverlay" class="hidden fixed inset-0 z-50 bg-[#1B1715]/50 backdrop-blur-sm" onclick="closeCartDrawer()"></div>
+  <aside id="cartDrawer" class="fixed top-0 right-0 bottom-0 z-50 w-full max-w-md bg-[#FAF7F2] shadow-2xl border-l border-[#E8E0D5] transform translate-x-full transition-transform duration-300 flex flex-col">
+    <div class="px-5 py-4 bg-white border-b border-[#E8E0D5] flex items-center justify-between">
+      <div>
+        <h3 class="text-lg font-serif font-bold text-[#231F1D]">Giỏ hàng của bạn</h3>
+        <p id="cartHeaderSub" class="text-xs text-[#6E655F]">0 sản phẩm</p>
+      </div>
+      <button onclick="closeCartDrawer()" class="w-8 h-8 flex items-center justify-center text-[#6E655F] hover:text-[#231F1D] bg-[#FAF7F2] hover:bg-[#F4EFE6] border border-[#E8E0D5] rounded-full">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12"/></svg>
+      </button>
+    </div>
+
+    <div class="flex-1 overflow-y-auto p-5 space-y-5">
+      <div id="cartItemsList" class="space-y-3"></div>
+
+      <!-- Smart Cross-Sell inside Cart -->
+      <div id="cartCrossSellBox" class="hidden bg-white border border-[#E8E0D5] rounded-2xl p-4 space-y-3 shadow-sm">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-bold text-[#231F1D]">Gợi ý hoàn thiện món quà</span>
+          <span class="text-[10px] font-bold text-[#234E38] bg-[#E9F3ED] px-2.5 py-0.5 rounded-full">Thêm 1 chạm</span>
+        </div>
+        <div id="cartCrossSellList" class="space-y-2"></div>
+      </div>
+
+      <!-- End-of-Day Voucher Input & Quick Chips -->
+      <div id="cartVoucherSection" class="hidden bg-white border border-dashed border-[#D8CFC2] rounded-2xl p-4 space-y-2.5">
+        <label class="block text-xs font-bold text-[#231F1D]">Ưu đãi &amp; Mã giảm giá cuối ngày</label>
+        <div class="flex gap-2">
+          <input id="cartVoucherInput" type="text" placeholder="Nhập mã: CUOINGAY20, BLOOM15K..." class="flex-1 px-3.5 py-2 text-xs font-mono uppercase bg-[#FAF7F2] border border-[#E8E0D5] rounded-xl focus:outline-none focus:border-[#C84B31]" />
+          <button onclick="applyVoucherFromInput('cartVoucherInput')" class="px-4 py-2 text-xs font-bold text-white bg-[#231F1D] hover:bg-[#3A3330] rounded-xl transition-colors">Áp dụng</button>
+        </div>
+        <div class="flex flex-wrap gap-1.5 pt-0.5">
+          <button onclick="applyVoucherCode('CUOINGAY20')" class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-[#FEF4E2] text-[#B86B14] border border-[#F3D299] hover:bg-[#FDE9C4] transition-colors">CUOINGAY20 (-20%)</button>
+          <button onclick="applyVoucherCode('BLOOM15K')" class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-[#FAF7F2] text-[#231F1D] border border-[#E8E0D5] hover:border-[#231F1D] transition-colors">BLOOM15K (-15k)</button>
+          <button onclick="applyVoucherCode('FREESHIP')" class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-[#E9F3ED] text-[#234E38] border border-[#234E38]/25 hover:bg-[#DCECE3] transition-colors">FREESHIP (-25k ship)</button>
+        </div>
+        <p id="cartVoucherStatus" class="hidden text-[11px] font-medium"></p>
+      </div>
+    </div>
+
+    <div id="cartFooter" class="hidden border-t border-[#E8E0D5] p-5 bg-white space-y-3.5">
+      <div class="space-y-1.5 text-xs">
+        <div class="flex justify-between text-[#6E655F]">
+          <span>Tạm tính</span>
+          <span id="cartSubtotalVal" class="font-semibold text-[#231F1D] tabular-nums">0đ</span>
+        </div>
+        <div id="cartDiscountRow" class="hidden flex justify-between text-[#234E38] font-semibold">
+          <span id="cartDiscountLabel">Giảm giá</span>
+          <span id="cartDiscountVal" class="tabular-nums">-0đ</span>
+        </div>
+        <div class="flex justify-between items-baseline text-sm font-extrabold text-[#231F1D] pt-2.5 border-t border-[#F4EFE6]">
+          <span>Tạm tính sau ưu đãi</span>
+          <span id="cartEstTotalVal" class="text-lg text-[#C84B31] tabular-nums">0đ</span>
+        </div>
+      </div>
+      <button onclick="openCheckoutModal()" class="w-full py-3.5 text-sm font-bold text-white bg-[#C84B31] hover:bg-[#AD3B23] rounded-full shadow-md shadow-[#C84B31]/25 transition-all">
+        Tiến hành thanh toán • Khóa mẫu 10 phút
+      </button>
+    </div>
+  </aside>
+
+  <!-- ==================== CHECKOUT MODAL (10-MIN SOFT-LOCK + SCHEDULE + PAYMENT) ==================== -->
+  <div id="checkoutModal" class="hidden fixed inset-0 z-50 bg-[#1B1715]/60 backdrop-blur-sm flex items-center justify-center p-2.5 sm:p-5 overflow-y-auto">
+    <div class="bg-[#FAF7F2] rounded-3xl max-w-5xl w-full max-h-[94vh] overflow-y-auto shadow-float border border-[#E8E0D5] my-auto modal-panel">
+      <!-- Top Bar -->
+      <div class="sticky top-0 bg-white/95 backdrop-blur-md px-5 sm:px-6 py-4 border-b border-[#E8E0D5] flex items-center justify-between gap-3 z-20">
+        <div>
+          <h3 class="text-lg sm:text-xl font-serif font-bold text-[#231F1D]">Hoàn tất đơn hàng BloomNow</h3>
+          <p class="text-[11px] text-[#6E655F]">Đơn hàng được bảo vệ chống bán trùng theo mã SKU thực tế</p>
+        </div>
+        <button onclick="closeCheckoutModal()" class="w-8 h-8 flex items-center justify-center text-[#6E655F] hover:text-[#231F1D] bg-[#FAF7F2] hover:bg-[#F4EFE6] border border-[#E8E0D5] rounded-full">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <!-- 10-MINUTE INVENTORY SOFT-LOCK BANNER -->
+      <div id="softLockBanner" class="bg-gradient-to-r from-[#FCF0EC] via-[#FEF4E2] to-[#FCF0EC] border-b border-[#F3D1C8] px-5 sm:px-6 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
+        <div class="flex items-start sm:items-center gap-2.5">
+          <span class="w-6 h-6 rounded-full bg-[#C84B31] text-white flex items-center justify-center shrink-0 mt-0.5 sm:mt-0">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" d="M12 7v5l3 2"/></svg>
+          </span>
+          <div>
+            <span class="font-bold text-[#9B2F1D]">Đang tạm khóa mẫu (Soft-Lock):</span>
+            <span id="softLockSkuList" class="font-mono text-[#7A271A] ml-1 tabular-nums"></span>
+          </div>
+        </div>
+        <div class="flex items-center gap-3 shrink-0">
+          <span class="px-3 py-1 rounded-full bg-white border border-[#F3D1C8] font-mono font-bold text-[#C84B31] shadow-sm tabular-nums" id="softLockTimerText">10:00</span>
+          <button type="button" onclick="simulateSoftLockExpire()" class="text-[11px] font-semibold text-[#6E655F] hover:text-[#C84B31] underline">Test hết giờ</button>
+        </div>
+      </div>
+
+      <!-- Expired Notice (Hidden until expired) -->
+      <div id="softLockExpiredView" class="hidden p-10 text-center space-y-4 bg-white m-5 rounded-2xl border border-[#E8E0D5]">
+        <div class="w-14 h-14 mx-auto rounded-full bg-[#FEF4E2] text-[#B86B14] flex items-center justify-center">
+          <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" d="M12 7v5l3 2"/></svg>
+        </div>
+        <h4 class="text-xl font-serif font-bold text-[#231F1D]">Đã hết 10 phút tạm giữ mẫu</h4>
+        <p class="text-xs text-[#6E655F] max-w-md mx-auto leading-relaxed">Hệ thống đã tự động mở khóa số lượng tồn kho cho các mẫu độc bản để khách hàng khác có thể đặt mua. Bạn có thể bấm bên dưới để kiểm tra lại tồn kho và khóa mẫu mới.</p>
+        <div class="flex justify-center gap-3 pt-1">
+          <button onclick="reAcquireSoftLock()" class="px-5 py-2.5 text-xs font-bold text-white bg-[#C84B31] hover:bg-[#AD3B23] rounded-full shadow-sm">Khóa lại mẫu (10:00)</button>
+          <button onclick="closeCheckoutModal()" class="px-5 py-2.5 text-xs font-semibold text-[#231F1D] bg-[#FAF7F2] border border-[#E8E0D5] rounded-full">Quay lại trang chủ</button>
+        </div>
+      </div>
+
+      <!-- Checkout Grid Form -->
+      <form id="checkoutForm" onsubmit="confirmOrderPayment(event)" class="p-4 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- LEFT COLUMN -->
+        <div class="lg:col-span-7 space-y-5">
+
+          <!-- 1. Recipient Info -->
+          <div class="bg-white border border-[#E8E0D5] rounded-2xl p-4 sm:p-5 space-y-3.5 shadow-sm">
+            <h4 class="text-xs font-bold uppercase tracking-wider text-[#231F1D] flex items-center gap-2">
+              <span class="w-5 h-5 rounded-full bg-[#231F1D] text-white text-[10px] inline-flex items-center justify-center">1</span>
+              Thông tin người nhận
+            </h4>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-[11px] font-semibold text-[#6E655F] mb-1">Họ và tên *</label>
+                <input id="ckName" type="text" required value="Nguyễn Minh Thư" class="w-full px-3.5 py-2.5 text-xs sm:text-sm bg-[#FAF7F2] border border-[#E8E0D5] rounded-xl focus:outline-none focus:bg-white focus:border-[#C84B31]" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-[#6E655F] mb-1">Số điện thoại *</label>
+                <input id="ckPhone" type="tel" required value="0909 456 789" class="w-full px-3.5 py-2.5 text-xs sm:text-sm bg-[#FAF7F2] border border-[#E8E0D5] rounded-xl focus:outline-none focus:bg-white focus:border-[#C84B31]" />
+              </div>
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-[#6E655F] mb-1">Địa chỉ nhận hàng *</label>
+              <input id="ckAddress" type="text" required class="w-full px-3.5 py-2.5 text-xs sm:text-sm bg-[#FAF7F2] border border-[#E8E0D5] rounded-xl focus:outline-none focus:bg-white focus:border-[#C84B31]" />
+            </div>
+          </div>
+
+          <!-- 2. Delivery Schedule (Date / Time Picker) -->
+          <div class="bg-white border border-[#E8E0D5] rounded-2xl p-4 sm:p-5 space-y-3 shadow-sm">
+            <h4 class="text-xs font-bold uppercase tracking-wider text-[#231F1D] flex items-center gap-2">
+              <span class="w-5 h-5 rounded-full bg-[#231F1D] text-white text-[10px] inline-flex items-center justify-center">2</span>
+              Thời gian giao hàng / Đặt trước
+            </h4>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
+              <label class="cursor-pointer">
+                <input type="radio" name="scheduleType" value="now" checked onchange="onScheduleTypeChange()" class="peer sr-only" />
+                <div class="p-3.5 rounded-xl border border-[#E8E0D5] bg-[#FAF7F2]/60 peer-checked:border-[#C84B31] peer-checked:bg-[#FCF0EC] peer-checked:ring-1 peer-checked:ring-[#C84B31] transition-all">
+                  <div class="font-bold text-[#231F1D]">Giao hỏa tốc ngay</div>
+                  <div id="ckNowEtaText" class="text-[11px] text-[#234E38] font-semibold mt-0.5">ETA 20–30 phút</div>
+                </div>
+              </label>
+              <label class="cursor-pointer">
+                <input type="radio" name="scheduleType" value="today-slot" onchange="onScheduleTypeChange()" class="peer sr-only" />
+                <div class="p-3.5 rounded-xl border border-[#E8E0D5] bg-[#FAF7F2]/60 peer-checked:border-[#C84B31] peer-checked:bg-[#FCF0EC] peer-checked:ring-1 peer-checked:ring-[#C84B31] transition-all">
+                  <div class="font-bold text-[#231F1D]">Hẹn giờ hôm nay</div>
+                  <div class="text-[11px] text-[#6E655F] mt-0.5">Chọn khung giờ giao</div>
+                </div>
+              </label>
+              <label class="cursor-pointer">
+                <input type="radio" name="scheduleType" value="future" onchange="onScheduleTypeChange()" class="peer sr-only" />
+                <div class="p-3.5 rounded-xl border border-[#E8E0D5] bg-[#FAF7F2]/60 peer-checked:border-[#C84B31] peer-checked:bg-[#FCF0EC] peer-checked:ring-1 peer-checked:ring-[#C84B31] transition-all">
+                  <div class="font-bold text-[#231F1D]">Đặt trước ngày khác</div>
+                  <div class="text-[11px] text-[#6E655F] mt-0.5">Chọn ngày &amp; giờ</div>
+                </div>
+              </label>
+            </div>
+
+            <!-- Today Time Slot Picker -->
+            <div id="todaySlotWrap" class="hidden bg-[#FAF7F2] border border-[#E8E0D5] rounded-xl p-3.5">
+              <label class="block text-[11px] font-semibold text-[#6E655F] mb-1.5">Chọn khung giờ nhận trong hôm nay:</label>
+              <select id="todaySlotSelect" class="w-full px-3.5 py-2 text-xs font-semibold bg-white border border-[#E8E0D5] rounded-xl">
+                <option value="Hôm nay • 16:00 – 17:00">16:00 – 17:00</option>
+                <option value="Hôm nay • 17:00 – 18:00">17:00 – 18:00</option>
+                <option value="Hôm nay • 18:00 – 19:30">18:00 – 19:30</option>
+                <option value="Hôm nay • 19:30 – 21:00">19:30 – 21:00</option>
+              </select>
+            </div>
+
+            <!-- Future Date & Time Picker -->
+            <div id="futureDateWrap" class="hidden bg-[#FAF7F2] border border-[#E8E0D5] rounded-xl p-3.5 grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-[11px] font-semibold text-[#6E655F] mb-1">Chọn ngày giao:</label>
+                <input id="futureDateInput" type="date" class="w-full px-3.5 py-2 text-xs font-semibold bg-white border border-[#E8E0D5] rounded-xl" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-[#6E655F] mb-1">Khung giờ giao:</label>
+                <select id="futureSlotSelect" class="w-full px-3.5 py-2 text-xs font-semibold bg-white border border-[#E8E0D5] rounded-xl">
+                  <option value="08:00 – 09:30">08:00 – 09:30</option>
+                  <option value="10:00 – 12:00">10:00 – 12:00</option>
+                  <option value="14:00 – 16:00">14:00 – 16:00</option>
+                  <option value="16:30 – 18:30">16:30 – 18:30</option>
+                  <option value="19:00 – 20:30">19:00 – 20:30</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3. Delivery Method (GrabExpress / Ahamove / Self-Pickup) -->
+          <div class="bg-white border border-[#E8E0D5] rounded-2xl p-4 sm:p-5 space-y-3 shadow-sm">
+            <div class="flex flex-wrap items-center justify-between gap-1">
+              <h4 class="text-xs font-bold uppercase tracking-wider text-[#231F1D] flex items-center gap-2">
+                <span class="w-5 h-5 rounded-full bg-[#231F1D] text-white text-[10px] inline-flex items-center justify-center">3</span>
+                Phương thức vận chuyển
+              </h4>
+              <span class="text-[11px] text-[#6E655F]">(Tính cước theo khoảng cách thực)</span>
+            </div>
+            <div class="space-y-2 text-xs">
+              <label class="flex items-center justify-between p-3.5 bg-[#FAF7F2]/60 border border-[#E8E0D5] rounded-xl cursor-pointer hover:border-[#C84B31]/60 transition-colors">
+                <div class="flex items-center gap-3">
+                  <input type="radio" name="deliveryMethod" value="grab" checked onchange="recalculateCheckout()" class="accent-[#C84B31] w-4 h-4" />
+                  <div>
+                    <div class="font-bold text-[#231F1D]">GrabExpress Hỏa Tốc</div>
+                    <div id="grabMetaText" class="text-[11px] text-[#6E655F]">Giao thẳng từ tiệm, túi giữ nhiệt &amp; cố định form</div>
+                  </div>
+                </div>
+                <span id="grabFeeText" class="font-extrabold text-[#231F1D] tabular-nums">24.000đ</span>
+              </label>
+
+              <label class="flex items-center justify-between p-3.5 bg-[#FAF7F2]/60 border border-[#E8E0D5] rounded-xl cursor-pointer hover:border-[#C84B31]/60 transition-colors">
+                <div class="flex items-center gap-3">
+                  <input type="radio" name="deliveryMethod" value="aha" onchange="recalculateCheckout()" class="accent-[#C84B31] w-4 h-4" />
+                  <div>
+                    <div class="font-bold text-[#231F1D]">Ahamove Giao Nhanh</div>
+                    <div id="ahaMetaText" class="text-[11px] text-[#6E655F]">Cước phí tối ưu theo km trong nội thành</div>
+                  </div>
+                </div>
+                <span id="ahaFeeText" class="font-extrabold text-[#231F1D] tabular-nums">20.000đ</span>
+              </label>
+
+              <label class="flex items-center justify-between p-3.5 bg-[#FAF7F2]/60 border border-[#E8E0D5] rounded-xl cursor-pointer hover:border-[#C84B31]/60 transition-colors">
+                <div class="flex items-center gap-3">
+                  <input type="radio" name="deliveryMethod" value="pickup" onchange="recalculateCheckout()" class="accent-[#C84B31] w-4 h-4" />
+                  <div>
+                    <div class="font-bold text-[#231F1D]">Tự đến lấy tại tiệm</div>
+                    <div id="pickupAddressHint" class="text-[11px] text-[#234E38] font-medium">Nhận trực tiếp tại quầy trong 15–30 phút</div>
+                  </div>
+                </div>
+                <span class="font-extrabold text-[#234E38]">Miễn phí (0đ)</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- 4. Personalization Notes with Strict Character Counters -->
+          <div class="bg-white border border-[#E8E0D5] rounded-2xl p-4 sm:p-5 space-y-3 shadow-sm">
+            <h4 class="text-xs font-bold uppercase tracking-wider text-[#231F1D] flex items-center gap-2">
+              <span class="w-5 h-5 rounded-full bg-[#231F1D] text-white text-[10px] inline-flex items-center justify-center">4</span>
+              Ghi chú đơn hàng &amp; Cá nhân hóa
+            </h4>
+            <div>
+              <div class="flex items-center justify-between mb-1">
+                <label class="text-[11px] font-semibold text-[#6E655F]">Lời chúc viết thiệp tay</label>
+                <span id="cardNoteCounter" class="text-[11px] font-mono font-semibold text-[#6E655F] tabular-nums">0/150</span>
+              </div>
+              <textarea id="ckCardNote" maxlength="150" rows="2" oninput="updateCharCounters()" placeholder="VD: Chúc mừng sinh nhật tuổi mới thật rực rỡ nhé!" class="w-full px-3.5 py-2.5 text-xs bg-[#FAF7F2] border border-[#E8E0D5] rounded-xl focus:outline-none focus:bg-white focus:border-[#C84B31]"></textarea>
+            </div>
+            <div>
+              <div class="flex items-center justify-between mb-1">
+                <label class="text-[11px] font-semibold text-[#6E655F]">Chữ viết trên bánh kem</label>
+                <span id="cakeNoteCounter" class="text-[11px] font-mono font-semibold text-[#6E655F] tabular-nums">0/40</span>
+              </div>
+              <input id="ckCakeNote" type="text" maxlength="40" oninput="updateCharCounters()" placeholder="VD: Happy Birthday Minh Anh 24+" class="w-full px-3.5 py-2.5 text-xs bg-[#FAF7F2] border border-[#E8E0D5] rounded-xl focus:outline-none focus:bg-white focus:border-[#C84B31]" />
+            </div>
+          </div>
+
+          <!-- 5. Payment Mode (100% Prepaid vs 50% Deposit) & QR Payment -->
+          <div class="bg-white border border-[#E8E0D5] rounded-2xl p-4 sm:p-5 space-y-3.5 shadow-sm">
+            <h4 class="text-xs font-bold uppercase tracking-wider text-[#231F1D] flex items-center gap-2">
+              <span class="w-5 h-5 rounded-full bg-[#231F1D] text-white text-[10px] inline-flex items-center justify-center">5</span>
+              Hình thức thanh toán (Chống bom hàng tươi)
+            </h4>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+              <label class="cursor-pointer">
+                <input type="radio" name="paymentMode" value="full" checked onchange="recalculateCheckout()" class="peer sr-only" />
+                <div class="p-3.5 rounded-xl border border-[#E8E0D5] bg-[#FAF7F2]/60 peer-checked:border-[#234E38] peer-checked:bg-[#E9F3ED] peer-checked:ring-1 peer-checked:ring-[#234E38] transition-all">
+                  <div class="font-bold text-[#231F1D]">Thanh toán trả trước 100%</div>
+                  <div class="text-[11px] text-[#6E655F] mt-0.5">Bắt buộc cho hàng tươi sẵn có để giữ mẫu ngay</div>
+                </div>
+              </label>
+              <label class="cursor-pointer">
+                <input type="radio" name="paymentMode" value="deposit" onchange="recalculateCheckout()" class="peer sr-only" />
+                <div class="p-3.5 rounded-xl border border-[#E8E0D5] bg-[#FAF7F2]/60 peer-checked:border-[#C84B31] peer-checked:bg-[#FCF0EC] peer-checked:ring-1 peer-checked:ring-[#C84B31] transition-all">
+                  <div class="font-bold text-[#231F1D]">Đặt cọc 50%</div>
+                  <div class="text-[11px] text-[#6E655F] mt-0.5">Dành cho đơn thiết kế riêng / đặt trước ngày khác</div>
+                </div>
+              </label>
+            </div>
+
+            <!-- Payment Channel Tabs -->
+            <div class="flex flex-wrap gap-2 text-xs">
+              <label class="cursor-pointer">
+                <input type="radio" name="payChannel" value="vietqr" checked onchange="updatePaymentChannelUI()" class="peer sr-only" />
+                <span class="inline-block px-3.5 py-1.5 rounded-full border border-[#E8E0D5] font-semibold peer-checked:bg-[#231F1D] peer-checked:text-white peer-checked:border-[#231F1D] transition-colors">QR Banking (VietQR)</span>
+              </label>
+              <label class="cursor-pointer">
+                <input type="radio" name="payChannel" value="momo" onchange="updatePaymentChannelUI()" class="peer sr-only" />
+                <span class="inline-block px-3.5 py-1.5 rounded-full border border-[#E8E0D5] font-semibold peer-checked:bg-[#A50064] peer-checked:text-white peer-checked:border-[#A50064] transition-colors">Ví MoMo</span>
+              </label>
+              <label class="cursor-pointer">
+                <input type="radio" name="payChannel" value="zalopay" onchange="updatePaymentChannelUI()" class="peer sr-only" />
+                <span class="inline-block px-3.5 py-1.5 rounded-full border border-[#E8E0D5] font-semibold peer-checked:bg-[#0068FF] peer-checked:text-white peer-checked:border-[#0068FF] transition-colors">Ví ZaloPay</span>
+              </label>
+            </div>
+
+            <!-- Generated SVG QR Payment Box -->
+            <div class="bg-[#FAF7F2] border border-[#E8E0D5] rounded-2xl p-4 flex flex-col sm:flex-row items-center gap-4">
+              <svg width="116" height="116" viewBox="0 0 116 116" class="bg-white p-2.5 rounded-xl border border-[#E8E0D5] shadow-sm shrink-0">
+                <rect width="116" height="116" fill="#FFFFFF"/>
+                <rect x="8" y="8" width="28" height="28" fill="none" stroke="#231F1D" stroke-width="5"/>
+                <rect x="16" y="16" width="12" height="12" fill="#231F1D"/>
+                <rect x="80" y="8" width="28" height="28" fill="none" stroke="#231F1D" stroke-width="5"/>
+                <rect x="88" y="16" width="12" height="12" fill="#231F1D"/>
+                <rect x="8" y="80" width="28" height="28" fill="none" stroke="#231F1D" stroke-width="5"/>
+                <rect x="16" y="88" width="12" height="12" fill="#231F1D"/>
+                <rect x="46" y="10" width="8" height="10" fill="#231F1D"/>
+                <rect x="60" y="10" width="10" height="18" fill="#231F1D"/>
+                <rect x="46" y="30" width="12" height="12" fill="#C84B31"/>
+                <rect x="10" y="48" width="16" height="8" fill="#231F1D"/>
+                <rect x="34" y="48" width="26" height="10" fill="#231F1D"/>
+                <rect x="68" y="48" width="14" height="14" fill="#231F1D"/>
+                <rect x="92" y="48" width="14" height="10" fill="#231F1D"/>
+                <rect x="12" y="64" width="12" height="8" fill="#231F1D"/>
+                <rect x="46" y="66" width="14" height="12" fill="#231F1D"/>
+                <rect x="70" y="70" width="18" height="8" fill="#231F1D"/>
+                <rect x="48" y="86" width="16" height="16" fill="#231F1D"/>
+                <rect x="72" y="86" width="14" height="16" fill="#231F1D"/>
+                <rect x="94" y="78" width="12" height="24" fill="#231F1D"/>
+              </svg>
+              <div class="text-xs space-y-1.5 flex-1 w-full">
+                <div id="payChannelTitle" class="font-bold text-[#231F1D]">Quét mã VietQR — Vietcombank TP.HCM</div>
+                <div class="text-[#6E655F]">Chủ TK: <strong class="text-[#231F1D]">CONG TY TNHH BLOOMNOW VN</strong> • STK: <strong class="font-mono text-[#231F1D] tabular-nums">1028 6688 9900</strong></div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="text-[#6E655F]">Nội dung CK: <strong id="ckTransferSyntax" class="font-mono text-[#C84B31] tabular-nums">BLOOMNOW26118</strong></span>
+                  <button type="button" onclick="copyToClipboard(document.getElementById('ckTransferSyntax').textContent, 'Đã sao chép cú pháp chuyển khoản')" class="px-2.5 py-0.5 text-[11px] font-semibold bg-white border border-[#E8E0D5] rounded-full hover:bg-[#F4EFE6]">Sao chép</button>
+                </div>
+                <div class="flex flex-wrap items-center gap-2 pt-0.5">
+                  <span class="text-[#6E655F]">Số tiền chuyển ngay: <strong id="ckQrPayNow" class="text-sm text-[#C84B31] tabular-nums">0đ</strong></span>
+                </div>
+                <div class="text-[11px] text-[#6E655F] italic">Mô phỏng luồng thanh toán trực tuyến — không trừ tiền thật.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT COLUMN: SUMMARY + CROSS-SELL + VOUCHER -->
+        <div class="lg:col-span-5">
+          <div class="bg-white border border-[#E8E0D5] rounded-2xl p-5 space-y-4 sticky top-24 shadow-soft">
+            <h4 class="text-base font-serif font-bold text-[#231F1D]">Tóm tắt đơn hàng</h4>
+            <div id="ckItemsList" class="space-y-2.5 max-h-52 overflow-y-auto pr-1 text-xs"></div>
+
+            <!-- Cross-sell quick add in Checkout -->
+            <div id="ckCrossSellBox" class="bg-[#FAF7F2] border border-[#E8E0D5] rounded-xl p-3.5 space-y-2">
+              <div class="text-[11px] font-bold text-[#231F1D]">Gợi ý mua kèm nhanh</div>
+              <div id="ckCrossSellList" class="space-y-1.5"></div>
+            </div>
+
+            <!-- Voucher inside Checkout -->
+            <div class="space-y-2 pt-1">
+              <div class="flex gap-1.5">
+                <input id="ckVoucherInput" type="text" placeholder="Mã giảm giá (CUOINGAY20...)" class="flex-1 px-3 py-2 text-xs font-mono uppercase bg-[#FAF7F2] border border-[#E8E0D5] rounded-xl focus:outline-none focus:border-[#C84B31]" />
+                <button type="button" onclick="applyVoucherFromInput('ckVoucherInput')" class="px-3.5 py-2 text-xs font-bold text-white bg-[#231F1D] rounded-xl">Áp mã</button>
+              </div>
+              <div class="flex flex-wrap gap-1.5">
+                <button type="button" onclick="applyVoucherCode('CUOINGAY20')" class="text-[10px] font-semibold px-2.5 py-0.5 rounded-full bg-[#FEF4E2] text-[#B86B14] border border-[#F3D299]">CUOINGAY20</button>
+                <button type="button" onclick="applyVoucherCode('BLOOM15K')" class="text-[10px] font-semibold px-2.5 py-0.5 rounded-full bg-[#FAF7F2] border border-[#E8E0D5] text-[#231F1D]">BLOOM15K</button>
+                <button type="button" onclick="applyVoucherCode('FREESHIP')" class="text-[10px] font-semibold px-2.5 py-0.5 rounded-full bg-[#E9F3ED] text-[#234E38]">FREESHIP</button>
+              </div>
+              <p id="ckVoucherMsg" class="hidden text-[11px] font-medium"></p>
+            </div>
+
+            <!-- Totals Breakdown -->
+            <div class="space-y-2 pt-3 border-t border-[#E8E0D5] text-xs">
+              <div class="flex justify-between text-[#6E655F]">
+                <span>Tạm tính</span>
+                <span id="ckSubtotal" class="font-semibold text-[#231F1D] tabular-nums">0đ</span>
+              </div>
+              <div class="flex justify-between text-[#6E655F]">
+                <span>Phí dịch vụ nền tảng</span>
+                <span class="font-semibold text-[#231F1D] tabular-nums">8.000đ</span>
+              </div>
+              <div class="flex justify-between text-[#6E655F]">
+                <span id="ckShipLabel">Phí vận chuyển</span>
+                <span id="ckShipFee" class="font-semibold text-[#231F1D] tabular-nums">0đ</span>
+              </div>
+              <div id="ckDiscountRow" class="hidden flex justify-between text-[#234E38] font-semibold">
+                <span id="ckDiscountName">Mã giảm giá</span>
+                <span id="ckDiscountAmt" class="tabular-nums">-0đ</span>
+              </div>
+              <div class="flex justify-between text-sm font-extrabold text-[#231F1D] pt-2.5 border-t border-[#F4EFE6]">
+                <span>Tổng giá trị đơn</span>
+                <span id="ckGrandTotal" class="tabular-nums">0đ</span>
+              </div>
+              <div class="flex justify-between items-center text-sm font-extrabold text-[#C84B31] bg-[#FCF0EC] border border-[#F3D1C8] px-3.5 py-2.5 rounded-xl">
+                <span id="ckPayNowLabel">Cần thanh toán ngay (100%)</span>
+                <span id="ckPayNowVal" class="text-base tabular-nums">0đ</span>
+              </div>
+              <div id="ckRemainingRow" class="hidden flex justify-between text-xs font-semibold text-[#6E655F] px-1">
+                <span>Còn lại thanh toán khi nhận</span>
+                <span id="ckRemainingVal" class="tabular-nums">0đ</span>
+              </div>
+            </div>
+
+            <button type="submit" class="w-full py-3.5 text-sm font-bold text-white bg-[#C84B31] hover:bg-[#AD3B23] rounded-full shadow-md shadow-[#C84B31]/25 transition-all">
+              Xác nhận đã thanh toán (Mô phỏng)
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== ORDER TRACKING MODAL (4-STEP + POST-ORDER REVIEW) ==================== -->
+  <div id="orderTrackerModal" class="hidden fixed inset-0 z-50 bg-[#1B1715]/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5 overflow-y-auto">
+    <div class="bg-[#FAF7F2] rounded-3xl max-w-3xl w-full max-h-[90vh] overflow-y-auto shadow-float border border-[#E8E0D5] my-auto modal-panel">
+      <div class="sticky top-0 bg-white/95 backdrop-blur-md px-5 sm:px-6 py-4 border-b border-[#E8E0D5] flex items-center justify-between z-10">
+        <div>
+          <h3 class="text-lg font-serif font-bold text-[#231F1D]">Theo dõi hành trình đơn hàng</h3>
+          <p class="text-[11px] text-[#6E655F]">Cập nhật trạng thái chuẩn bị &amp; giao hỏa tốc theo thời gian thực</p>
+        </div>
+        <button onclick="closeOrderTrackerModal()" class="w-8 h-8 flex items-center justify-center text-[#6E655F] hover:text-[#231F1D] bg-[#FAF7F2] hover:bg-[#F4EFE6] border border-[#E8E0D5] rounded-full">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div id="orderTrackerBody" class="p-5 sm:p-6"></div>
+    </div>
+  </div>
+
+  <!-- ==================== PHASE 2 MODAL: SELLER DASHBOARD & B2B E-INVOICE ==================== -->
+  <div id="phase2Modal" class="hidden fixed inset-0 z-50 bg-[#1B1715]/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5 overflow-y-auto">
+    <div class="bg-[#FAF7F2] rounded-3xl max-w-4xl w-full max-h-[92vh] overflow-y-auto shadow-float border border-[#E8E0D5] my-auto modal-panel">
+      <div class="sticky top-0 bg-white/95 backdrop-blur-md px-5 sm:px-6 py-4 border-b border-[#E8E0D5] flex items-center justify-between gap-3 z-10">
+        <div>
+          <span class="inline-block px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider bg-[#FEF4E2] text-[#B86B14] border border-[#F3D299] rounded-full">Minh họa quy trình vận hành • Giai đoạn 2</span>
+          <h3 class="text-lg sm:text-xl font-serif font-bold text-[#231F1D] mt-1">Quản trị đa cửa hàng &amp; Giao dịch Doanh nghiệp B2B</h3>
+        </div>
+        <button onclick="closePhase2Modal()" class="w-8 h-8 flex items-center justify-center text-[#6E655F] hover:text-[#231F1D] bg-[#FAF7F2] hover:bg-[#F4EFE6] border border-[#E8E0D5] rounded-full">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <!-- Phase 2 Tabs -->
+      <div class="px-5 sm:px-6 pt-3 bg-white border-b border-[#E8E0D5] flex gap-3 overflow-x-auto no-scrollbar">
+        <button id="p2TabSeller" onclick="switchPhase2Tab('seller')" class="px-4 py-3 text-xs font-bold border-b-2 border-[#C84B31] text-[#C84B31] shrink-0">
+          1. Seller Dashboard (Mô phỏng đăng mẻ hàng)
+        </button>
+        <button id="p2TabB2b" onclick="switchPhase2Tab('b2b')" class="px-4 py-3 text-xs font-semibold border-b-2 border-transparent text-[#6E655F] hover:text-[#231F1D] shrink-0">
+          2. Hợp đồng điện tử &amp; Xuất hóa đơn B2B
+        </button>
+      </div>
+
+      <!-- TAB 1: SELLER DASHBOARD -->
+      <div id="p2SellerPanel" class="p-5 sm:p-6 space-y-5">
+        <div class="bg-[#E9F3ED] border border-[#234E38]/20 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-2 text-xs">
+          <div class="flex items-center gap-2.5">
+            <span class="px-3 py-1 rounded-full bg-[#234E38] text-white font-bold">Partner • Tiệm Bánh Bơ Lạt</span>
+            <span class="text-[#234E38] font-medium">Phân quyền: Quản lý mẻ hàng &amp; tồn kho theo giờ</span>
+          </div>
+          <span class="text-[11px] text-[#234E38] font-semibold">Đăng xong xuất hiện ngay trên Bảng tin trang chủ</span>
+        </div>
+
+        <form id="sellerPublishForm" onsubmit="publishSellerBatch(event)" class="bg-white border border-[#E8E0D5] rounded-2xl p-5 grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs shadow-sm">
+          <div class="sm:col-span-2">
+            <label class="block font-semibold text-[#6E655F] mb-1.5">Tên sản phẩm vừa ra lò *</label>
+            <input id="slName" type="text" required placeholder="VD: Bánh Su Kem Vỏ Giòn Matcha (Hộp 4 cái)" class="w-full px-3.5 py-2.5 bg-[#FAF7F2] border border-[#E8E0D5] rounded-xl focus:outline-none focus:bg-white focus:border-[#C84B31]" />
+          </div>
+          <div>
+            <label class="block font-semibold text-[#6E655F] mb-1.5">Mã sản phẩm (SKU) *</label>
+            <input id="slSku" type="text" required value="BN-NEW01" class="w-full px-3.5 py-2.5 bg-[#FAF7F2] border border-[#E8E0D5] rounded-xl font-mono uppercase tabular-nums focus:outline-none focus:bg-white focus:border-[#C84B31]" />
+          </div>
+          <div>
+            <label class="block font-semibold text-[#6E655F] mb-1.5">Danh mục *</label>
+            <select id="slCategory" class="w-full px-3.5 py-2.5 bg-[#FAF7F2] border border-[#E8E0D5] rounded-xl">
+              <option value="banh-me">Bánh ra lò theo mẻ</option>
+              <option value="banh-kem">Bánh kem thiết kế</option>
+              <option value="hoa-mini">Hoa mini để bàn</option>
+              <option value="hoa-nghe-thuat">Hoa nghệ thuật</option>
+              <option value="do-uong">Đồ uống thủ công</option>
+            </select>
+          </div>
+          <div>
+            <label class="block font-semibold text-[#6E655F] mb-1.5">Giá niêm yết (VNĐ) *</label>
+            <input id="slPrice" type="number" required min="20000" step="1000" value="95000" class="w-full px-3.5 py-2.5 bg-[#FAF7F2] border border-[#E8E0D5] rounded-xl tabular-nums focus:outline-none focus:bg-white focus:border-[#C84B31]" />
+          </div>
+          <div>
+            <label class="block font-semibold text-[#6E655F] mb-1.5">Số lượng tồn kho thực tế (số nguyên) *</label>
+            <input id="slStock" type="number" required min="1" max="50" value="5" class="w-full px-3.5 py-2.5 bg-[#FAF7F2] border border-[#E8E0D5] rounded-xl tabular-nums focus:outline-none focus:bg-white focus:border-[#C84B31]" />
+          </div>
+          <div>
+            <label class="block font-semibold text-[#6E655F] mb-1.5">Khung giờ ra lò</label>
+            <select id="slSlot" class="w-full px-3.5 py-2.5 bg-[#FAF7F2] border border-[#E8E0D5] rounded-xl">
+              <option value="15:30">Mẻ chiều 15:30</option>
+              <option value="16:00">Hoa vừa cắm 16:00</option>
+              <option value="11:30">Mẻ trưa 11:30</option>
+              <option value="07:30">Mẻ sáng 07:30</option>
+            </select>
+          </div>
+          <div class="flex items-end pb-1">
+            <label class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-[#FEF4E2] border border-[#F3D299] font-semibold text-[#B86B14] cursor-pointer w-full">
+              <input id="slIsEod" type="checkbox" class="accent-[#B86B14]" />
+              <span>Gắn nhãn “Ưu đãi cuối ngày -20%”</span>
+            </label>
+          </div>
+          <div class="sm:col-span-2 pt-2">
+            <button type="submit" class="px-6 py-3 text-xs font-bold text-white bg-[#C84B31] hover:bg-[#AD3B23] rounded-full shadow-md shadow-[#C84B31]/20 transition-all">
+              Đăng mẻ hàng lên Bảng tin ngay →
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- TAB 2: B2B E-CONTRACT & E-INVOICE -->
+      <div id="p2B2bPanel" class="hidden p-5 sm:p-6 space-y-5 text-xs">
+        <!-- Visual 3-Step Digital Signature Workflow -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+          <div class="p-4 bg-white border border-[#E8E0D5] rounded-2xl shadow-sm">
+            <div class="inline-block px-2.5 py-0.5 rounded-full bg-[#FCF0EC] text-[#C84B31] font-bold text-[11px]">Bước 1 • Xác thực MST</div>
+            <div class="font-bold text-[#231F1D] mt-2 text-sm">Tra cứu pháp nhân doanh nghiệp</div>
+            <p class="text-[#6E655F] mt-1 leading-relaxed">Đối chiếu mã số thuế &amp; thông tin đại diện pháp luật tự động.</p>
+          </div>
+          <div class="p-4 bg-white border border-[#E8E0D5] rounded-2xl shadow-sm">
+            <div class="inline-block px-2.5 py-0.5 rounded-full bg-[#E9F3ED] text-[#234E38] font-bold text-[11px]">Bước 2 • Ký số CA / Token</div>
+            <div class="font-bold text-[#231F1D] mt-2 text-sm">Hợp đồng điện tử pháp lý</div>
+            <p class="text-[#6E655F] mt-1 leading-relaxed">Tích hợp chứng thư số VNPT-CA / Viettel-CA cho hợp đồng đối tác &amp; khách B2B.</p>
+          </div>
+          <div class="p-4 bg-white border border-[#E8E0D5] rounded-2xl shadow-sm">
+            <div class="inline-block px-2.5 py-0.5 rounded-full bg-[#FEF4E2] text-[#B86B14] font-bold text-[11px]">Bước 3 • Hóa đơn VAT</div>
+            <div class="font-bold text-[#231F1D] mt-2 text-sm">Xuất hóa đơn tập trung cuối tháng</div>
+            <p class="text-[#6E655F] mt-1 leading-relaxed">Tổng hợp đơn tiệc trà chiều, hoa sinh nhật nhân sự và gửi file XML/PDF qua email.</p>
+          </div>
+        </div>
+
+        <form id="b2bWorkflowForm" onsubmit="submitB2bDemo(event)" class="bg-white border border-[#E8E0D5] rounded-2xl p-5 grid grid-cols-1 sm:grid-cols-2 gap-4 shadow-sm">
+          <div>
+            <label class="block font-semibold text-[#6E655F] mb-1.5">Tên doanh nghiệp / Đối tác *</label>
+            <input id="b2bCompName" type="text" required placeholder="Công ty TNHH Giải Pháp Số Minh Khang" class="w-full px-3.5 py-2.5 bg-[#FAF7F2] border border-[#E8E0D5] rounded-xl focus:outline-none focus:bg-white focus:border-[#C84B31]" />
+          </div>
+          <div>
+            <label class="block font-semibold text-[#6E655F] mb-1.5">Mã số thuế doanh nghiệp (MST) *</label>
+            <input id="b2bTaxCode" type="text" required placeholder="0318492710" class="w-full px-3.5 py-2.5 bg-[#FAF7F2] border border-[#E8E0D5] rounded-xl font-mono tabular-nums focus:outline-none focus:bg-white focus:border-[#C84B31]" />
+          </div>
+          <div>
+            <label class="block font-semibold text-[#6E655F] mb-1.5">Email nhận hóa đơn VAT điện tử *</label>
+            <input id="b2bEmail" type="email" required placeholder="ketoan@doanhnghiep.vn" class="w-full px-3.5 py-2.5 bg-[#FAF7F2] border border-[#E8E0D5] rounded-xl focus:outline-none focus:bg-white focus:border-[#C84B31]" />
+          </div>
+          <div>
+            <label class="block font-semibold text-[#6E655F] mb-1.5">Phương thức chứng thực Chữ ký số</label>
+            <select id="b2bCertType" class="w-full px-3.5 py-2.5 bg-[#FAF7F2] border border-[#E8E0D5] rounded-xl">
+              <option>USB Token (VNPT-CA / Viettel-CA)</option>
+              <option>Chữ ký số từ xa (Remote Signing)</option>
+              <option>Đăng ký cấp mới khi ký hợp đồng</option>
+            </select>
+          </div>
+          <div class="sm:col-span-2 flex flex-wrap items-center justify-between gap-3 pt-2">
+            <span class="inline-flex items-center gap-2 text-[11px] font-semibold text-[#234E38]">
+              <span class="w-2 h-2 rounded-full bg-[#234E38] live-dot"></span>
+              Trạng thái cổng chứng thực CA (Mô phỏng): Sẵn sàng kết nối
+            </span>
+            <button type="submit" class="px-5 py-2.5 text-xs font-bold text-white bg-[#231F1D] hover:bg-[#C84B31] rounded-full transition-colors">
+              Mô phỏng ký số &amp; Gửi yêu cầu B2B
+            </button>
+          </div>
+        </form>
+
+        <div id="b2bDemoResult" class="hidden bg-[#E9F3ED] border border-[#234E38]/30 rounded-2xl p-4 text-[#234E38] space-y-1"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toastEl" class="hidden fixed top-20 right-4 z-[70] bg-[#231F1D] text-white text-xs font-medium px-4 py-3 rounded-2xl shadow-float border border-white/15 flex items-center gap-2.5 max-w-xs modal-panel">
+    <span class="w-2 h-2 rounded-full bg-[#E97A62] shrink-0"></span>
+    <span id="toastMsg"></span>
+  </div>
+
+  <!-- ==================== APPLICATION JAVASCRIPT ==================== -->
+  <script>
+    // =========================================================================
+    // 1. DISTRICTS, 4 LOCAL PARTNER SHOPS & 12 CURATED PRODUCTS
+    // =========================================================================
+    const DISTRICTS = {
+      'binh-thanh': { name: 'Quận Bình Thạnh', short: 'Bình Thạnh', defaultStreet: '218 Điện Biên Phủ, P.17' },
+      'quan-1':     { name: 'Quận 1', short: 'Quận 1', defaultStreet: '68 Nguyễn Huệ, P. Bến Nghé' },
+      'quan-3':     { name: 'Quận 3', short: 'Quận 3', defaultStreet: '124 Võ Văn Tần, P. Võ Thị Sáu' },
+      'phu-nhuan':  { name: 'Quận Phú Nhuận', short: 'Phú Nhuận', defaultStreet: '95 Phan Xích Long, P.2' },
+      'thu-duc':    { name: 'TP. Thủ Đức', short: 'TP. Thủ Đức', defaultStreet: '45 Thảo Điền, P. Thảo Điền' }
+    };
+
+    const SHOPS = [
+      {
+        id: 'bo-lat',
+        name: 'Tiệm Bánh Bơ Lạt',
+        address: '142 Phan Xích Long, P.2, Q. Phú Nhuận',
+        hours: '07:00 – 21:00',
+        avatar: 'https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=240&q=80',
+        desc: 'Lò bánh nướng thủ công dùng 100% bơ Pháp, ra lò 3 mẻ cố định mỗi ngày.',
+        distances: { 'binh-thanh': 1.1, 'quan-1': 2.9, 'quan-3': 2.2, 'phu-nhuan': 0.8, 'thu-duc': 4.4 },
+        reviews: [
+          { user: 'Ngọc Anh', rating: 5, date: 'Hôm nay, 14:20', text: 'Croissant giao tới còn ấm, tách lớp giòn rụm đúng như ảnh thật tiệm chụp.', photo: 'https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=400&q=80' },
+          { user: 'Quốc Khánh', rating: 5, date: 'Hôm qua', text: 'Đặt mẻ 15:30 cho văn phòng, bánh tart trứng mịn thơm không bị tanh.', photo: '' }
+        ]
+      },
+      {
+        id: 'nha-nang',
+        name: 'Florist Nhà Nắng',
+        address: '86 Nguyễn Công Trứ, P.19, Q. Bình Thạnh',
+        hours: '07:30 – 21:30',
+        avatar: 'https://images.unsplash.com/photo-1487530811176-3780de880c2d?auto=format&fit=crop&w=240&q=80',
+        desc: 'Tiệm hoa nghệ thuật cắm mới theo khung giờ, hoa nhập Đà Lạt & Hà Lan mỗi sáng.',
+        distances: { 'binh-thanh': 0.8, 'quan-1': 1.3, 'quan-3': 2.5, 'phu-nhuan': 2.8, 'thu-duc': 3.6 },
+        reviews: [
+          { user: 'Đức Huy', rating: 5, date: 'Hôm nay, 11:10', text: 'Mua bó hồng Juliet tặng gấp sinh nhật, giá rõ ràng không cần inbox chờ đợi.', photo: 'https://images.unsplash.com/photo-1561181286-d3fee7d55364?auto=format&fit=crop&w=400&q=80' },
+          { user: 'Bảo Trân', rating: 4, date: '2 ngày trước', text: 'Hoa tươi giữ được gần 5 ngày, giấy gói tinh tế y hình.', photo: '' }
+        ]
+      },
+      {
+        id: 'me-nuong',
+        name: 'Mẻ Nướng Sài Gòn',
+        address: '54 Võ Văn Tần, P. Võ Thị Sáu, Q.3',
+        hours: '07:00 – 21:30',
+        avatar: 'https://images.unsplash.com/photo-1517433670267-08bbd4be890f?auto=format&fit=crop&w=240&q=80',
+        desc: 'Chuyên bánh Bento tối giản, Tiramisu Ý và đồ uống thủ công pha mới hằng ngày.',
+        distances: { 'binh-thanh': 3.1, 'quan-1': 1.0, 'quan-3': 0.8, 'phu-nhuan': 2.3, 'thu-duc': 4.9 },
+        reviews: [
+          { user: 'Minh Khôi', rating: 5, date: 'Hôm qua', text: 'Bánh Bento dâu tây ít ngọt, giao GrabExpress 25 phút vẫn nguyên vẹn form.', photo: 'https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=400&q=80' },
+          { user: 'Phương Thảo', rating: 5, date: '3 ngày trước', text: 'Tiramisu đậm vị cà phê và Cold Brew cam vàng uống rất hợp buổi chiều.', photo: '' }
+        ]
+      },
+      {
+        id: 'cuc-dai',
+        name: 'Tiệm Hoa Cúc Dại',
+        address: '29 Nguyễn Gia Trí (D2), P.25, Q. Bình Thạnh',
+        hours: '08:00 – 21:00',
+        avatar: 'https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=240&q=80',
+        desc: 'Hoa mini để bàn văn phòng, hoa cắt cành cuối ngày và giỏ hoa chúc mừng sẵn ngay.',
+        distances: { 'binh-thanh': 1.2, 'quan-1': 3.5, 'quan-3': 4.1, 'phu-nhuan': 3.2, 'thu-duc': 2.1 },
+        reviews: [
+          { user: 'Thảo Vy', rating: 5, date: 'Hôm nay, 10:05', text: 'Bó hướng dương mini dễ thương lắm, đặt cuối ngày còn được giảm 20%.', photo: 'https://images.unsplash.com/photo-1597848212624-a19eb35e2651?auto=format&fit=crop&w=400&q=80' },
+          { user: 'Hoàng Nam', rating: 5, date: '2 ngày trước', text: 'Giỏ hoa chúc mừng giao đúng hẹn, ảnh thực tế 100%.', photo: '' }
+        ]
+      }
+    ];
+
+    let PRODUCTS = [
+      // TIER 1: TRAFFIC DRIVERS
+      {
+        id: 'p1', sku: 'BN-BK01',
+        name: 'Croissant Bơ Pháp Ngàn Lớp (Hộp 2 cái)',
+        shopId: 'bo-lat', category: 'banh-me', catLabel: 'Bánh ra lò theo mẻ',
+        slot: '15:30', timestamp: 'Vừa ra lò 15:30', freshnessRank: 1,
+        price: 88000, originalPrice: null, isEod: false, eodDiscountLabel: '',
+        stock: 5, unit: 'phần', soldTotal: 342, avgPerDay: 24,
+        specs: {
+          size: '2 bánh lớn (85g/cái) • Hộp giấy kraft thoáng khí',
+          flavor: 'Bơ lạt Pháp Elle & Vire 82%, vỏ giòn rụm',
+          completedAt: '15:30 hôm nay tại lò',
+          storage: 'Ngon nhất trong 6 giờ hoặc làm nóng nồi chiên 160°C trong 2 phút'
+        },
+        images: [
+          'https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=900&q=80',
+          'https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=900&q=80'
+        ],
+        reviews: [
+          { user: 'Lan Phương', rating: 5, date: 'Hôm nay, 15:48', text: 'Vừa ra lò đặt nhận trong 20 phút còn nóng giòn.', photo: 'https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=300&q=80' }
+        ]
+      },
+      {
+        id: 'p2', sku: 'BN-BK02',
+        name: 'Tart Trứng Ngàn Lớp Nướng Caramel (Hộp 4 cái)',
+        shopId: 'bo-lat', category: 'banh-me', catLabel: 'Bánh ra lò theo mẻ',
+        slot: '15:30', timestamp: 'Vừa ra lò 15:30', freshnessRank: 2,
+        price: 76000, originalPrice: 95000, isEod: true, eodDiscountLabel: 'Ưu đãi cuối ngày -20%',
+        stock: 4, unit: 'hộp', soldTotal: 289, avgPerDay: 19,
+        specs: {
+          size: 'Hộp 4 bánh đường kính 6.5cm',
+          flavor: 'Kem trứng béo mịn, mặt nướng cháy nhẹ caramel',
+          completedAt: '15:30 hôm nay',
+          storage: 'Dùng ngon trong ngày hoặc giữ mát tủ lạnh 24h'
+        },
+        images: [
+          'https://images.unsplash.com/photo-1621303837174-89787a7d4729?auto=format&fit=crop&w=900&q=80',
+          'https://images.unsplash.com/photo-1519915028121-7d3463d20b13?auto=format&fit=crop&w=900&q=80'
+        ],
+        reviews: [
+          { user: 'Tấn Phát', rating: 5, date: 'Hôm qua', text: 'Giá ưu đãi cuối ngày siêu hời, nhân kem rất thơm.', photo: '' }
+        ]
+      },
+      {
+        id: 'p3', sku: 'BN-BK03',
+        name: 'Tiramisu Cacao Ý Mascarpone (Hộp thiếc 350g)',
+        shopId: 'me-nuong', category: 'banh-me', catLabel: 'Bánh ra lò theo mẻ',
+        slot: '11:30', timestamp: 'Hoàn thiện 11:30', freshnessRank: 5,
+        price: 125000, originalPrice: null, isEod: false, eodDiscountLabel: '',
+        stock: 6, unit: 'hộp', soldTotal: 215, avgPerDay: 14,
+        specs: {
+          size: 'Hộp thiếc 10x10cm (350g) kèm đá gel giữ lạnh',
+          flavor: 'Mascarpone Ý, espresso rang mộc, cacao nguyên chất',
+          completedAt: '11:30 hôm nay',
+          storage: 'Bảo quản ngăn mát 2–5°C, dùng ngon trong 48 giờ'
+        },
+        images: [
+          'https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?auto=format&fit=crop&w=900&q=80',
+          'https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=900&q=80'
+        ],
+        reviews: [
+          { user: 'Khánh Vy', rating: 5, date: '2 ngày trước', text: 'Không quá ngọt, thơm mùi cà phê thật.', photo: '' }
+        ]
+      },
+      {
+        id: 'p4', sku: 'BN-BK04',
+        name: 'Cookies Socola Đen Muối Biển (Túi 4 bánh lớn)',
+        shopId: 'bo-lat', category: 'banh-me', catLabel: 'Bánh ra lò theo mẻ',
+        slot: '07:30', timestamp: 'Vừa ra lò 07:30', freshnessRank: 9,
+        price: 62000, originalPrice: 82000, isEod: true, eodDiscountLabel: 'Ưu đãi cuối ngày -24%',
+        stock: 3, unit: 'túi', soldTotal: 198, avgPerDay: 15,
+        specs: {
+          size: '4 bánh lớn (60g/cái) • Túi zip giữ giòn',
+          flavor: 'Bơ nâu nấu chậm, socola Marou 70%, muối biển hạt mịn',
+          completedAt: '07:30 hôm nay',
+          storage: 'Nhiệt độ phòng 3 ngày trong túi kín'
+        },
+        images: [
+          'https://images.unsplash.com/photo-1499636136210-6f4ee915583e?auto=format&fit=crop&w=900&q=80',
+          'https://images.unsplash.com/photo-1558961363-fa8fdf82db35?auto=format&fit=crop&w=900&q=80'
+        ],
+        reviews: []
+      },
+      {
+        id: 'p5', sku: 'BN-FL01',
+        name: 'Bó Hoa Hướng Dương Mini Để Bàn Văn Phòng',
+        shopId: 'cuc-dai', category: 'hoa-mini', catLabel: 'Hoa mini để bàn',
+        slot: '16:00', timestamp: 'Vừa cắm 16:00', freshnessRank: 3,
+        price: 99000, originalPrice: 125000, isEod: true, eodDiscountLabel: 'Ưu đãi cuối ngày -21%',
+        stock: 3, unit: 'bó', soldTotal: 264, avgPerDay: 17,
+        specs: {
+          size: '3 bông hướng dương mini + cúc tana • Cao 28cm',
+          flavor: 'Tông vàng nắng ấm, gói giấy kraft tối giản',
+          completedAt: '16:00 hôm nay',
+          storage: 'Cắm nước sạch, thay nước mỗi ngày, tươi 4–5 ngày'
+        },
+        images: [
+          'https://images.unsplash.com/photo-1597848212624-a19eb35e2651?auto=format&fit=crop&w=900&q=80',
+          'https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=900&q=80'
+        ],
+        reviews: [
+          { user: 'Hà My', rating: 5, date: 'Hôm qua', text: 'Để bàn làm việc sáng bừng góc phòng, giao cực nhanh.', photo: '' }
+        ]
+      },
+      {
+        id: 'p6', sku: 'BN-FL02',
+        name: 'Bình Hoa Tulip Trắng Mini Kèm Bình Thủy Tinh',
+        shopId: 'nha-nang', category: 'hoa-mini', catLabel: 'Hoa mini để bàn',
+        slot: '16:00', timestamp: 'Vừa cắm 16:05', freshnessRank: 2,
+        price: 175000, originalPrice: null, isEod: false, eodDiscountLabel: '',
+        stock: 2, unit: 'bình', soldTotal: 148, avgPerDay: 10,
+        specs: {
+          size: '5 cành Tulip Hà Lan + Bình thủy tinh cao 16cm',
+          flavor: 'Tông trắng kem thanh lịch, hoa búp chớm nở',
+          completedAt: '16:05 hôm nay',
+          storage: 'Đặt nơi mát tránh nắng trực tiếp, tặng kèm gói dưỡng hoa'
+        },
+        images: [
+          'https://images.unsplash.com/photo-1520763185298-1b434c919102?auto=format&fit=crop&w=900&q=80',
+          'https://images.unsplash.com/photo-1582794543139-8ac9cb0f7b11?auto=format&fit=crop&w=900&q=80'
+        ],
+        reviews: []
+      },
+      {
+        id: 'p7', sku: 'BN-DR01',
+        name: 'Cold Brew Cam Vàng Thủ Công (Chai 330ml)',
+        shopId: 'me-nuong', category: 'do-uong', catLabel: 'Đồ uống thủ công',
+        slot: '07:30', timestamp: 'Đóng chai 07:30', freshnessRank: 10,
+        price: 58000, originalPrice: null, isEod: false, eodDiscountLabel: '',
+        stock: 9, unit: 'chai', soldTotal: 412, avgPerDay: 28,
+        specs: {
+          size: 'Chai thủy tinh 330ml (không đá giữ nguyên vị)',
+          flavor: 'Arabica Cầu Đất ủ lạnh 18 giờ, hậu vị cam vàng thanh mát',
+          completedAt: '07:30 hôm nay',
+          storage: 'Giữ lạnh ngăn mát, ngon nhất trong 48 giờ'
+        },
+        images: [
+          'https://images.unsplash.com/photo-1517701550927-30cf4ba1dba5?auto=format&fit=crop&w=900&q=80',
+          'https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=900&q=80'
+        ],
+        reviews: []
+      },
+      {
+        id: 'p8', sku: 'BN-DR02',
+        name: 'Trà Vải Hoa Nhài Ủ Lạnh (Chai 350ml)',
+        shopId: 'me-nuong', category: 'do-uong', catLabel: 'Đồ uống thủ công',
+        slot: '11:30', timestamp: 'Pha mới 11:30', freshnessRank: 6,
+        price: 52000, originalPrice: null, isEod: false, eodDiscountLabel: '',
+        stock: 8, unit: 'chai', soldTotal: 305, avgPerDay: 21,
+        specs: {
+          size: 'Chai 350ml kèm 3 trái vải tươi giòn',
+          flavor: 'Trà lài Bảo Lộc ủ lạnh ít đường, thơm dịu tự nhiên',
+          completedAt: '11:30 hôm nay',
+          storage: 'Uống lạnh trực tiếp hoặc thêm đá viên'
+        },
+        images: [
+          'https://images.unsplash.com/photo-1556679343-c7306c1976bc?auto=format&fit=crop&w=900&q=80',
+          'https://images.unsplash.com/photo-1544145945-f90425340c7e?auto=format&fit=crop&w=900&q=80'
+        ],
+        reviews: []
+      },
+
+      // TIER 2: PROFIT DRIVERS (UNIQUE / LIMITED)
+      {
+        id: 'p9', sku: 'BN-CK01',
+        name: 'Bánh Kem Bento Dâu Tây Tươi (Mẫu Sẵn #14)',
+        shopId: 'me-nuong', category: 'banh-kem', catLabel: 'Bánh kem thiết kế',
+        slot: '15:30', timestamp: 'Trang trí 15:25', freshnessRank: 2,
+        price: 360000, originalPrice: null, isEod: false, eodDiscountLabel: '',
+        stock: 1, unit: 'ổ', soldTotal: 176, avgPerDay: 11,
+        specs: {
+          size: 'Size 12cm (2–4 người ăn) • Kèm hộp bã mía & nến',
+          flavor: 'Cốt vani mềm ẩm, mứt dâu Đà Lạt tự nấu, kem whipping ít ngọt',
+          completedAt: '15:25 hôm nay',
+          storage: 'Giữ ngăn mát tủ lạnh, tặng kèm túi đá gel khi giao'
+        },
+        images: [
+          'https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=900&q=80',
+          'https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&w=900&q=80'
+        ],
+        reviews: [
+          { user: 'Anh Tuấn', rating: 5, date: 'Hôm qua', text: 'Mẫu sẵn rất đẹp, nhờ tiệm viết thêm chữ lên bánh cực khéo.', photo: 'https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=300&q=80' }
+        ]
+      },
+      {
+        id: 'p10', sku: 'BN-CK02',
+        name: 'Bánh Sinh Nhật Matcha Uji Kem Tươi (Size 16cm)',
+        shopId: 'bo-lat', category: 'banh-kem', catLabel: 'Bánh kem thiết kế',
+        slot: '11:30', timestamp: 'Trang trí 11:45', freshnessRank: 4,
+        price: 495000, originalPrice: 580000, isEod: true, eodDiscountLabel: 'Ưu đãi cuối ngày -15%',
+        stock: 2, unit: 'ổ', soldTotal: 112, avgPerDay: 7,
+        specs: {
+          size: 'Size 16cm (6–8 người ăn) • Cao 9cm',
+          flavor: 'Bột trà xanh Uji Nhật Bản, kem tươi béo nhẹ thanh mát',
+          completedAt: '11:45 hôm nay',
+          storage: 'Giữ lạnh 2–5°C, dùng ngon nhất trong 24 giờ'
+        },
+        images: [
+          'https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&w=900&q=80',
+          'https://images.unsplash.com/photo-1519340333755-56e9c1d04579?auto=format&fit=crop&w=900&q=80'
+        ],
+        reviews: []
+      },
+      {
+        id: 'p11', sku: 'BN-FL03',
+        name: 'Bó Hoa Hồng Kem Pastel Độc Bản (Mẫu #08)',
+        shopId: 'nha-nang', category: 'hoa-nghe-thuat', catLabel: 'Hoa nghệ thuật',
+        slot: '16:00', timestamp: 'Vừa cắm 16:08', freshnessRank: 1,
+        price: 680000, originalPrice: null, isEod: false, eodDiscountLabel: '',
+        stock: 1, unit: 'bó', soldTotal: 186, avgPerDay: 9,
+        specs: {
+          size: '15 cành hồng Juliet & hồng kem dâu • Cao 50cm × Rộng 38cm',
+          flavor: 'Tông cam kem pastel nhẹ nhàng, giấy lụa Hàn Quốc + lá bạc',
+          completedAt: '16:08 hôm nay (Duy nhất 1 mẫu)',
+          storage: 'Có bông giữ ẩm gốc hoa, tặng kèm túi giấy trong suốt'
+        },
+        images: [
+          'https://images.unsplash.com/photo-1561181286-d3fee7d55364?auto=format&fit=crop&w=900&q=80',
+          'https://images.unsplash.com/photo-1526047932273-341f2a7631f9?auto=format&fit=crop&w=900&q=80'
+        ],
+        reviews: [
+          { user: 'Minh Quân', rating: 5, date: '2 ngày trước', text: 'Ảnh chụp tại tiệm sao nhận y hệt vậy, bạn gái rất thích.', photo: '' }
+        ]
+      },
+      {
+        id: 'p12', sku: 'BN-FL04',
+        name: 'Giỏ Hoa Cúc Mẫu Đơn & Tulip Chúc Mừng',
+        shopId: 'cuc-dai', category: 'hoa-nghe-thuat', catLabel: 'Hoa nghệ thuật',
+        slot: '16:00', timestamp: 'Vừa cắm 16:02', freshnessRank: 3,
+        price: 890000, originalPrice: null, isEod: false, eodDiscountLabel: '',
+        stock: 1, unit: 'giỏ', soldTotal: 94, avgPerDay: 5,
+        specs: {
+          size: '6 cúc mẫu đơn nhập + 5 tulip + hồng kem • Giỏ mây đan 45cm',
+          flavor: 'Tông hồng phấn – kem sáng sang trọng, phù hợp tặng khai trương/sinh nhật',
+          completedAt: '16:02 hôm nay (Duy nhất 1 giỏ)',
+          storage: 'Cắm xốp giữ ẩm chuyên dụng, tươi 4–6 ngày'
+        },
+        images: [
+          'https://images.unsplash.com/photo-1526047932273-341f2a7631f9?auto=format&fit=crop&w=900&q=80',
+          'https://images.unsplash.com/photo-1582794543139-8ac9cb0f7b11?auto=format&fit=crop&w=900&q=80'
+        ],
+        reviews: []
+      }
+    ];
+
+    // Cross-sell quick add items
+    const CROSS_SELL_ADDONS = [
+      { id: 'addon-card', sku: 'BN-AD01', name: 'Thiệp thủ công ép hoa khô', price: 25000, forTypes: ['banh-kem', 'hoa-mini', 'hoa-nghe-thuat', 'custom'], image: 'https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=200&q=80' },
+      { id: 'addon-candle', sku: 'BN-AD02', name: 'Bộ nến xoắn sinh nhật & dao gỗ', price: 20000, forTypes: ['banh-kem', 'custom'], image: 'https://images.unsplash.com/photo-1558301211-0d8c8ddee6ec?auto=format&fit=crop&w=200&q=80' },
+      { id: 'addon-box', sku: 'BN-AD03', name: 'Hộp mica trong suốt thắt ruy băng', price: 35000, forTypes: ['banh-kem', 'hoa-mini', 'hoa-nghe-thuat', 'custom'], image: 'https://images.unsplash.com/photo-1549465220-1a8b9238cd48?auto=format&fit=crop&w=200&q=80' }
+    ];
+
+    const PLATFORM_SERVICE_FEE = 8000;
+
+    // =========================================================================
+    // 2. APPLICATION STATE
+    // =========================================================================
+    const state = {
+      district: 'binh-thanh',
+      street: '218 Điện Biên Phủ, P.17',
+      category: 'all',
+      slot: 'all',
+      maxRadius: 99,
+      search: '',
+      showSoldOut: false,
+      cart: [],
+      voucher: null,
+      softLockSec: 0,
+      softLockTimer: null,
+      softLockExpired: false,
+      activeOrderDraftCode: '',
+      orders: [],
+      activeTrackOrderId: null,
+      activeChatShopId: 'bo-lat',
+      pendingChatImg: null,
+      chatHistory: {
+        'bo-lat': [
+          { from: 'shop', time: '15:30', text: 'Chào bạn! Tiệm Bánh Bơ Lạt đang ra lò mẻ chiều. Bạn cần hỏi thêm về thành phần hay đặt bánh vẽ theo mẫu cứ gửi ảnh vào đây nhé.' }
+        ],
+        'nha-nang': [
+          { from: 'shop', time: '16:00', text: 'Xin chào! Florist Nhà Nắng nhận bó hoa theo tông màu riêng và chụp ảnh duyệt trước khi giao. Bạn gửi ảnh mẫu tham khảo nhé!' }
+        ],
+        'me-nuong': [
+          { from: 'shop', time: '15:25', text: 'Chào bạn, Mẻ Nướng Sài Gòn có thể viết chữ theo yêu cầu lên bánh Bento sẵn ngay trong 10 phút ạ.' }
+        ],
+        'cuc-dai': [
+          { from: 'shop', time: '16:00', text: 'Tiệm Hoa Cúc Dại xin chào! Cần bó hoa mini hay giỏ hoa chúc mừng gấp nhắn tiệm hỗ trợ ngay nhé.' }
+        ]
+      }
+    };
+
+    // Media viewer state for Product Detail Modal
+    let mediaState = {
+      productId: null,
+      tab: 'photo',
+      imgIdx: 0,
+      zoom: 1,
+      panX: 0,
+      panY: 0,
+      dragging: false,
+      startX: 0,
+      startY: 0,
+      videoPlaying: false,
+      videoSec: 0,
+      videoInterval: null,
+      muted: true
+    };
+
+    // =========================================================================
+    // 3. UTILITIES
+    // =========================================================================
+    function formatVND(n) {
+      return new Intl.NumberFormat('vi-VN').format(Math.round(n)) + 'đ';
+    }
+
+    function fallbackImg(el, label) {
+      el.onerror = null;
+      el.src = `https://placehold.co/600x450/FAF7F2/6E655F?text=${encodeURIComponent(label || 'BloomNow')}`;
+    }
+
+    function getShop(shopId) {
+      return SHOPS.find(s => s.id === shopId) || SHOPS[0];
+    }
+
+    function getShopKm(shopId) {
+      const s = getShop(shopId);
+      return s.distances[state.district] || 2.0;
+    }
+
+    function getEtaRange(km) {
+      const minM = Math.max(15, Math.round(12 + km * 6));
+      const maxM = Math.min(60, minM + 10);
+      return `${minM}–${maxM} phút`;
+    }
+
+    function getDeliveryFees() {
+      const km = state.cart.length > 0
+        ? Math.min(...state.cart.map(i => getShopKm(i.shopId)))
+        : 1.5;
+      const grab = Math.min(38000, Math.max(22000, Math.round((18000 + km * 4500) / 1000) * 1000));
+      const aha  = Math.min(32000, Math.max(18000, Math.round((15000 + km * 3800) / 1000) * 1000));
+      return { km, grab, aha };
+    }
+
+    function getShopAvgRating(shop) {
+      if (!shop.reviews.length) return '5.0';
+      const avg = shop.reviews.reduce((s, r) => s + r.rating, 0) / shop.reviews.length;
+      return avg.toFixed(1);
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      document.getElementById('toastMsg').textContent = msg;
+      document.getElementById('toastEl').classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => document.getElementById('toastEl').classList.add('hidden'), 2800);
+    }
+
+    function copyToClipboard(text, message) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(message || 'Đã sao chép');
+      } catch (e) {
+        showToast('Không thể sao chép');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function getNowTimeStr() {
+      const d = new Date();
+      return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+    }
+
+    // =========================================================================
+    // 4. LOCATION, SEARCH & FILTERS
+    // =========================================================================
+    function toggleLocationPopover(force) {
+      const pop = document.getElementById('locationPopover');
+      if (force === false) pop.classList.add('hidden');
+      else pop.classList.toggle('hidden');
+    }
+
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('#locTriggerBtn') && !e.target.closest('#locationPopover')) {
+        document.getElementById('locationPopover').classList.add('hidden');
+      }
+    });
+
+    function applyLocationChange(closeAfter = false) {
+      const newDist = document.getElementById('districtSelect').value;
+      const streetEl = document.getElementById('streetAddressInput');
+      if (newDist !== state.district) {
+        state.district = newDist;
+        streetEl.value = DISTRICTS[newDist].defaultStreet;
+      }
+      state.street = streetEl.value.trim() || DISTRICTS[state.district].defaultStreet;
+
+      document.getElementById('headerLocationText').textContent = `${DISTRICTS[state.district].short} • ${state.street}`;
+      document.getElementById('stripDistrictName').textContent = DISTRICTS[state.district].name;
+
+      renderQuickShops();
+      renderFeed();
+      if (!document.getElementById('checkoutModal').classList.contains('hidden')) {
+        document.getElementById('ckAddress').value = `${state.street}, ${DISTRICTS[state.district].name}`;
+        recalculateCheckout();
+      }
+      if (closeAfter) {
+        toggleLocationPopover(false);
+        showToast(`Đã cập nhật khoảng cách & ETA quanh ${DISTRICTS[state.district].short}`);
+      }
+    }
+
+    function handleSearch(val) {
+      state.search = val.trim().toLowerCase();
+      document.getElementById('desktopSearch').value = val;
+      document.getElementById('mobileSearch').value = val;
+      document.getElementById('clearSearchBtn').classList.toggle('hidden', !state.search);
+      renderFeed();
+    }
+
+    function setCategory(cat) {
+      state.category = cat;
+      document.querySelectorAll('.cat-pill').forEach(btn => {
+        const active = btn.dataset.cat === cat;
+        if (btn.dataset.cat === 'uu-dai') {
+          btn.className = active
+            ? 'cat-pill shrink-0 inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full text-xs font-bold bg-[#B86B14] text-white border border-[#B86B14] shadow-sm transition-all'
+            : 'cat-pill shrink-0 inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full text-xs font-bold bg-[#FEF4E2] text-[#B86B14] border border-[#F3D299] hover:bg-[#FDE9C4] transition-all';
+        } else {
+          btn.className = active
+            ? 'cat-pill shrink-0 inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full text-xs font-bold bg-[#231F1D] text-white shadow-sm transition-all'
+            : 'cat-pill shrink-0 inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full text-xs font-semibold bg-white text-[#231F1D] border border-[#E8E0D5] hover:border-[#C84B31]/50 hover:bg-[#FCF0EC]/40 transition-all';
+        }
+      });
+      renderFeed();
+    }
+
+    function setSlot(slot) {
+      state.slot = slot;
+      document.querySelectorAll('.slot-pill').forEach(btn => {
+        const active = btn.dataset.slot === slot;
+        if (btn.dataset.slot === 'eod') {
+          btn.className = active
+            ? 'slot-pill shrink-0 px-3 py-1.5 rounded-full text-xs font-bold bg-[#B86B14] text-white border border-[#B86B14] transition-all'
+            : 'slot-pill shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold bg-[#FEF4E2] text-[#B86B14] border border-[#F3D299] hover:bg-[#FDE9C4] transition-all';
+        } else {
+          btn.className = active
+            ? 'slot-pill shrink-0 px-3 py-1.5 rounded-full text-xs font-bold bg-[#E9F3ED] text-[#234E38] border border-[#234E38]/25 transition-all'
+            : 'slot-pill shrink-0 px-3 py-1.5 rounded-full text-xs font-medium bg-[#FAF7F2] text-[#6E655F] border border-[#E8E0D5] hover:text-[#231F1D] transition-all';
+        }
+      });
+      renderFeed();
+    }
+
+    function setRadius(r) {
+      state.maxRadius = r;
+      document.querySelectorAll('.rad-pill').forEach(btn => {
+        const active = Number(btn.dataset.rad) === r;
+        btn.className = active
+          ? 'rad-pill px-3 py-1 rounded-full text-xs font-bold bg-[#231F1D] text-white shadow-sm transition-all'
+          : 'rad-pill px-3 py-1 rounded-full text-xs font-medium text-[#6E655F] hover:text-[#231F1D] transition-all';
+      });
+      renderFeed();
+    }
+
+    function toggleShowSoldOut(checked) {
+      state.showSoldOut = checked;
+      renderFeed();
+    }
+
+    function resetAllFilters() {
+      state.search = '';
+      document.getElementById('desktopSearch').value = '';
+      document.getElementById('mobileSearch').value = '';
+      document.getElementById('clearSearchBtn').classList.add('hidden');
+      setCategory('all');
+      setSlot('all');
+      setRadius(99);
+    }
+
+    // =========================================================================
+    // 5. RENDER QUICK SHOPS & HOURLY FEED
+    // =========================================================================
+    function renderQuickShops() {
+      const sorted = [...SHOPS].sort((a, b) => getShopKm(a.id) - getShopKm(b.id));
+      document.getElementById('quickShopsRow').innerHTML = sorted.map(s => {
+        const km = getShopKm(s.id);
+        const avg = getShopAvgRating(s);
+        return `
+          <button onclick="openStoreModal('${s.id}')" class="group shrink-0 flex items-center gap-2.5 pl-1.5 pr-3.5 py-1.5 rounded-full bg-white hover:bg-[#FCF0EC]/60 border border-[#E8E0D5] hover:border-[#C84B31]/40 shadow-sm transition-all text-left">
+            <img src="${s.avatar}" alt="${s.name}" onerror="fallbackImg(this, 'S')" class="w-8 h-8 rounded-full object-cover border border-[#E8E0D5] shrink-0" />
+            <div class="leading-tight">
+              <div class="text-xs font-bold text-[#231F1D] group-hover:text-[#C84B31] transition-colors whitespace-nowrap">${s.name}</div>
+              <div class="text-[10px] font-medium text-[#6E655F] flex items-center gap-1 tabular-nums">
+                <span class="text-[#B86B14] font-bold">${avg}★</span>
+                <span>•</span>
+                <span class="text-[#234E38] font-bold">${km} km</span>
+              </div>
+            </div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderFeed() {
+      const sortBy = document.getElementById('sortSelect').value;
+
+      const matchedBase = PRODUCTS.filter(p => {
+        const km = getShopKm(p.shopId);
+        if (km > state.maxRadius) return false;
+        if (state.category === 'uu-dai') {
+          if (!p.isEod) return false;
+        } else if (state.category !== 'all' && p.category !== state.category) {
+          return false;
+        }
+        if (state.slot === 'eod') {
+          if (!p.isEod) return false;
+        } else if (state.slot !== 'all' && p.slot !== state.slot) {
+          return false;
+        }
+        if (state.search) {
+          const shop = getShop(p.shopId);
+          const hay = `${p.name} ${p.sku} ${shop.name} ${p.catLabel}`.toLowerCase();
+          if (!hay.includes(state.search)) return false;
+        }
+        return true;
+      });
+
+      const soldOutCount = matchedBase.filter(p => p.stock <= 0).length;
+      const autoHideBar = document.getElementById('autoHideBar');
+      if (soldOutCount > 0) {
+        autoHideBar.classList.remove('hidden');
+        document.getElementById('autoHideText').textContent = state.showSoldOut
+          ? `Đang hiển thị kèm ${soldOutCount} sản phẩm đã hết hàng`
+          : `Đã tự động ẩn ${soldOutCount} sản phẩm hết hàng trong mẻ này`;
+      } else {
+        autoHideBar.classList.add('hidden');
+      }
+
+      let visibleList = state.showSoldOut ? matchedBase : matchedBase.filter(p => p.stock > 0);
+
+      visibleList.sort((a, b) => {
+        if ((a.stock === 0) !== (b.stock === 0)) return a.stock === 0 ? 1 : -1;
+        if (sortBy === 'nearest') return getShopKm(a.shopId) - getShopKm(b.shopId);
+        if (sortBy === 'freshest') return a.freshnessRank - b.freshnessRank;
+        if (sortBy === 'bestselling') return b.soldTotal - a.soldTotal;
+        if (sortBy === 'price-asc') return a.price - b.price;
+        return 0;
+      });
+
+      document.getElementById('feedCountText').textContent = `Đang hiển thị ${visibleList.length} sản phẩm sẵn giao gần ${DISTRICTS[state.district].short}`;
+
+      const grid = document.getElementById('productGrid');
+      if (visibleList.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full bg-white border border-[#E8E0D5] rounded-3xl p-12 text-center space-y-3.5 shadow-soft">
+            <div class="w-12 h-12 mx-auto rounded-full bg-[#FAF7F2] border border-[#E8E0D5] flex items-center justify-center text-[#C84B31]">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path stroke-linecap="round" d="m21 21-4.3-4.3"/></svg>
+            </div>
+            <p class="text-base font-serif font-bold text-[#231F1D]">Chưa tìm thấy mẻ bánh hoặc mẫu hoa phù hợp</p>
+            <p class="text-xs text-[#6E655F] max-w-sm mx-auto">Thử mở rộng bán kính giao hàng hoặc xem tất cả các khung giờ ra lò trong ngày.</p>
+            <button onclick="resetAllFilters()" class="px-5 py-2.5 text-xs font-bold text-white bg-[#231F1D] hover:bg-[#C84B31] rounded-full transition-colors">Xem tất cả sản phẩm</button>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = visibleList.map(p => {
+        const shop = getShop(p.shopId);
+        const km = getShopKm(p.shopId);
+        const eta = getEtaRange(km);
+        const soldOut = p.stock <= 0;
+        const stockText = soldOut
+          ? 'Hết hàng mẻ này'
+          : (p.stock === 1 ? `🔥 Duy nhất 1 ${p.unit}` : `Còn ${p.stock} ${p.unit}`);
+
+        return `
+          <article class="group bg-white border border-[#E8E0D5] hover:border-[#C84B31]/40 rounded-2xl overflow-hidden flex flex-col shadow-soft hover:shadow-card-hover hover:-translate-y-1 transition-all duration-300 ${soldOut ? 'opacity-65 grayscale-[20%]' : ''}">
+            <!-- Image Frame -->
+            <div onclick="openProductModal('${p.id}')" class="relative aspect-[4/3] bg-[#F4EFE6] overflow-hidden cursor-pointer">
+              <img src="${p.images[0]}" alt="${p.name}" loading="lazy" onerror="fallbackImg(this, '${p.sku}')" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-out" />
+              <div class="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-black/45 via-black/10 to-transparent pointer-events-none"></div>
+
+              <!-- Live Batch Timestamp Badge -->
+              <span class="absolute top-2.5 left-2.5 inline-flex items-center gap-1.5 px-2.5 py-1 text-[10px] font-semibold rounded-full bg-[#234E38]/90 backdrop-blur-md text-white shadow-sm">
+                <span class="w-1.5 h-1.5 rounded-full bg-[#86EFAC]"></span>
+                ${p.timestamp}
+              </span>
+
+              <!-- End-of-day Deal Badge -->
+              ${p.isEod ? `<span class="absolute top-2.5 right-2.5 px-2.5 py-1 text-[10px] font-bold rounded-full bg-[#FEF4E2]/95 backdrop-blur-md text-[#B86B14] border border-[#F3D299] shadow-sm">${p.eodDiscountLabel}</span>` : ''}
+
+              <!-- Stock Scarcity Pill & SKU -->
+              <div class="absolute bottom-2.5 left-2.5 right-2.5 flex items-center justify-between gap-2">
+                <span class="px-2.5 py-0.5 text-[10px] font-bold rounded-full shadow-sm ${soldOut ? 'bg-[#231F1D]/90 text-white' : (p.stock === 1 ? 'bg-[#C84B31] text-white' : 'bg-white/95 backdrop-blur-md text-[#231F1D]')}">
+                  ${stockText}
+                </span>
+                <span class="px-2 py-0.5 text-[10px] font-mono font-semibold rounded-full bg-black/55 backdrop-blur-sm text-white/95 tabular-nums">
+                  ${p.sku}
+                </span>
+              </div>
+            </div>
+
+            <!-- Card Body -->
+            <div class="p-4 flex-1 flex flex-col">
+              <!-- Shop & Distance Row -->
+              <div class="flex items-center justify-between gap-2 text-[11px] mb-1.5">
+                <button onclick="openStoreModal('${shop.id}')" class="inline-flex items-center gap-1.5 font-semibold text-[#234E38] hover:text-[#C84B31] truncate transition-colors">
+                  <img src="${shop.avatar}" alt="${shop.name}" onerror="fallbackImg(this, 'S')" class="w-4 h-4 rounded-full object-cover border border-[#E8E0D5] shrink-0" />
+                  <span class="truncate hover:underline">${shop.name}</span>
+                </button>
+                <span class="shrink-0 text-[10px] font-semibold text-[#6E655F] bg-[#FAF7F2] px-2 py-0.5 rounded-full border border-[#E8E0D5] tabular-nums">
+                  ${km} km • ${eta}
+                </span>
+              </div>
+
+              <!-- Product Title -->
+              <h3 onclick="openProductModal('${p.id}')" class="text-[14px] font-bold text-[#231F1D] leading-snug line-clamp-2 cursor-pointer group-hover:text-[#C84B31] transition-colors">
+                ${p.name}
+              </h3>
+
+              <!-- Social Proof -->
+              <div class="text-[11px] text-[#6E655F] mt-2 flex items-center gap-1.5 tabular-nums">
+                <span>Đã bán <strong class="text-[#231F1D]">${p.soldTotal}</strong></span>
+                <span class="text-[#D8CFC2]">•</span>
+                <span>TB ${p.avgPerDay}/ngày</span>
+              </div>
+
+              <!-- Price + Actions -->
+              <div class="mt-auto pt-3.5 border-t border-[#F4EFE6] flex items-center justify-between gap-2">
+                <div>
+                  <div class="text-base font-extrabold text-[#C84B31] tabular-nums leading-none">${formatVND(p.price)}</div>
+                  ${p.originalPrice ? `<div class="text-[11px] text-[#9A9088] line-through tabular-nums mt-0.5">${formatVND(p.originalPrice)}</div>` : `<div class="text-[10px] text-[#6E655F] mt-0.5">Giá niêm yết</div>`}
+                </div>
+
+                <div class="flex items-center gap-1.5 shrink-0">
+                  <button onclick="openProductModal('${p.id}')" title="Xem chi tiết & video cận cảnh" class="px-2.5 py-2 text-xs font-semibold text-[#231F1D] bg-[#FAF7F2] hover:bg-[#F4EFE6] border border-[#E8E0D5] rounded-full transition-colors">
+                    Chi tiết
+                  </button>
+                  ${soldOut
+                    ? `<button disabled class="px-3.5 py-2 text-xs font-semibold bg-[#E8E0D5] text-[#6E655F] rounded-full cursor-not-allowed">Hết hàng</button>`
+                    : `<button onclick="addProductToCart('${p.id}')" class="px-3.5 py-2 text-xs font-bold text-white bg-[#C84B31] hover:bg-[#AD3B23] rounded-full shadow-sm shadow-[#C84B31]/20 active:scale-95 transition-all">+ Thêm</button>`
+                  }
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // 6. PRODUCT DETAIL MODAL (ZOOM IN/OUT + PAN + 12S CLOSE-UP VIDEO + REVIEWS)
+    // =========================================================================
+    function openProductModal(productId) {
+      const p = PRODUCTS.find(x => x.id === productId);
+      if (!p) return;
+      stopDetailVideo();
+
+      mediaState = {
+        productId: p.id, tab: 'photo', imgIdx: 0, zoom: 1, panX: 0, panY: 0,
+        dragging: false, startX: 0, startY: 0, videoPlaying: false, videoSec: 0, videoInterval: null, muted: true
+      };
+
+      const shop = getShop(p.shopId);
+      const km = getShopKm(p.shopId);
+      const eta = getEtaRange(km);
+      const soldOut = p.stock <= 0;
+
+      document.getElementById('pmSkuBadge').textContent = `SKU: ${p.sku}`;
+      const shopLink = document.getElementById('pmShopLink');
+      shopLink.textContent = `${shop.name} • ${km} km (${eta})`;
+      shopLink.onclick = () => { closeProductModal(); openStoreModal(shop.id); };
+
+      const allReviews = [...p.reviews, ...shop.reviews.slice(0, 1)];
+      const avgStar = allReviews.length ? (allReviews.reduce((s, r) => s + r.rating, 0) / allReviews.length).toFixed(1) : '5.0';
+
+      document.getElementById('productModalBody').innerHTML = `
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <!-- Interactive Media Viewer -->
+          <div class="lg:col-span-6 space-y-3">
+            <!-- Media Mode Tabs -->
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <div class="inline-flex p-1 bg-white border border-[#E8E0D5] rounded-full text-xs shadow-sm">
+                <button id="mediaTabPhoto" onclick="switchMediaTab('photo')" class="px-3.5 py-1.5 rounded-full font-bold bg-[#231F1D] text-white shadow-sm transition-all">Ảnh chụp thực tế</button>
+                <button id="mediaTabVideo" onclick="switchMediaTab('video')" class="px-3.5 py-1.5 rounded-full font-semibold text-[#6E655F] hover:text-[#231F1D] transition-all">Video cận cảnh (12s)</button>
+              </div>
+              <div id="zoomControls" class="flex items-center gap-1 bg-white border border-[#E8E0D5] rounded-full px-2 py-1 shadow-sm">
+                <button onclick="adjustZoom(-0.35)" title="Thu nhỏ" class="w-6 h-6 rounded-full hover:bg-[#FAF7F2] text-xs font-bold">-</button>
+                <span id="zoomLabel" class="text-[11px] font-mono font-bold text-[#231F1D] min-w-[40px] text-center tabular-nums">100%</span>
+                <button onclick="adjustZoom(0.35)" title="Phóng to" class="w-6 h-6 rounded-full hover:bg-[#FAF7F2] text-xs font-bold">+</button>
+                <button onclick="resetZoom()" title="Đặt lại" class="px-2 h-6 rounded-full bg-[#FAF7F2] hover:bg-[#F4EFE6] text-[10px] font-semibold">Reset</button>
+              </div>
+            </div>
+
+            <!-- TAB 1: ZOOMABLE PHOTO STAGE -->
+            <div id="photoViewerPanel" class="space-y-2.5">
+              <div id="zoomStage" class="relative aspect-[4/3] bg-[#F4EFE6] rounded-2xl overflow-hidden border border-[#E8E0D5] select-none cursor-grab shadow-sm">
+                <img id="zoomImg" src="${p.images[0]}" alt="${p.name}" draggable="false" onerror="fallbackImg(this, '${p.sku}')" class="w-full h-full object-cover transition-transform duration-150 origin-center" />
+                <span class="absolute bottom-3 left-3 px-2.5 py-1 rounded-full bg-black/65 backdrop-blur-sm text-white text-[10px] font-medium pointer-events-none">
+                  Bấm + / - để phóng to &amp; kéo xem cận cảnh lớp bánh / cánh hoa
+                </span>
+              </div>
+              <div class="flex items-center gap-2.5">
+                ${p.images.map((src, i) => `
+                  <button onclick="selectDetailThumb(${i})" class="detail-thumb w-16 h-12 rounded-xl overflow-hidden border-2 transition-all ${i === 0 ? 'border-[#C84B31] scale-105 shadow-sm' : 'border-[#E8E0D5] opacity-75 hover:opacity-100'}">
+                    <img src="${src}" alt="Ảnh ${i + 1}" onerror="fallbackImg(this, '${i + 1}')" class="w-full h-full object-cover" />
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+
+            <!-- TAB 2: 12S CLOSE-UP SHORT VIDEO PLAYER -->
+            <div id="videoViewerPanel" class="hidden space-y-2">
+              <div class="relative aspect-[4/3] bg-[#1B1715] rounded-2xl overflow-hidden border border-[#E8E0D5] shadow-sm">
+                <img id="videoMotionImg" src="${p.images[0]}" alt="Video cận cảnh" onerror="fallbackImg(this, 'Video')" class="w-full h-full object-cover video-paused" />
+                <div class="absolute top-3 left-3 px-3 py-1 rounded-full bg-black/65 backdrop-blur-md text-white text-[11px] font-semibold flex items-center gap-1.5">
+                  <span class="w-2 h-2 rounded-full bg-[#E97A62] live-dot"></span>
+                  <span>Quay trực tiếp tại quầy • ${p.timestamp}</span>
+                </div>
+                <button id="videoCenterPlayBtn" onclick="toggleDetailVideo()" class="absolute inset-0 m-auto w-14 h-14 rounded-full bg-white/90 hover:bg-white text-[#231F1D] shadow-float flex items-center justify-center transition-transform hover:scale-105">
+                  <svg class="w-6 h-6 ml-0.5 text-[#C84B31]" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                </button>
+                <!-- Bottom Controls Bar -->
+                <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/85 via-black/45 to-transparent px-3.5 py-3 flex items-center gap-2.5 text-white text-[11px]">
+                  <button onclick="toggleDetailVideo()" id="videoMiniPlayBtn" class="font-bold px-1.5">Phát</button>
+                  <input id="videoScrubber" type="range" min="0" max="12" step="0.2" value="0" oninput="scrubDetailVideo(this.value)" class="flex-1 accent-[#C84B31] h-1" />
+                  <span id="videoTimeLabel" class="font-mono tabular-nums font-medium">0:00 / 0:12</span>
+                  <button onclick="toggleVideoMute()" id="videoMuteBtn" title="Âm thanh" class="px-1.5 py-0.5 rounded bg-white/15">Tắt tiếng</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Transparent Info & Actions -->
+          <div class="lg:col-span-6 space-y-4">
+            <div>
+              <div class="flex flex-wrap items-center gap-1.5 mb-2.5">
+                <span class="px-2.5 py-1 text-[11px] font-bold rounded-full bg-[#E9F3ED] text-[#234E38]">${p.timestamp}</span>
+                ${p.isEod ? `<span class="px-2.5 py-1 text-[11px] font-bold rounded-full bg-[#FEF4E2] text-[#B86B14] border border-[#F3D299]">${p.eodDiscountLabel}</span>` : ''}
+                <span class="px-2.5 py-1 text-[11px] font-bold rounded-full ${soldOut ? 'bg-[#E8E0D5] text-[#6E655F]' : 'bg-[#FCF0EC] text-[#C84B31]'}">
+                  ${soldOut ? 'Đã hết hàng mẻ này' : `Tồn kho thực tế: ${p.stock} ${p.unit}`}
+                </span>
+              </div>
+              <h2 class="text-xl sm:text-2xl font-serif font-bold text-[#231F1D] leading-snug">${p.name}</h2>
+              <div class="flex items-center gap-2 text-xs text-[#6E655F] mt-2 tabular-nums">
+                <span class="font-bold text-[#B86B14]">${avgStar} ★</span>
+                <span>(${allReviews.length} đánh giá)</span>
+                <span>•</span>
+                <span>Đã bán <strong class="text-[#231F1D]">${p.soldTotal}</strong> (TB ${p.avgPerDay}/ngày)</span>
+              </div>
+            </div>
+
+            <div class="bg-white border border-[#E8E0D5] rounded-2xl p-4 flex items-baseline justify-between shadow-sm">
+              <div class="flex items-baseline gap-2.5">
+                <span class="text-2xl font-extrabold text-[#C84B31] tabular-nums">${formatVND(p.price)}</span>
+                ${p.originalPrice ? `<span class="text-sm text-[#9A9088] line-through tabular-nums">${formatVND(p.originalPrice)}</span>` : ''}
+              </div>
+              <span class="text-[11px] font-semibold text-[#234E38] bg-[#E9F3ED] px-2.5 py-1 rounded-full">Giá niêm yết 100%</span>
+            </div>
+
+            <!-- Structured Specification Table -->
+            <div class="bg-white border border-[#E8E0D5] rounded-2xl overflow-hidden text-xs shadow-sm">
+              <div class="grid grid-cols-12 px-4 py-2.5 bg-[#FAF7F2]/70">
+                <div class="col-span-4 font-semibold text-[#6E655F]">Quy cách</div>
+                <div class="col-span-8 text-[#231F1D] font-medium">${p.specs.size}</div>
+              </div>
+              <div class="grid grid-cols-12 px-4 py-2.5 bg-white border-t border-[#F4EFE6]">
+                <div class="col-span-4 font-semibold text-[#6E655F]">Hương vị / Tông màu</div>
+                <div class="col-span-8 text-[#231F1D]">${p.specs.flavor}</div>
+              </div>
+              <div class="grid grid-cols-12 px-4 py-2.5 bg-[#FAF7F2]/70 border-t border-[#F4EFE6]">
+                <div class="col-span-4 font-semibold text-[#6E655F]">Hoàn thiện</div>
+                <div class="col-span-8 text-[#231F1D]">${p.specs.completedAt}</div>
+              </div>
+              <div class="grid grid-cols-12 px-4 py-2.5 bg-white border-t border-[#F4EFE6]">
+                <div class="col-span-4 font-semibold text-[#6E655F]">Bảo quản</div>
+                <div class="col-span-8 text-[#231F1D]">${p.specs.storage}</div>
+              </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="space-y-2.5 pt-1">
+              <div class="grid grid-cols-2 gap-2.5">
+                <button ${soldOut ? 'disabled' : ''} onclick="addProductToCart('${p.id}'); closeProductModal();" class="py-3 px-4 text-xs sm:text-sm font-bold rounded-full border transition-all ${soldOut ? 'bg-[#E8E0D5] text-[#9A9088] border-[#E8E0D5] cursor-not-allowed' : 'text-[#231F1D] bg-white hover:bg-[#F4EFE6] border-[#231F1D]'}">
+                  + Thêm vào giỏ
+                </button>
+                <button ${soldOut ? 'disabled' : ''} onclick="addProductToCart('${p.id}', true); closeProductModal();" class="py-3 px-4 text-xs sm:text-sm font-bold rounded-full transition-all ${soldOut ? 'bg-[#E8E0D5] text-[#6E655F] cursor-not-allowed' : 'text-white bg-[#C84B31] hover:bg-[#AD3B23] shadow-md shadow-[#C84B31]/25'}">
+                  Mua ngay
+                </button>
+              </div>
+              <button onclick="openChatForProduct('${p.shopId}', '${p.name.replace(/'/g, "\\'")}', '${p.sku}')" class="w-full py-2.5 px-4 text-xs font-bold text-[#234E38] bg-[#E9F3ED] hover:bg-[#DCECE3] border border-[#234E38]/25 rounded-full transition-colors">
+                💬 Chat đặt thiết kế riêng với ${shop.name}
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Customer Reviews inside Product Modal -->
+        <div class="mt-7 pt-6 border-t border-[#E8E0D5] grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-7 space-y-3">
+            <h4 class="text-base font-serif font-bold text-[#231F1D]">Đánh giá &amp; Ảnh thật từ khách đã mua (${allReviews.length})</h4>
+            <div id="pmReviewsList" class="space-y-2.5">
+              ${renderReviewCardsHtml(allReviews)}
+            </div>
+          </div>
+          <div class="lg:col-span-5">
+            <form onsubmit="submitInlineReview(event, '${p.id}', '${p.shopId}', 'pm')" class="bg-white border border-[#E8E0D5] rounded-2xl p-4 sm:p-5 space-y-3 text-xs shadow-sm">
+              <div class="font-bold text-[#231F1D] text-sm">Viết đánh giá sản phẩm</div>
+              <div>
+                <label class="block text-[11px] text-[#6E655F] mb-1">Chọn mức độ hài lòng:</label>
+                <select id="pmRevStar" class="w-full px-3 py-2 bg-[#FAF7F2] border border-[#E8E0D5] rounded-xl font-semibold text-[#B86B14]">
+                  <option value="5">★★★★★ (5 sao - Rất hài lòng)</option>
+                  <option value="4">★★★★☆ (4 sao - Hài lòng)</option>
+                  <option value="3">★★★☆☆ (3 sao - Bình thường)</option>
+                  <option value="2">★★☆☆☆ (2 sao - Chưa tốt)</option>
+                  <option value="1">★☆☆☆☆ (1 sao - Kém)</option>
+                </select>
+              </div>
+              <input id="pmRevName" type="text" required placeholder="Tên của bạn *" class="w-full px-3.5 py-2 bg-[#FAF7F2] border border-[#E8E0D5] rounded-xl focus:outline-none focus:bg-white focus:border-[#C84B31]" />
+              <textarea id="pmRevText" required rows="2" placeholder="Chia sẻ cảm nhận về độ tươi, hương vị, giao hàng..." class="w-full px-3.5 py-2 bg-[#FAF7F2] border border-[#E8E0D5] rounded-xl focus:outline-none focus:bg-white focus:border-[#C84B31]"></textarea>
+              <div>
+                <label class="block text-[11px] text-[#6E655F] mb-1">Tải ảnh chụp thực tế (tùy chọn):</label>
+                <input id="pmRevPhoto" type="file" accept="image/*" class="w-full text-[11px] text-[#6E655F]" />
+              </div>
+              <button type="submit" class="w-full py-2.5 font-bold text-white bg-[#231F1D] hover:bg-[#C84B31] rounded-full transition-colors">Gửi đánh giá</button>
+            </form>
+          </div>
+        </div>
+      `;
+
+      bindZoomDragEvents();
+      document.getElementById('productModal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeProductModal() {
+      stopDetailVideo();
+      document.getElementById('productModal').classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    function renderReviewCardsHtml(reviews) {
+      if (!reviews.length) {
+        return `<div class="text-xs text-[#6E655F] bg-white border border-[#E8E0D5] p-5 rounded-2xl">Chưa có đánh giá nào. Hãy là người đầu tiên chia sẻ ảnh thực tế!</div>`;
+      }
+      return reviews.map(r => `
+        <div class="bg-white border border-[#E8E0D5] rounded-2xl p-4 text-xs space-y-1.5 shadow-sm">
+          <div class="flex items-center justify-between">
+            <span class="font-bold text-[#231F1D]">${r.user}</span>
+            <span class="text-[11px] text-[#6E655F]">${r.date}</span>
+          </div>
+          <div class="text-[#B86B14] text-[11px]">${'★'.repeat(r.rating)}${'☆'.repeat(5 - r.rating)} <span class="text-[#234E38] font-semibold ml-1.5 bg-[#E9F3ED] px-2 py-0.5 rounded-full text-[10px]">Đã mua hàng</span></div>
+          <p class="text-[#231F1D] leading-relaxed pt-0.5">${r.text}</p>
+          ${r.photo ? `<img src="${r.photo}" alt="Ảnh khách chụp" onerror="this.style.display='none'" class="w-20 h-20 rounded-xl object-cover border border-[#E8E0D5] mt-1.5" />` : ''}
+        </div>
+      `).join('');
+    }
+
+    // Zoom & Pan Logic
+    function switchMediaTab(tab) {
+      mediaState.tab = tab;
+      const isPhoto = tab === 'photo';
+      document.getElementById('photoViewerPanel').classList.toggle('hidden', !isPhoto);
+      document.getElementById('zoomControls').classList.toggle('hidden', !isPhoto);
+      document.getElementById('videoViewerPanel').classList.toggle('hidden', isPhoto);
+
+      document.getElementById('mediaTabPhoto').className = isPhoto
+        ? 'px-3.5 py-1.5 rounded-full font-bold bg-[#231F1D] text-white shadow-sm transition-all'
+        : 'px-3.5 py-1.5 rounded-full font-semibold text-[#6E655F] hover:text-[#231F1D] transition-all';
+      document.getElementById('mediaTabVideo').className = !isPhoto
+        ? 'px-3.5 py-1.5 rounded-full font-bold bg-[#231F1D] text-white shadow-sm transition-all'
+        : 'px-3.5 py-1.5 rounded-full font-semibold text-[#6E655F] hover:text-[#231F1D] transition-all';
+
+      if (isPhoto) stopDetailVideo();
+    }
+
+    function selectDetailThumb(idx) {
+      const p = PRODUCTS.find(x => x.id === mediaState.productId);
+      if (!p) return;
+      mediaState.imgIdx = idx;
+      document.getElementById('zoomImg').src = p.images[idx];
+      document.getElementById('videoMotionImg').src = p.images[idx];
+      resetZoom();
+      document.querySelectorAll('.detail-thumb').forEach((el, i) => {
+        el.className = `detail-thumb w-16 h-12 rounded-xl overflow-hidden border-2 transition-all ${i === idx ? 'border-[#C84B31] scale-105 shadow-sm' : 'border-[#E8E0D5] opacity-75 hover:opacity-100'}`;
+      });
+    }
+
+    function adjustZoom(delta) {
+      mediaState.zoom = Math.min(2.75, Math.max(1, Number((mediaState.zoom + delta).toFixed(2))));
+      if (mediaState.zoom === 1) { mediaState.panX = 0; mediaState.panY = 0; }
+      applyZoomTransform();
+    }
+
+    function resetZoom() {
+      mediaState.zoom = 1; mediaState.panX = 0; mediaState.panY = 0;
+      applyZoomTransform();
+    }
+
+    function applyZoomTransform() {
+      const img = document.getElementById('zoomImg');
+      if (!img) return;
+      img.style.transform = `translate(${mediaState.panX}px, ${mediaState.panY}px) scale(${mediaState.zoom})`;
+      document.getElementById('zoomLabel').textContent = `${Math.round(mediaState.zoom * 100)}%`;
+    }
+
+    function bindZoomDragEvents() {
+      const stage = document.getElementById('zoomStage');
+      if (!stage) return;
+      const startDrag = (x, y) => {
+        if (mediaState.zoom <= 1) return;
+        mediaState.dragging = true;
+        mediaState.startX = x - mediaState.panX;
+        mediaState.startY = y - mediaState.panY;
+        stage.style.cursor = 'grabbing';
+      };
+      const moveDrag = (x, y) => {
+        if (!mediaState.dragging) return;
+        const limit = (mediaState.zoom - 1) * 140;
+        mediaState.panX = Math.max(-limit, Math.min(limit, x - mediaState.startX));
+        mediaState.panY = Math.max(-limit, Math.min(limit, y - mediaState.startY));
+        applyZoomTransform();
+      };
+      const endDrag = () => {
+        mediaState.dragging = false;
+        stage.style.cursor = 'grab';
+      };
+      stage.addEventListener('mousedown', e => startDrag(e.clientX, e.clientY));
+      window.addEventListener('mousemove', e => moveDrag(e.clientX, e.clientY));
+      window.addEventListener('mouseup', endDrag);
+      stage.addEventListener('touchstart', e => startDrag(e.touches[0].clientX, e.touches[0].clientY), { passive: true });
+      stage.addEventListener('touchmove', e => moveDrag(e.touches[0].clientX, e.touches[0].clientY), { passive: true });
+      stage.addEventListener('touchend', endDrag);
+    }
+
+    // 12-Second Close-Up Video Player
+    function toggleDetailVideo() {
+      if (mediaState.videoPlaying) stopDetailVideo();
+      else startDetailVideo();
+    }
+
+    function startDetailVideo() {
+      mediaState.videoPlaying = true;
+      const img = document.getElementById('videoMotionImg');
+      if (img) { img.classList.remove('video-paused'); img.classList.add('video-playing'); }
+      const centerBtn = document.getElementById('videoCenterPlayBtn');
+      if (centerBtn) centerBtn.classList.add('hidden');
+      const miniBtn = document.getElementById('videoMiniPlayBtn');
+      if (miniBtn) miniBtn.textContent = 'Tạm dừng';
+
+      clearInterval(mediaState.videoInterval);
+      mediaState.videoInterval = setInterval(() => {
+        mediaState.videoSec = Number(((mediaState.videoSec + 0.2) % 12.2).toFixed(1));
+        if (mediaState.videoSec >= 12) mediaState.videoSec = 0;
+        updateVideoProgressUI();
+      }, 200);
+    }
+
+    function stopDetailVideo() {
+      mediaState.videoPlaying = false;
+      clearInterval(mediaState.videoInterval);
+      const img = document.getElementById('videoMotionImg');
+      if (img) { img.classList.remove('video-playing'); img.classList.add('video-paused'); }
+      const centerBtn = document.getElementById('videoCenterPlayBtn');
+      if (centerBtn) centerBtn.classList.remove('hidden');
+      const miniBtn = document.getElementById('videoMiniPlayBtn');
+      if (miniBtn) miniBtn.textContent = 'Phát';
+    }
+
+    function scrubDetailVideo(val) {
+      mediaState.videoSec = Number(val);
+      updateVideoProgressUI();
+    }
+
+    function updateVideoProgressUI() {
+      const scrub = document.getElementById('videoScrubber');
+      const lbl = document.getElementById('videoTimeLabel');
+      if (scrub) scrub.value = mediaState.videoSec;
+      const s = Math.floor(mediaState.videoSec);
+      if (lbl) lbl.textContent = `0:${s < 10 ? '0' + s : s} / 0:12`;
+    }
+
+    function toggleVideoMute() {
+      mediaState.muted = !mediaState.muted;
+      const btn = document.getElementById('videoMuteBtn');
+      if (btn) btn.textContent = mediaState.muted ? 'Tắt tiếng' : 'Bật tiếng';
+    }
+
+    // Submit Review with FileReader Photo Upload
+    function submitInlineReview(e, productId, shopId, prefix) {
+      e.preventDefault();
+      const rating = Number(document.getElementById(`${prefix}RevStar`).value);
+      const user = document.getElementById(`${prefix}RevName`).value.trim();
+      const text = document.getElementById(`${prefix}RevText`).value.trim();
+      const fileInput = document.getElementById(`${prefix}RevPhoto`);
+
+      const saveReview = (photoDataUrl) => {
+        const reviewObj = { user, rating, date: `Hôm nay, ${getNowTimeStr()}`, text, photo: photoDataUrl || '' };
+        const shop = getShop(shopId);
+        shop.reviews.unshift(reviewObj);
+        if (productId) {
+          const p = PRODUCTS.find(x => x.id === productId);
+          if (p) p.reviews.unshift(reviewObj);
+        }
+        showToast('Cảm ơn bạn đã gửi đánh giá thực tế!');
+        if (prefix === 'pm') openProductModal(productId);
+        else openStoreModal(shopId, 'reviews');
+      };
+
+      if (fileInput && fileInput.files && fileInput.files[0]) {
+        const reader = new FileReader();
+        reader.onload = ev => saveReview(ev.target.result);
+        reader.readAsDataURL(fileInput.files[0]);
+      } else {
+        saveReview('');
+      }
+    }
+
+    // =========================================================================
+    // 7. STORE PROFILE MODAL
+    // =========================================================================
+    function openStoreModal(shopId, defaultTab = 'items') {
+      const shop = getShop(shopId);
+      const km = getShopKm(shopId);
+      const eta = getEtaRange(km);
+      const avgRating = getShopAvgRating(shop);
+      const shopItems = PRODUCTS.filter(p => p.shopId === shopId && p.stock > 0);
+
+      const breakdown = [5, 4, 3, 2, 1].map(star => {
+        const cnt = shop.reviews.filter(r => r.rating === star).length;
+        const pct = shop.reviews.length ? Math.round((cnt / shop.reviews.length) * 100) : 0;
+        return { star, cnt, pct };
+      });
+
+      document.getElementById('storeModalBody').innerHTML = `
+        <div class="bg-white border border-[#E8E0D5] rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-sm">
+          <div class="flex items-start gap-4">
+            <img src="${shop.avatar}" alt="${shop.name}" onerror="fallbackImg(this, 'Shop')" class="w-[72px] h-[72px] sm:w-20 sm:h-20 rounded-2xl object-cover border border-[#E8E0D5] shrink-0" />
+            <div class="space-y-1.5">
+              <div class="flex flex-wrap items-center gap-2">
+                <h2 class="text-xl font-serif font-bold text-[#231F1D]">${shop.name}</h2>
+                <span class="px-2.5 py-0.5 text-[10px] font-bold bg-[#E9F3ED] text-[#234E38] rounded-full">Đối tác xác thực</span>
+              </div>
+              <p class="text-xs text-[#6E655F] leading-relaxed">${shop.desc}</p>
+              <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-[#231F1D] pt-0.5">
+                <span class="text-[#B86B14] font-bold">${avgRating} ★ <span class="text-[#6E655F] font-normal">(${shop.reviews.length} đánh giá)</span></span>
+                <span class="text-[#D8CFC2]">•</span>
+                <span>Mở cửa: <strong>${shop.hours}</strong></span>
+                <span class="text-[#D8CFC2]">•</span>
+                <span class="text-[#234E38] font-semibold">${km} km • ETA ${eta}</span>
+              </div>
+              <div class="text-[11px] text-[#6E655F]">📍 ${shop.address}</div>
+            </div>
+          </div>
+          <button onclick="closeStoreModal(); openChatModal('${shop.id}');" class="shrink-0 px-4 py-2.5 text-xs font-bold text-white bg-[#231F1D] hover:bg-[#C84B31] rounded-full transition-colors">
+            Chat trực tiếp với tiệm
+          </button>
+        </div>
+
+        <!-- Tabs -->
+        <div class="flex gap-3 mt-5 border-b border-[#E8E0D5]">
+          <button id="stTabItems" onclick="switchStoreTab('items')" class="px-4 py-2.5 text-xs font-bold border-b-2 transition-colors ${defaultTab === 'items' ? 'border-[#C84B31] text-[#C84B31]' : 'border-transparent text-[#6E655F]'}">
+            Mẻ hàng đang mở bán (${shopItems.length})
+          </button>
+          <button id="stTabReviews" onclick="switchStoreTab('reviews')" class="px-4 py-2.5 text-xs font-bold border-b-2 transition-colors ${defaultTab === 'reviews' ? 'border-[#C84B31] text-[#C84B31]' : 'border-transparent text-[#6E655F]'}">
+            Đánh giá khách hàng (${shop.reviews.length})
+          </button>
+        </div>
+
+        <!-- Tab 1: Items -->
+        <div id="stItemsPanel" class="${defaultTab === 'items' ? '' : 'hidden'} pt-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          ${shopItems.length ? shopItems.map(p => `
+            <div class="border border-[#E8E0D5] rounded-2xl overflow-hidden flex flex-col bg-white shadow-sm hover:shadow-md transition-all">
+              <div onclick="closeStoreModal(); openProductModal('${p.id}');" class="relative aspect-[4/3] overflow-hidden cursor-pointer">
+                <img src="${p.images[0]}" alt="${p.name}" onerror="fallbackImg(this, '${p.sku}')" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300" />
+                <span class="absolute top-2 left-2 px-2 py-0.5 text-[10px] font-bold rounded-full bg-[#234E38]/90 text-white">${p.timestamp}</span>
+              </div>
+              <div class="p-3.5 flex-1 flex flex-col">
+                <div class="text-[10px] font-bold text-[#C84B31]">Còn ${p.stock} ${p.unit} • ${p.sku}</div>
+                <div onclick="closeStoreModal(); openProductModal('${p.id}');" class="text-xs font-bold text-[#231F1D] mt-1 line-clamp-2 cursor-pointer hover:text-[#C84B31]">${p.name}</div>
+                <div class="flex items-center justify-between mt-auto pt-3">
+                  <span class="text-sm font-extrabold text-[#C84B31] tabular-nums">${formatVND(p.price)}</span>
+                  <button onclick="addProductToCart('${p.id}')" class="px-3 py-1.5 text-[11px] font-bold text-white bg-[#C84B31] hover:bg-[#AD3B23] rounded-full">+ Thêm</button>
+                </div>
+              </div>
+            </div>
+          `).join('') : '<p class="col-span-full text-xs text-[#6E655F] py-8 text-center">Tiệm hiện đã bán hết các mẻ trong khung giờ này.</p>'}
+        </div>
+
+        <!-- Tab 2: Store Reviews -->
+        <div id="stReviewsPanel" class="${defaultTab === 'reviews' ? '' : 'hidden'} pt-4 grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <div class="lg:col-span-7 space-y-3">
+            <!-- Star Breakdown -->
+            <div class="bg-white border border-[#E8E0D5] rounded-2xl p-4 flex items-center gap-5 shadow-sm">
+              <div class="text-center shrink-0 px-2">
+                <div class="text-3xl font-serif font-bold text-[#231F1D]">${avgRating}</div>
+                <div class="text-[#B86B14] text-xs mt-0.5">★★★★★</div>
+                <div class="text-[10px] text-[#6E655F] mt-0.5">${shop.reviews.length} đánh giá</div>
+              </div>
+              <div class="flex-1 space-y-1.5 text-[11px]">
+                ${breakdown.map(b => `
+                  <div class="flex items-center gap-2">
+                    <span class="w-7 text-[#6E655F] font-semibold">${b.star} ★</span>
+                    <div class="flex-1 h-2 bg-[#FAF7F2] border border-[#E8E0D5] rounded-full overflow-hidden">
+                      <div class="h-full bg-[#B86B14] rounded-full" style="width:${b.pct}%"></div>
+                    </div>
+                    <span class="w-6 text-right text-[#6E655F] tabular-nums">${b.cnt}</span>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+            <div class="space-y-2.5">${renderReviewCardsHtml(shop.reviews)}</div>
+          </div>
+
+          <div class="lg:col-span-5">
+            <form onsubmit="submitInlineReview(event, null, '${shop.id}', 'st')" class="bg-white border border-[#E8E0D5] rounded-2xl p-4 sm:p-5 space-y-3 text-xs shadow-sm">
+              <div class="font-bold text-[#231F1D] text-sm">Đánh giá ${shop.name}</div>
+              <select id="stRevStar" class="w-full px-3 py-2 bg-[#FAF7F2] border border-[#E8E0D5] rounded-xl font-semibold text-[#B86B14]">
+                <option value="5">★★★★★ (5 sao)</option>
+                <option value="4">★★★★☆ (4 sao)</option>
+                <option value="3">★★★☆☆ (3 sao)</option>
+                <option value="2">★★☆☆☆ (2 sao)</option>
+                <option value="1">★☆☆☆☆ (1 sao)</option>
+              </select>
+              <input id="stRevName" type="text" required placeholder="Tên của bạn *" class="w-full px-3.5 py-2 bg-[#FAF7F2] border border-[#E8E0D5] rounded-xl focus:outline-none focus:bg-white focus:border-[#C84B31]" />
+              <textarea id="stRevText" required rows="2" placeholder="Nhận xét về thái độ tiệm, chất lượng hoa/bánh..." class="w-full px-3.5 py-2 bg-[#FAF7F2] border border-[#E8E0D5] rounded-xl focus:outline-none focus:bg-white focus:border-[#C84B31]"></textarea>
+              <input id="stRevPhoto" type="file" accept="image/*" class="w-full text-[11px] text-[#6E655F]" />
+              <button type="submit" class="w-full py-2.5 font-bold text-white bg-[#231F1D] hover:bg-[#C84B31] rounded-full transition-colors">Đăng đánh giá</button>
+            </form>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('storeModal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function switchStoreTab(tab) {
+      const isItems = tab === 'items';
+      document.getElementById('stItemsPanel').classList.toggle('hidden', !isItems);
+      document.getElementById('stReviewsPanel').classList.toggle('hidden', isItems);
+      document.getElementById('stTabItems').className = `px-4 py-2.5 text-xs font-bold border-b-2 transition-colors ${isItems ? 'border-[#C84B31] text-[#C84B31]' : 'border-transparent text-[#6E655F]'}`;
+      document.getElementById('stTabReviews').className = `px-4 py-2.5 text-xs font-bold border-b-2 transition-colors ${!isItems ? 'border-[#C84B31] text-[#C84B31]' : 'border-transparent text-[#6E655F]'}`;
+    }
+
+    function closeStoreModal() {
+      document.getElementById('storeModal').classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    // =========================================================================
+    // 8. DIRECT STORE CHAT (TEXT + FILE IMAGE UPLOAD + 1-CLICK CUSTOM DEPOSIT)
+    // =========================================================================
+    function openChatModal(shopId) {
+      if (shopId) state.activeChatShopId = shopId;
+      const sel = document.getElementById('chatShopSelect');
+      sel.innerHTML = SHOPS.map(s => `<option value="${s.id}" class="text-[#231F1D] bg-white" ${s.id === state.activeChatShopId ? 'selected' : ''}>${s.name} (${getShopKm(s.id)} km)</option>`).join('');
+      renderChatMessages();
+      document.getElementById('chatModal').classList.remove('hidden');
+    }
+
+    function openChatForProduct(shopId, prodName, sku) {
+      closeProductModal();
+      openChatModal(shopId);
+      document.getElementById('chatTextInput').value = `Mình muốn đặt thiết kế riêng dựa trên mẫu ${prodName} (${sku}), tiệm tư vấn giúp mình nhé!`;
+    }
+
+    function closeChatModal() {
+      document.getElementById('chatModal').classList.add('hidden');
+    }
+
+    function switchChatShop(shopId) {
+      state.activeChatShopId = shopId;
+      renderChatMessages();
+    }
+
+    function handleChatImageUpload(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        state.pendingChatImg = ev.target.result;
+        document.getElementById('chatImagePreview').src = state.pendingChatImg;
+        document.getElementById('chatImagePreviewWrap').classList.remove('hidden');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function clearChatImage() {
+      state.pendingChatImg = null;
+      document.getElementById('chatImageInput').value = '';
+      document.getElementById('chatImagePreviewWrap').classList.add('hidden');
+    }
+
+    function renderChatMessages() {
+      const msgs = state.chatHistory[state.activeChatShopId] || [];
+      const box = document.getElementById('chatMessagesContainer');
+      box.innerHTML = msgs.map(m => `
+        <div class="flex ${m.from === 'user' ? 'justify-end' : 'justify-start'}">
+          <div class="max-w-[82%] rounded-2xl px-4 py-2.5 space-y-1.5 shadow-sm ${m.from === 'user' ? 'bg-[#231F1D] text-white rounded-br-sm' : 'bg-white border border-[#E8E0D5] text-[#231F1D] rounded-bl-sm'}">
+            ${m.img ? `<img src="${m.img}" alt="Ảnh mẫu khách gửi" class="max-w-[200px] rounded-xl border border-white/20" />` : ''}
+            ${m.text ? `<p class="leading-relaxed">${m.text}</p>` : ''}
+            <div class="text-[10px] opacity-60 text-right">${m.time}</div>
+          </div>
+        </div>
+      `).join('');
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function sendChatMessage(e) {
+      e.preventDefault();
+      const input = document.getElementById('chatTextInput');
+      const text = input.value.trim();
+      const img = state.pendingChatImg;
+      if (!text && !img) return;
+
+      const shopId = state.activeChatShopId;
+      if (!state.chatHistory[shopId]) state.chatHistory[shopId] = [];
+      state.chatHistory[shopId].push({ from: 'user', time: getNowTimeStr(), text, img });
+
+      input.value = '';
+      clearChatImage();
+      renderChatMessages();
+
+      const shop = getShop(shopId);
+      setTimeout(() => {
+        const reply = img
+          ? `${shop.name} đã nhận được ảnh mẫu của bạn! Mẫu này tiệm làm chuẩn tông trong 90 phút, giá dự kiến 480.000đ. Bạn có thể bấm nút "Tạo đơn riêng (Cọc 50%)" ngay phía trên để khóa lịch nhé.`
+          : `Dạ ${shop.name} đã nhận yêu cầu của bạn. Tiệm có thể tùy chỉnh theo đúng ý bạn và gửi ảnh thành phẩm trước khi giao. Bạn bấm nút đặt cọc 50% ở trên để lên đơn nhanh nhé!`;
+        state.chatHistory[shopId].push({ from: 'shop', time: getNowTimeStr(), text: reply });
+        if (state.activeChatShopId === shopId) renderChatMessages();
+      }, 700);
+    }
+
+    function createCustomDepositOrder() {
+      const shop = getShop(state.activeChatShopId);
+      const customSku = 'BN-CUSTOM-' + Math.floor(10 + Math.random() * 89);
+      state.cart.push({
+        id: 'custom-' + Date.now(),
+        sku: customSku,
+        name: `Đơn đặt thiết kế riêng theo mẫu (${shop.name})`,
+        price: 480000,
+        shopId: shop.id,
+        category: 'custom',
+        image: shop.avatar,
+        qty: 1,
+        isCustom: true,
+        maxStock: 1
+      });
+      updateCartUI();
+      closeChatModal();
+      openCheckoutModal(true);
+      showToast('Đã tạo đơn thiết kế riêng — Chế độ Đặt cọc 50%');
+    }
+
+    // =========================================================================
+    // 9. CART, CROSS-SELL & VOUCHERS
+    // =========================================================================
+    function addProductToCart(productId, openCheckoutNow = false) {
+      const p = PRODUCTS.find(x => x.id === productId);
+      if (!p || p.stock <= 0) return;
+
+      const existing = state.cart.find(c => c.id === productId);
+      if (existing) {
+        if (existing.qty >= p.stock) {
+          showToast(`Mẻ này chỉ còn tối đa ${p.stock} ${p.unit}`);
+          return;
+        }
+        existing.qty++;
+      } else {
+        state.cart.push({
+          id: p.id, sku: p.sku, name: p.name, price: p.price,
+          shopId: p.shopId, category: p.category, image: p.images[0],
+          qty: 1, isCustom: false, maxStock: p.stock
+        });
+      }
+      updateCartUI();
+      if (openCheckoutNow) openCheckoutModal();
+      else showToast(`Đã thêm ${p.name} vào giỏ`);
+    }
+
+    function addCrossSellToCart(itemId) {
+      const realProd = PRODUCTS.find(p => p.id === itemId);
+      if (realProd) {
+        addProductToCart(realProd.id);
+        if (!document.getElementById('checkoutModal').classList.contains('hidden')) recalculateCheckout();
+        return;
+      }
+      const addon = CROSS_SELL_ADDONS.find(a => a.id === itemId);
+      if (!addon) return;
+      const existing = state.cart.find(c => c.id === addon.id);
+      if (existing) existing.qty++;
+      else {
+        const shopId = state.cart.length ? state.cart[0].shopId : 'bo-lat';
+        state.cart.push({
+          id: addon.id, sku: addon.sku, name: addon.name, price: addon.price,
+          shopId, category: 'addon', image: addon.image, qty: 1, isCustom: false, maxStock: 20
+        });
+      }
+      updateCartUI();
+      if (!document.getElementById('checkoutModal').classList.contains('hidden')) recalculateCheckout();
+      showToast(`Đã thêm ${addon.name}`);
+    }
+
+    function updateCartQty(idx, delta) {
+      const item = state.cart[idx];
+      if (!item) return;
+      const next = item.qty + delta;
+      if (next > item.maxStock) {
+        showToast(`Chỉ còn tối đa ${item.maxStock} sản phẩm trong mẻ này`);
+        return;
+      }
+      if (next <= 0) state.cart.splice(idx, 1);
+      else item.qty = next;
+
+      if (state.cart.length === 0) state.voucher = null;
+      updateCartUI();
+      if (!document.getElementById('checkoutModal').classList.contains('hidden')) {
+        if (state.cart.length === 0) closeCheckoutModal();
+        else recalculateCheckout();
+      }
+    }
+
+    function getContextualCrossSells() {
+      const inCartIds = state.cart.map(c => c.id);
+      const cats = state.cart.map(c => c.category);
+      const recs = [];
+
+      if (cats.some(c => c === 'banh-me' || c === 'banh-kem')) {
+        PRODUCTS.filter(p => p.category === 'do-uong' && p.stock > 0 && !inCartIds.includes(p.id))
+          .slice(0, 2)
+          .forEach(d => recs.push({ id: d.id, name: d.name, price: d.price, image: d.images[0] }));
+      }
+      if (cats.some(c => ['banh-kem', 'hoa-mini', 'hoa-nghe-thuat', 'custom'].includes(c))) {
+        CROSS_SELL_ADDONS.filter(a => !inCartIds.includes(a.id))
+          .slice(0, 2)
+          .forEach(a => recs.push({ id: a.id, name: a.name, price: a.price, image: a.image }));
+      }
+      return recs.slice(0, 3);
+    }
+
+    function applyVoucherFromInput(inputId) {
+      const code = document.getElementById(inputId).value.trim().toUpperCase();
+      applyVoucherCode(code);
+    }
+
+    function applyVoucherCode(code) {
+      const subtotal = state.cart.reduce((s, i) => s + i.price * i.qty, 0);
+      let msg = '';
+      let isOk = false;
+
+      if (code === 'CUOINGAY20') {
+        state.voucher = { code: 'CUOINGAY20', type: 'percent', val: 0.2, max: 50000 };
+        msg = 'Đã áp mã CUOINGAY20: Giảm 20% (tối đa 50.000đ).';
+        isOk = true;
+      } else if (code === 'BLOOM15K') {
+        if (subtotal < 150000) {
+          state.voucher = null;
+          msg = 'Mã BLOOM15K áp dụng cho đơn từ 150.000đ.';
+        } else {
+          state.voucher = { code: 'BLOOM15K', type: 'flat', val: 15000, max: 15000 };
+          msg = 'Đã áp mã BLOOM15K: Giảm trực tiếp 15.000đ.';
+          isOk = true;
+        }
+      } else if (code === 'FREESHIP') {
+        state.voucher = { code: 'FREESHIP', type: 'ship', val: 25000, max: 25000 };
+        msg = 'Đã áp mã FREESHIP: Giảm tối đa 25.000đ phí giao.';
+        isOk = true;
+      } else {
+        state.voucher = null;
+        msg = 'Mã không hợp lệ. Dùng: CUOINGAY20, BLOOM15K hoặc FREESHIP.';
+      }
+
+      ['cartVoucherInput', 'ckVoucherInput'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = isOk ? code : '';
+      });
+      ['cartVoucherStatus', 'ckVoucherMsg'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.textContent = msg;
+          el.classList.remove('hidden');
+          el.className = `text-[11px] font-semibold ${isOk ? 'text-[#234E38]' : 'text-[#C84B31]'}`;
+        }
+      });
+
+      updateCartUI();
+      if (!document.getElementById('checkoutModal').classList.contains('hidden')) recalculateCheckout();
+    }
+
+    function calculateDiscount(subtotal, shipFee) {
+      if (!state.voucher) return 0;
+      if (state.voucher.type === 'percent') return Math.min(state.voucher.max, Math.round(subtotal * state.voucher.val));
+      if (state.voucher.type === 'flat') return subtotal >= 150000 ? state.voucher.val : 0;
+      if (state.voucher.type === 'ship') return Math.min(shipFee, state.voucher.max);
+      return 0;
+    }
+
+    function updateCartUI() {
+      const totalQty = state.cart.reduce((s, i) => s + i.qty, 0);
+      const subtotal = state.cart.reduce((s, i) => s + i.price * i.qty, 0);
+      const disc = state.voucher && state.voucher.type !== 'ship' ? calculateDiscount(subtotal, 0) : 0;
+
+      document.getElementById('cartCountBadge').textContent = totalQty;
+      document.getElementById('cartHeaderSub').textContent = `${totalQty} sản phẩm`;
+      document.getElementById('mobileCartSub').textContent = `${totalQty} sản phẩm`;
+      document.getElementById('mobileCartTotal').textContent = formatVND(Math.max(0, subtotal - disc));
+
+      const listEl = document.getElementById('cartItemsList');
+      const footer = document.getElementById('cartFooter');
+      const voucherSec = document.getElementById('cartVoucherSection');
+      const crossBox = document.getElementById('cartCrossSellBox');
+
+      if (state.cart.length === 0) {
+        listEl.innerHTML = `
+          <div class="py-14 text-center space-y-3 bg-white border border-[#E8E0D5] rounded-2xl p-6">
+            <div class="w-12 h-12 mx-auto rounded-full bg-[#FAF7F2] text-[#C84B31] flex items-center justify-center">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5V6a3.75 3.75 0 1 0-7.5 0v4.5m11.356-1.993 1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 0 1-1.12-1.243l1.264-12A1.125 1.125 0 0 1 5.513 7.5h12.974c.576 0 1.059.435 1.119 1.007Z"/>
+              </svg>
+            </div>
+            <p class="text-base font-serif font-bold text-[#231F1D]">Giỏ hàng đang trống</p>
+            <p class="text-xs text-[#6E655F]">Hãy chọn một mẻ bánh nóng hoặc bó hoa tươi gần bạn nhé.</p>
+          </div>
+        `;
+        footer.classList.add('hidden');
+        voucherSec.classList.add('hidden');
+        crossBox.classList.add('hidden');
+        return;
+      }
+
+      footer.classList.remove('hidden');
+      voucherSec.classList.remove('hidden');
+
+      listEl.innerHTML = state.cart.map((item, idx) => `
+        <div class="flex gap-3.5 p-3.5 bg-white border border-[#E8E0D5] rounded-2xl shadow-sm">
+          <img src="${item.image}" alt="${item.name}" onerror="fallbackImg(this, '${item.sku}')" class="w-16 h-16 rounded-xl object-cover border border-[#E8E0D5] shrink-0" />
+          <div class="flex-1 min-w-0">
+            <div class="text-[10px] font-mono font-semibold text-[#6E655F] tabular-nums">SKU: ${item.sku}</div>
+            <div class="text-xs font-bold text-[#231F1D] line-clamp-2 mt-0.5">${item.name}</div>
+            <div class="flex items-center justify-between mt-2.5">
+              <span class="text-xs font-extrabold text-[#C84B31] tabular-nums">${formatVND(item.price * item.qty)}</span>
+              <div class="inline-flex items-center bg-[#FAF7F2] border border-[#E8E0D5] rounded-full p-0.5">
+                <button onclick="updateCartQty(${idx}, -1)" class="w-6 h-6 rounded-full text-xs font-bold text-[#6E655F] hover:text-[#231F1D] hover:bg-white transition-colors">-</button>
+                <span class="px-2.5 text-xs font-bold tabular-nums">${item.qty}</span>
+                <button onclick="updateCartQty(${idx}, 1)" class="w-6 h-6 rounded-full text-xs font-bold text-[#6E655F] hover:text-[#231F1D] hover:bg-white transition-colors">+</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `).join('');
+
+      const recs = getContextualCrossSells();
+      if (recs.length) {
+        crossBox.classList.remove('hidden');
+        document.getElementById('cartCrossSellList').innerHTML = recs.map(r => `
+          <div class="flex items-center justify-between gap-2 bg-[#FAF7F2] border border-[#E8E0D5] rounded-xl p-2">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <img src="${r.image}" alt="${r.name}" onerror="fallbackImg(this, 'Add')" class="w-10 h-10 rounded-lg object-cover shrink-0 border border-[#E8E0D5]" />
+              <div class="min-w-0">
+                <div class="text-xs font-semibold text-[#231F1D] truncate">${r.name}</div>
+                <div class="text-[11px] font-bold text-[#C84B31] tabular-nums">${formatVND(r.price)}</div>
+              </div>
+            </div>
+            <button onclick="addCrossSellToCart('${r.id}')" class="shrink-0 px-3 py-1.5 text-[11px] font-bold bg-white hover:bg-[#231F1D] hover:text-white border border-[#E8E0D5] rounded-full transition-colors">+ Thêm</button>
+          </div>
+        `).join('');
+      } else {
+        crossBox.classList.add('hidden');
+      }
+
+      document.getElementById('cartSubtotalVal').textContent = formatVND(subtotal);
+      const discRow = document.getElementById('cartDiscountRow');
+      if (disc > 0) {
+        discRow.classList.remove('hidden');
+        document.getElementById('cartDiscountLabel').textContent = `Mã ${state.voucher.code}`;
+        document.getElementById('cartDiscountVal').textContent = `-${formatVND(disc)}`;
+      } else {
+        discRow.classList.add('hidden');
+      }
+      document.getElementById('cartEstTotalVal').textContent = formatVND(Math.max(0, subtotal - disc));
+    }
+
+    function openCartDrawer() {
+      document.getElementById('cartOverlay').classList.remove('hidden');
+      document.getElementById('cartDrawer').classList.remove('translate-x-full');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeCartDrawer() {
+      document.getElementById('cartOverlay').classList.add('hidden');
+      document.getElementById('cartDrawer').classList.add('translate-x-full');
+      document.body.style.overflow = '';
+    }
+
+    // =========================================================================
+    // 10. CHECKOUT, 10-MINUTE SOFT-LOCK, SCHEDULE & PAYMENT
+    // =========================================================================
+    function startCheckoutSoftLock() {
+      clearInterval(state.softLockTimer);
+      state.softLockExpired = false;
+      state.softLockSec = 600;
+      document.getElementById('softLockBanner').classList.remove('hidden');
+      document.getElementById('softLockExpiredView').classList.add('hidden');
+      document.getElementById('checkoutForm').classList.remove('hidden');
+      updateSoftLockUI();
+
+      state.softLockTimer = setInterval(() => {
+        state.softLockSec--;
+        if (state.softLockSec <= 0) {
+          simulateSoftLockExpire();
+        } else {
+          updateSoftLockUI();
+        }
+      }, 1000);
+    }
+
+    function stopCheckoutSoftLock() {
+      clearInterval(state.softLockTimer);
+      state.softLockTimer = null;
+    }
+
+    function updateSoftLockUI() {
+      const m = Math.floor(state.softLockSec / 60);
+      const s = state.softLockSec % 60;
+      document.getElementById('softLockTimerText').textContent = `${m < 10 ? '0' + m : m}:${s < 10 ? '0' + s : s}`;
+      const skuSummary = state.cart.map(c => `${c.sku} (×${c.qty})`).join(', ');
+      document.getElementById('softLockSkuList').textContent = skuSummary;
+    }
+
+    function simulateSoftLockExpire() {
+      stopCheckoutSoftLock();
+      state.softLockExpired = true;
+      document.getElementById('softLockBanner').classList.add('hidden');
+      document.getElementById('checkoutForm').classList.add('hidden');
+      document.getElementById('softLockExpiredView').classList.remove('hidden');
+      showToast('Đã hết 10 phút giữ mẫu (Soft-Lock đã được nhả)');
+    }
+
+    function reAcquireSoftLock() {
+      startCheckoutSoftLock();
+      recalculateCheckout();
+      showToast('Đã khóa lại tồn kho trong 10 phút');
+    }
+
+    function openCheckoutModal(forceDeposit = false) {
+      if (state.cart.length === 0) {
+        showToast('Giỏ hàng đang trống');
+        return;
+      }
+      closeCartDrawer();
+
+      state.activeOrderDraftCode = 'BN' + Math.floor(26100 + Math.random() * 899);
+      document.getElementById('ckTransferSyntax').textContent = 'BLOOMNOW' + state.activeOrderDraftCode.replace('BN', '');
+      document.getElementById('ckAddress').value = `${state.street}, ${DISTRICTS[state.district].name}`;
+
+      const tomorrow = new Date();
+      tomorrow.setDate(tomorrow.getDate() + 1);
+      document.getElementById('futureDateInput').value = tomorrow.toISOString().split('T')[0];
+
+      const hasCustom = forceDeposit || state.cart.some(c => c.isCustom);
+      document.querySelector(`input[name="paymentMode"][value="${hasCustom ? 'deposit' : 'full'}"]`).checked = true;
+
+      onScheduleTypeChange();
+      updateCharCounters();
+      updatePaymentChannelUI();
+      startCheckoutSoftLock();
+      recalculateCheckout();
+
+      document.getElementById('checkoutModal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeCheckoutModal() {
+      stopCheckoutSoftLock();
+      document.getElementById('checkoutModal').classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    function onScheduleTypeChange() {
+      const val = document.querySelector('input[name="scheduleType"]:checked').value;
+      document.getElementById('todaySlotWrap').classList.toggle('hidden', val !== 'today-slot');
+      document.getElementById('futureDateWrap').classList.toggle('hidden', val !== 'future');
+    }
+
+    function updateCharCounters() {
+      const cardLen = document.getElementById('ckCardNote').value.length;
+      const cakeLen = document.getElementById('ckCakeNote').value.length;
+      document.getElementById('cardNoteCounter').textContent = `${cardLen}/150`;
+      document.getElementById('cakeNoteCounter').textContent = `${cakeLen}/40`;
+    }
+
+    function updatePaymentChannelUI() {
+      const ch = document.querySelector('input[name="payChannel"]:checked').value;
+      const titles = {
+        vietqr: 'Quét mã VietQR — Vietcombank TP.HCM',
+        momo: 'Quét mã thanh toán Ví MoMo — BloomNow VN',
+        zalopay: 'Quét mã thanh toán Ví ZaloPay — BloomNow VN'
+      };
+      document.getElementById('payChannelTitle').textContent = titles[ch];
+    }
+
+    function recalculateCheckout() {
+      if (state.cart.length === 0) return;
+      const { km, grab, aha } = getDeliveryFees();
+      const primaryShop = getShop(state.cart[0].shopId);
+
+      document.getElementById('ckNowEtaText').textContent = `ETA ${getEtaRange(km)}`;
+      document.getElementById('grabFeeText').textContent = formatVND(grab);
+      document.getElementById('ahaFeeText').textContent = formatVND(aha);
+      document.getElementById('grabMetaText').textContent = `Khoảng cách ~${km} km • ETA ${getEtaRange(km)}`;
+      document.getElementById('ahaMetaText').textContent = `Khoảng cách ~${km} km • Tiết kiệm hơn`;
+      document.getElementById('pickupAddressHint').textContent = `Nhận tại: ${primaryShop.name} (${primaryShop.address})`;
+
+      const delMethod = document.querySelector('input[name="deliveryMethod"]:checked').value;
+      const shipFee = delMethod === 'grab' ? grab : (delMethod === 'aha' ? aha : 0);
+      const shipLabels = { grab: 'GrabExpress Hỏa Tốc', aha: 'Ahamove Giao Nhanh', pickup: 'Tự đến lấy tại tiệm' };
+
+      const subtotal = state.cart.reduce((s, i) => s + i.price * i.qty, 0);
+      const discount = calculateDiscount(subtotal, shipFee);
+      const grandTotal = Math.max(0, subtotal + PLATFORM_SERVICE_FEE + shipFee - discount);
+
+      const payMode = document.querySelector('input[name="paymentMode"]:checked').value;
+      const payNow = payMode === 'deposit' ? Math.round(grandTotal * 0.5) : grandTotal;
+      const remaining = grandTotal - payNow;
+
+      document.getElementById('ckItemsList').innerHTML = state.cart.map(item => `
+        <div class="flex items-start justify-between gap-2 pb-2.5 border-b border-[#F4EFE6] last:border-b-0">
+          <div class="min-w-0">
+            <div class="font-bold text-[#231F1D] truncate">${item.name}</div>
+            <div class="text-[10px] font-mono text-[#6E655F] tabular-nums">SKU: ${item.sku} • SL: ${item.qty}</div>
+          </div>
+          <span class="font-bold text-[#231F1D] shrink-0 tabular-nums">${formatVND(item.price * item.qty)}</span>
+        </div>
+      `).join('');
+
+      const recs = getContextualCrossSells().slice(0, 2);
+      const ckCross = document.getElementById('ckCrossSellBox');
+      if (recs.length) {
+        ckCross.classList.remove('hidden');
+        document.getElementById('ckCrossSellList').innerHTML = recs.map(r => `
+          <div class="flex items-center justify-between gap-2 text-[11px]">
+            <span class="truncate text-[#231F1D]">${r.name} (<strong class="text-[#C84B31]">${formatVND(r.price)}</strong>)</span>
+            <button type="button" onclick="addCrossSellToCart('${r.id}')" class="shrink-0 px-2.5 py-0.5 font-bold bg-white hover:bg-[#231F1D] hover:text-white border border-[#E8E0D5] rounded-full transition-colors">+ Thêm</button>
+          </div>
+        `).join('');
+      } else {
+        ckCross.classList.add('hidden');
+      }
+
+      document.getElementById('ckSubtotal').textContent = formatVND(subtotal);
+      document.getElementById('ckShipLabel').textContent = shipLabels[delMethod];
+      document.getElementById('ckShipFee').textContent = shipFee === 0 ? '0đ' : formatVND(shipFee);
+
+      const dRow = document.getElementById('ckDiscountRow');
+      if (discount > 0) {
+        dRow.classList.remove('hidden');
+        document.getElementById('ckDiscountName').textContent = `Voucher ${state.voucher.code}`;
+        document.getElementById('ckDiscountAmt').textContent = `-${formatVND(discount)}`;
+      } else {
+        dRow.classList.add('hidden');
+      }
+
+      document.getElementById('ckGrandTotal').textContent = formatVND(grandTotal);
+      document.getElementById('ckPayNowLabel').textContent = payMode === 'deposit' ? 'Đặt cọc ngay (50%)' : 'Cần thanh toán ngay (100%)';
+      document.getElementById('ckPayNowVal').textContent = formatVND(payNow);
+      document.getElementById('ckQrPayNow').textContent = formatVND(payNow);
+
+      const remRow = document.getElementById('ckRemainingRow');
+      remRow.classList.toggle('hidden', payMode !== 'deposit');
+      document.getElementById('ckRemainingVal').textContent = formatVND(remaining);
+
+      updateSoftLockUI();
+    }
+
+    function confirmOrderPayment(e) {
+      e.preventDefault();
+      if (state.softLockExpired || state.cart.length === 0) return;
+
+      const name = document.getElementById('ckName').value.trim();
+      const phone = document.getElementById('ckPhone').value.trim();
+      const address = document.getElementById('ckAddress').value.trim();
+      const cardNote = document.getElementById('ckCardNote').value.trim();
+      const cakeNote = document.getElementById('ckCakeNote').value.trim();
+
+      const schedType = document.querySelector('input[name="scheduleType"]:checked').value;
+      const { km, grab, aha } = getDeliveryFees();
+      let scheduleLabel = `Giao hỏa tốc ngay (ETA ${getEtaRange(km)})`;
+      if (schedType === 'today-slot') scheduleLabel = document.getElementById('todaySlotSelect').value;
+      if (schedType === 'future') scheduleLabel = `Đặt trước: ${document.getElementById('futureDateInput').value} • ${document.getElementById('futureSlotSelect').value}`;
+
+      const delMethod = document.querySelector('input[name="deliveryMethod"]:checked').value;
+      const shipFee = delMethod === 'grab' ? grab : (delMethod === 'aha' ? aha : 0);
+      const delLabels = { grab: 'GrabExpress Hỏa Tốc', aha: 'Ahamove Giao Nhanh', pickup: 'Tự đến lấy tại tiệm' };
+
+      const subtotal = state.cart.reduce((s, i) => s + i.price * i.qty, 0);
+      const discount = calculateDiscount(subtotal, shipFee);
+      const grandTotal = Math.max(0, subtotal + PLATFORM_SERVICE_FEE + shipFee - discount);
+      const payMode = document.querySelector('input[name="paymentMode"]:checked').value;
+      const payNow = payMode === 'deposit' ? Math.round(grandTotal * 0.5) : grandTotal;
+      const payChannel = document.querySelector('input[name="payChannel"]:checked').value.toUpperCase();
+
+      state.cart.forEach(item => {
+        const prod = PRODUCTS.find(p => p.id === item.id);
+        if (prod) {
+          prod.stock = Math.max(0, prod.stock - item.qty);
+          prod.soldTotal += item.qty;
+        }
+      });
+
+      const newOrder = {
+        id: state.activeOrderDraftCode,
+        createdAt: getNowTimeStr(),
+        items: state.cart.map(c => ({ ...c })),
+        primaryShopId: state.cart[0].shopId,
+        recipient: `${name} (${phone})`,
+        address,
+        schedule: scheduleLabel,
+        deliveryMethod: delLabels[delMethod],
+        cardNote,
+        cakeNote,
+        grandTotal,
+        paidAmount: payNow,
+        paymentStatus: payMode === 'deposit' ? `Đã đặt cọc 50% qua ${payChannel}` : `Đã thanh toán 100% qua ${payChannel}`,
+        step: 1,
+        reviewed: false
+      };
+
+      state.orders.unshift(newOrder);
+      state.activeTrackOrderId = newOrder.id;
+      document.getElementById('trackerCountBadge').textContent = state.orders.length;
+
+      state.cart = [];
+      state.voucher = null;
+      document.getElementById('ckCardNote').value = '';
+      document.getElementById('ckCakeNote').value = '';
+      stopCheckoutSoftLock();
+      updateCartUI();
+      renderFeed();
+      closeCheckoutModal();
+
+      openOrderTrackerModal(newOrder.id);
+      showToast(`Đơn ${newOrder.id} đã xác nhận! Tồn kho đã tự động cập nhật.`);
+    }
+
+    // =========================================================================
+    // 11. ORDER TRACKING MODAL (4-STEP LIVE SIMULATOR + POST-ORDER REVIEW)
+    // =========================================================================
+    function openOrderTrackerModal(orderId) {
+      if (orderId) state.activeTrackOrderId = orderId;
+      else if (!state.activeTrackOrderId && state.orders.length) state.activeTrackOrderId = state.orders[0].id;
+      renderOrderTrackerBody();
+      document.getElementById('orderTrackerModal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeOrderTrackerModal() {
+      document.getElementById('orderTrackerModal').classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    function advanceOrderStep(orderId) {
+      const ord = state.orders.find(o => o.id === orderId);
+      if (!ord || ord.step >= 4) return;
+      ord.step++;
+      renderOrderTrackerBody();
+      const names = ['', 'Đã xác nhận', 'Đang chuẩn bị', 'Đang giao', 'Hoàn tất'];
+      showToast(`Đơn #${ord.id} chuyển sang trạng thái: ${names[ord.step]}`);
+    }
+
+    function submitOrderReview(e, orderId) {
+      e.preventDefault();
+      const ord = state.orders.find(o => o.id === orderId);
+      if (!ord) return;
+      const rating = Number(document.getElementById('ordRevStar').value);
+      const text = document.getElementById('ordRevText').value.trim();
+      const fileInput = document.getElementById('ordRevPhoto');
+
+      const finish = (photoUrl) => {
+        const revObj = {
+          user: ord.recipient.split('(')[0].trim(),
+          rating,
+          date: `Hôm nay, ${getNowTimeStr()}`,
+          text,
+          photo: photoUrl || ''
+        };
+        const shop = getShop(ord.primaryShopId);
+        shop.reviews.unshift(revObj);
+        ord.items.forEach(item => {
+          const p = PRODUCTS.find(x => x.id === item.id);
+          if (p) p.reviews.unshift(revObj);
+        });
+        ord.reviewed = true;
+        renderOrderTrackerBody();
+        showToast('Đã đăng đánh giá đơn hàng lên hồ sơ cửa hàng & sản phẩm!');
+      };
+
+      if (fileInput && fileInput.files && fileInput.files[0]) {
+        const reader = new FileReader();
+        reader.onload = ev => finish(ev.target.result);
+        reader.readAsDataURL(fileInput.files[0]);
+      } else {
+        finish('');
+      }
+    }
+
+    function renderOrderTrackerBody() {
+      const body = document.getElementById('orderTrackerBody');
+      if (state.orders.length === 0) {
+        body.innerHTML = `
+          <div class="py-12 text-center space-y-3.5 bg-white border border-[#E8E0D5] rounded-2xl p-6">
+            <div class="w-12 h-12 mx-auto rounded-full bg-[#E9F3ED] text-[#234E38] flex items-center justify-center">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 18.75a1.5 1.5 0 0 1-3 0m3 0a1.5 1.5 0 0 0-3 0m3 0h6m-9 0H3.375a1.125 1.125 0 0 1-1.125-1.125V14.25m17.25 4.5a1.5 1.5 0 0 1-3 0m3 0a1.5 1.5 0 0 0-3 0m3 0h1.125c.621 0 1.129-.504 1.09-1.124a17.902 17.902 0 0 0-3.213-9.193 2.056 2.056 0 0 0-1.58-.86H14.25M16.5 18.75h-2.25m0-11.177v-.958c0-.568-.422-1.048-.987-1.106a48.554 48.554 0 0 0-10.026 0 1.106 1.106 0 0 0-.987 1.106v7.635m12-6.677v6.677m0 4.5v-4.5m0 0h-12"/></svg>
+            </div>
+            <p class="text-base font-serif font-bold text-[#231F1D]">Bạn chưa có đơn hàng nào đang theo dõi</p>
+            <p class="text-xs text-[#6E655F] max-w-sm mx-auto">Hãy chọn một món bánh hoặc bó hoa và hoàn tất thanh toán mô phỏng để xem lộ trình 4 bước.</p>
+            <button onclick="closeOrderTrackerModal()" class="px-5 py-2.5 text-xs font-bold text-white bg-[#C84B31] hover:bg-[#AD3B23] rounded-full">Khám phá sản phẩm ngay</button>
+          </div>
+        `;
+        return;
+      }
+
+      const ord = state.orders.find(o => o.id === state.activeTrackOrderId) || state.orders[0];
+      const steps = [
+        { num: 1, title: 'Đã xác nhận', sub: 'Đã khóa tồn kho & nhận thanh toán' },
+        { num: 2, title: 'Đang chuẩn bị', sub: 'Tiệm đóng gói chống sốc & viết thiệp' },
+        { num: 3, title: 'Đang giao', sub: `${ord.deliveryMethod} đang di chuyển` },
+        { num: 4, title: 'Hoàn tất', sub: 'Giao thành công tới người nhận' }
+      ];
+
+      body.innerHTML = `
+        <div class="space-y-5">
+          ${state.orders.length > 1 ? `
+            <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+              ${state.orders.map(o => `
+                <button onclick="openOrderTrackerModal('${o.id}')" class="shrink-0 px-3.5 py-1.5 rounded-full text-xs font-mono font-bold border transition-colors ${o.id === ord.id ? 'bg-[#231F1D] text-white border-[#231F1D]' : 'bg-white text-[#6E655F] border-[#E8E0D5]'}">
+                  Đơn #${o.id}
+                </button>
+              `).join('')}
+            </div>
+          ` : ''}
+
+          <div class="flex flex-wrap items-center justify-between gap-3 bg-white border border-[#E8E0D5] rounded-2xl p-4 sm:p-5 shadow-sm">
+            <div>
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="text-base font-mono font-bold text-[#231F1D] tabular-nums">Đơn #${ord.id}</span>
+                <span class="px-2.5 py-0.5 text-[11px] font-bold bg-[#E9F3ED] text-[#234E38] rounded-full">${ord.paymentStatus}</span>
+              </div>
+              <div class="text-xs text-[#6E655F] mt-1">${ord.deliveryMethod} • ${ord.schedule}</div>
+            </div>
+            <div class="text-right">
+              <div class="text-[11px] text-[#6E655F]">Tổng giá trị đơn</div>
+              <div class="text-lg font-extrabold text-[#C84B31] tabular-nums">${formatVND(ord.grandTotal)}</div>
+            </div>
+          </div>
+
+          <!-- 4-Step Progress Tracker -->
+          <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
+            ${steps.map(st => {
+              const done = ord.step > st.num;
+              const current = ord.step === st.num;
+              const style = done
+                ? 'border-[#234E38]/40 bg-[#E9F3ED]'
+                : (current ? 'border-[#C84B31] bg-[#FCF0EC] ring-1 ring-[#C84B31]/30 shadow-sm' : 'border-[#E8E0D5] bg-white opacity-70');
+              return `
+                <div class="p-3.5 rounded-2xl border ${style} transition-all">
+                  <div class="flex items-center justify-between">
+                    <span class="text-[10px] font-bold uppercase ${done ? 'text-[#234E38]' : (current ? 'text-[#C84B31]' : 'text-[#6E655F]')}">
+                      Bước ${st.num} • ${done ? 'Hoàn thành' : (current ? 'Hiện tại' : 'Chờ')}
+                    </span>
+                    ${done ? '<span class="w-4 h-4 rounded-full bg-[#234E38] text-white text-[10px] flex items-center justify-center">✓</span>' : (current ? '<span class="w-2 h-2 rounded-full bg-[#C84B31] live-dot"></span>' : '')}
+                  </div>
+                  <div class="text-xs font-bold text-[#231F1D] mt-1.5">${st.title}</div>
+                  <div class="text-[11px] text-[#6E655F] mt-0.5 leading-snug">${st.sub}</div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+
+          ${ord.step < 4 ? `
+            <div class="flex justify-end">
+              <button onclick="advanceOrderStep('${ord.id}')" class="px-5 py-2.5 text-xs font-bold text-white bg-[#231F1D] hover:bg-[#C84B31] rounded-full shadow-sm transition-colors">
+                Mô phỏng cập nhật trạng thái tiếp theo →
+              </button>
+            </div>
+          ` : ''}
+
+          <!-- Order Details -->
+          <div class="bg-white border border-[#E8E0D5] rounded-2xl p-4 sm:p-5 text-xs space-y-2 shadow-sm">
+            <div><strong class="text-[#231F1D]">Người nhận:</strong> <span class="text-[#6E655F]">${ord.recipient} — ${ord.address}</span></div>
+            <div><strong class="text-[#231F1D]">Sản phẩm (SKU đã khóa):</strong> <span class="text-[#6E655F]">${ord.items.map(i => `${i.name} [${i.sku}] ×${i.qty}`).join('; ')}</span></div>
+            ${ord.cardNote ? `<div><strong class="text-[#231F1D]">Lời chúc thiệp:</strong> <span class="italic text-[#6E655F]">“${ord.cardNote}”</span></div>` : ''}
+            ${ord.cakeNote ? `<div><strong class="text-[#231F1D]">Chữ viết trên bánh:</strong> <span class="italic text-[#6E655F]">“${ord.cakeNote}”</span></div>` : ''}
+          </div>
+
+          <!-- Post-Completion Review Prompt -->
+          ${ord.step === 4 ? (ord.reviewed ? `
+            <div class="bg-[#E9F3ED] border border-[#234E38]/30 rounded-2xl p-4 text-xs text-[#234E38] font-semibold">
+              ✨ Cảm ơn bạn đã đánh giá đơn hàng này! Nhận xét &amp; ảnh thật của bạn đã hiển thị trên trang sản phẩm và hồ sơ cửa hàng.
+            </div>
+          ` : `
+            <form onsubmit="submitOrderReview(event, '${ord.id}')" class="bg-[#FCF0EC] border border-[#F3D1C8] rounded-2xl p-5 space-y-3 text-xs">
+              <div class="font-serif font-bold text-base text-[#9B2F1D]">Đơn đã hoàn tất — Đánh giá trải nghiệm của bạn (1–5 sao + ảnh thật)</div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <select id="ordRevStar" class="px-3.5 py-2 bg-white border border-[#E8E0D5] rounded-xl font-bold text-[#B86B14]">
+                  <option value="5">★★★★★ (5 sao - Tuyệt vời)</option>
+                  <option value="4">★★★★☆ (4 sao - Tốt)</option>
+                  <option value="3">★★★☆☆ (3 sao - Bình thường)</option>
+                  <option value="2">★★☆☆☆ (2 sao - Chưa hài lòng)</option>
+                  <option value="1">★☆☆☆☆ (1 sao - Kém)</option>
+                </select>
+                <input id="ordRevPhoto" type="file" accept="image/*" class="bg-white border border-[#E8E0D5] rounded-xl px-3 py-1.5 text-[11px]" />
+              </div>
+              <textarea id="ordRevText" required rows="2" placeholder="Nhập cảm nhận của bạn sau khi nhận hàng..." class="w-full px-3.5 py-2.5 bg-white border border-[#E8E0D5] rounded-xl"></textarea>
+              <button type="submit" class="px-5 py-2.5 font-bold text-white bg-[#C84B31] hover:bg-[#AD3B23] rounded-full shadow-sm">Gửi đánh giá đơn hàng</button>
+            </form>
+          `) : ''}
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 12. PHASE 2 MODAL (SELLER DASHBOARD LIVE PUBLISH & B2B WORKFLOW)
+    // =========================================================================
+    function openPhase2Modal(tab = 'seller') {
+      switchPhase2Tab(tab);
+      document.getElementById('phase2Modal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closePhase2Modal() {
+      document.getElementById('phase2Modal').classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    function switchPhase2Tab(tab) {
+      const isSeller = tab === 'seller';
+      document.getElementById('p2SellerPanel').classList.toggle('hidden', !isSeller);
+      document.getElementById('p2B2bPanel').classList.toggle('hidden', isSeller);
+      document.getElementById('p2TabSeller').className = `px-4 py-3 text-xs font-bold border-b-2 shrink-0 transition-colors ${isSeller ? 'border-[#C84B31] text-[#C84B31]' : 'border-transparent text-[#6E655F] hover:text-[#231F1D]'}`;
+      document.getElementById('p2TabB2b').className = `px-4 py-3 text-xs font-bold border-b-2 shrink-0 transition-colors ${!isSeller ? 'border-[#C84B31] text-[#C84B31]' : 'border-transparent text-[#6E655F] hover:text-[#231F1D]'}`;
+    }
+
+    function publishSellerBatch(e) {
+      e.preventDefault();
+      const name = document.getElementById('slName').value.trim();
+      const sku = document.getElementById('slSku').value.trim().toUpperCase();
+      const category = document.getElementById('slCategory').value;
+      const price = Number(document.getElementById('slPrice').value);
+      const stock = Number(document.getElementById('slStock').value);
+      const slot = document.getElementById('slSlot').value;
+      const isEod = document.getElementById('slIsEod').checked;
+
+      const catLabels = {
+        'banh-me': 'Bánh ra lò theo mẻ', 'banh-kem': 'Bánh kem thiết kế',
+        'hoa-mini': 'Hoa mini để bàn', 'hoa-nghe-thuat': 'Hoa nghệ thuật', 'do-uong': 'Đồ uống thủ công'
+      };
+      const defaultImgs = {
+        'banh-me': 'https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=900&q=80',
+        'banh-kem': 'https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=900&q=80',
+        'hoa-mini': 'https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=900&q=80',
+        'hoa-nghe-thuat': 'https://images.unsplash.com/photo-1561181286-d3fee7d55364?auto=format&fit=crop&w=900&q=80',
+        'do-uong': 'https://images.unsplash.com/photo-1517701550927-30cf4ba1dba5?auto=format&fit=crop&w=900&q=80'
+      };
+
+      const newProd = {
+        id: 'p-live-' + Date.now(),
+        sku, name,
+        shopId: 'bo-lat',
+        category,
+        catLabel: catLabels[category],
+        slot,
+        timestamp: `Vừa đăng ${getNowTimeStr()}`,
+        freshnessRank: 0,
+        price,
+        originalPrice: isEod ? Math.round(price * 1.25 / 1000) * 1000 : null,
+        isEod,
+        eodDiscountLabel: isEod ? 'Ưu đãi cuối ngày -20%' : '',
+        stock,
+        unit: 'phần',
+        soldTotal: 1,
+        avgPerDay: 5,
+        specs: {
+          size: 'Đóng gói tiêu chuẩn tại tiệm',
+          flavor: 'Mẻ mới vừa cập nhật từ Seller Dashboard',
+          completedAt: `${getNowTimeStr()} hôm nay`,
+          storage: 'Dùng ngon trong ngày'
+        },
+        images: [defaultImgs[category]],
+        reviews: []
+      };
+
+      PRODUCTS.unshift(newProd);
+      document.getElementById('sellerPublishForm').reset();
+      document.getElementById('slSku').value = 'BN-NEW0' + Math.floor(2 + Math.random() * 7);
+      closePhase2Modal();
+      resetAllFilters();
+      document.getElementById('sortSelect').value = 'freshest';
+      renderFeed();
+      showToast(`Đã đăng mẻ hàng "${name}" (${sku}) lên Bảng tin!`);
+    }
+
+    function submitB2bDemo(e) {
+      e.preventDefault();
+      const comp = document.getElementById('b2bCompName').value.trim();
+      const mst = document.getElementById('b2bTaxCode').value.trim();
+      const email = document.getElementById('b2bEmail').value.trim();
+      const cert = document.getElementById('b2bCertType').value;
+
+      const res = document.getElementById('b2bDemoResult');
+      res.classList.remove('hidden');
+      res.innerHTML = `
+        <div class="font-bold">✓ Mô phỏng ký số &amp; kích hoạt hồ sơ B2B thành công</div>
+        <div>Doanh nghiệp: <strong>${comp}</strong> (MST: <strong class="font-mono tabular-nums">${mst}</strong>) • Chứng thực: <strong>${cert}</strong>.</div>
+        <div>Hợp đồng điện tử và mẫu hóa đơn VAT tập trung đã được ghi nhận gửi tới <strong>${email}</strong> (Quy trình minh họa cho Giai đoạn 2).</div>
+      `;
+      showToast('Đã mô phỏng quy trình ký số B2B thành công');
+    }
+
+    // =========================================================================
+    // 13. INITIALIZE APPLICATION
+    // =========================================================================
+    window.onload = function () {
+      renderQuickShops();
+      renderFeed();
+      updateCartUI();
+    };
+  </script>
+</body>
+</html>
