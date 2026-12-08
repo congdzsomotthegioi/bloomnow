@@ -345,6 +345,38 @@
       </button>
     </div>
 
+    <!-- OCCASION CATEGORIES & INTERACTIVE TOOLS ROW -->
+    <div class="flex flex-wrap items-center justify-between gap-2 pt-0.5">
+      <div class="flex items-center gap-2 overflow-x-auto no-scrollbar py-0.5">
+        <span class="text-[11px] font-bold uppercase tracking-wider text-[#6E655F] shrink-0 mr-0.5">Theo dịp tặng:</span>
+        <button onclick="setCategory('occ-partner')" data-cat="occ-partner" class="cat-pill shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-semibold bg-white text-[#231F1D] border border-[#E8E0D5] hover:border-[#C84B31]/50 hover:bg-[#FCF0EC]/40 transition-all">
+          <span>💝 Tặng Người Yêu / Partner</span>
+        </button>
+        <button onclick="setCategory('occ-sinh-nhat')" data-cat="occ-sinh-nhat" class="cat-pill shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-semibold bg-white text-[#231F1D] border border-[#E8E0D5] hover:border-[#C84B31]/50 hover:bg-[#FCF0EC]/40 transition-all">
+          <span>🎂 Dịp Sinh Nhật</span>
+        </button>
+        <button onclick="setCategory('occ-dip-le')" data-cat="occ-dip-le" class="cat-pill shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-semibold bg-white text-[#231F1D] border border-[#E8E0D5] hover:border-[#C84B31]/50 hover:bg-[#FCF0EC]/40 transition-all">
+          <span>🎉 Dịp Lễ &amp; Khai Trương</span>
+        </button>
+        <button onclick="setCategory('occ-ban-be')" data-cat="occ-ban-be" class="cat-pill shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-semibold bg-white text-[#231F1D] border border-[#E8E0D5] hover:border-[#C84B31]/50 hover:bg-[#FCF0EC]/40 transition-all">
+          <span>🤝 Tặng Bạn Bè &amp; Đồng Nghiệp</span>
+        </button>
+        <button onclick="setCategory('truot-gia')" data-cat="truot-gia" class="cat-pill shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-bold bg-[#FCF0EC] text-[#C84B31] border border-[#F3D1C8] hover:bg-[#F9E1DA] transition-all">
+          <span>🌡️ Sàn Trượt Giá Live</span>
+        </button>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <button onclick="openCustomizerModal('flower')" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-bold text-white bg-[#234E38] hover:bg-[#1B3D2C] shadow-sm transition-all">
+          <span>🎨 Tự thiết kế Hoa / Bánh</span>
+        </button>
+        <button onclick="openMyLimitOrdersModal()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-bold text-[#231F1D] bg-white hover:bg-[#FEF4E2] border border-[#E8E0D5] hover:border-[#B86B14]/40 shadow-sm transition-all">
+          <span>🎯 Lệnh chờ</span>
+          <span id="limitOrderCountBadge" class="inline-flex items-center justify-center min-w-[18px] h-[18px] px-1 text-[10px] font-bold bg-[#C84B31] text-white rounded-full tabular-nums">0</span>
+        </button>
+      </div>
+    </div>
+
     <!-- UNIFIED FILTER DOCK: HOURLY FEED TABS + DISTANCE RADIUS + SORT PANEL -->
     <div class="bg-white border border-[#E8E0D5] rounded-2xl p-4 shadow-soft space-y-3.5">
       <!-- Hourly Batch Filter Tabs -->
@@ -400,60 +432,173 @@
       </div>
     </div>
 
+    <!-- LIVE FRESHNESS DECAY TICKER STRIP -->
+    <div id="freshnessTickerBar" class="bg-gradient-to-r from-[#231F1D] via-[#2F2825] to-[#231F1D] text-[#FAF7F2] rounded-2xl px-4 py-3 border border-[#3E3531] shadow-soft flex flex-col lg:flex-row lg:items-center justify-between gap-3 text-xs">
+      <div class="flex flex-wrap items-center gap-2.5">
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#C84B31] text-white text-[10px] font-bold uppercase tracking-wider shrink-0">
+          <span class="w-1.5 h-1.5 rounded-full bg-[#FCD34D] live-dot"></span>
+          Sàn Trượt Giá Nhiệt Độ
+        </span>
+        <span class="text-[#E8E0D5] leading-snug">
+          Giá giảm theo <strong>% độ tươi thực</strong> (<span class="text-[#FCD34D]">Bánh nóng trượt nhanh</span> • <span class="text-[#A7E3C1]">Bánh lạnh trượt đều</span> • <span class="text-[#F8C6B9]">Hoa trượt cuối ngày</span>). Có <strong>Giá Sàn Mù</strong> &amp; <strong>Phanh Bật Giá</strong> khi có người chốt.
+        </span>
+      </div>
+      <div class="flex flex-wrap items-center gap-2 shrink-0">
+        <button onclick="simulateDecayStep()" class="px-3.5 py-1.5 rounded-full text-[11px] font-bold bg-[#FCD34D] hover:bg-[#FBBF24] text-[#231F1D] shadow-sm transition-all active:scale-95">
+          ⚡ Tua nhanh 1 nhịp trượt giá (Demo)
+        </button>
+        <button onclick="openMyLimitOrdersModal()" class="px-3 py-1.5 rounded-full text-[11px] font-semibold bg-white/10 hover:bg-white/20 text-white border border-white/15 transition-colors">
+          Sổ lệnh chờ (<span id="tickerLimitCount" class="tabular-nums">0</span>)
+        </button>
+      </div>
+    </div>
+
     <!-- PRODUCT GRID -->
     <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
 
   </main>
 
   <!-- ==================== 4. EDITORIAL FOOTER ==================== -->
-  <footer class="bg-[#231F1D] text-[#D8CFC2] pt-12 pb-28 lg:pb-12 border-t border-[#38312E]">
-    <div class="max-w-7xl mx-auto px-3.5 sm:px-6">
-      <div class="grid grid-cols-1 md:grid-cols-4 gap-8 pb-9 border-b border-white/10 text-xs">
-        <div class="space-y-3">
-          <div class="flex items-center gap-2.5">
-            <span class="w-8 h-8 rounded-xl bg-[#C84B31] text-white flex items-center justify-center">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M12 21V11m0 0C12 6.5 8.5 3.5 4 3.5c0 4.5 3 7.5 8 7.5Zm0 0c0-4.5 3.5-7.5 8-7.5 0 4.5-3 7.5-8 7.5Z"/>
-              </svg>
-            </span>
-            <span class="text-xl font-serif font-bold text-white">Bloom<span class="text-[#E97A62] italic">Now</span></span>
+  <footer class="bg-[#F3F4F4] text-[#231F1D] pt-14 pb-28 lg:pb-12 border-t border-[#E8E0D5]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 pb-10">
+
+        <!-- LEFT BRAND & LEGAL INFO COLUMN (Matches Reference Layout) -->
+        <div class="lg:col-span-4 space-y-5 pr-0 lg:pr-6">
+          <div class="space-y-1.5">
+            <a href="#" onclick="resetAllFilters(); return false;" class="inline-flex items-center gap-2.5 group">
+              <span class="w-9 h-9 rounded-2xl bg-[#C84B31] text-white flex items-center justify-center shadow-sm">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 21V11m0 0C12 6.5 8.5 3.5 4 3.5c0 4.5 3 7.5 8 7.5Zm0 0c0-4.5 3.5-7.5 8-7.5 0 4.5-3 7.5-8 7.5Z"/>
+                </svg>
+              </span>
+              <span class="text-2xl font-serif font-bold tracking-tight text-[#231F1D]">Bloom<span class="text-[#C84B31] italic">Now</span></span>
+            </a>
+            <div class="text-sm font-semibold text-[#231F1D]">Freshness Together</div>
           </div>
-          <p class="leading-relaxed text-[#B8AEA2]">Nền tảng thương mại điện tử kết nối trực tiếp các lò bánh thủ công và tiệm hoa nghệ thuật theo bán kính gần bạn tại TP.HCM. Cập nhật tồn kho theo khung giờ thực, giá niêm yết 100%.</p>
+
+          <div class="text-[12.5px] leading-relaxed text-[#4F4A46] space-y-1">
+            <p class="font-medium text-[#231F1D]">Công ty TNHH BloomNow Việt Nam</p>
+            <p>Địa chỉ: Tầng 8, Tòa nhà Pearl Plaza, 561A Điện Biên Phủ, Phường 25, Quận Bình Thạnh, Thành phố Hồ Chí Minh, Việt Nam.</p>
+            <p>Mã số doanh nghiệp: 0318864291 do Sở Kế Hoạch và Đầu Tư TP. Hồ Chí Minh cấp lần đầu ngày 15 tháng 03 năm 2026</p>
+            <p>Đại diện pháp luật: Nguyễn Hoàng Minh</p>
+            <p>Chức vụ: Giám đốc Điều hành</p>
+          </div>
+
+          <div class="pt-2 space-y-3">
+            <div class="text-xs font-bold text-[#231F1D]">Follow us and keep updated!</div>
+            <div class="flex items-center gap-2.5">
+              <a href="#" onclick="showToast('Đang mở Facebook BloomNow Vietnam'); return false;" aria-label="Facebook" class="w-8 h-8 rounded-full bg-[#231F1D] hover:bg-[#C84B31] text-white flex items-center justify-center transition-colors">
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M13.5 21v-7.5h2.5l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.5-4 4.1v2.1H7.7v3h2.5V21h3.3Z"/></svg>
+              </a>
+              <a href="#" onclick="showToast('Đang mở Instagram @bloomnow.vn'); return false;" aria-label="Instagram" class="w-8 h-8 rounded-full bg-[#231F1D] hover:bg-[#C84B31] text-white flex items-center justify-center transition-colors">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+              </a>
+              <a href="#" onclick="showToast('Đang mở X / Twitter BloomNow'); return false;" aria-label="X" class="w-8 h-8 rounded-full bg-[#231F1D] hover:bg-[#C84B31] text-white flex items-center justify-center transition-colors">
+                <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+              </a>
+              <a href="#" onclick="showToast('Đang mở TikTok @bloomnow.atelier'); return false;" aria-label="TikTok" class="w-8 h-8 rounded-full bg-[#231F1D] hover:bg-[#C84B31] text-white flex items-center justify-center transition-colors">
+                <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64c.298 0 .593.057.87.168V9.43a6.33 6.33 0 0 0-.87-.06A6.34 6.34 0 0 0 3.13 15.7a6.34 6.34 0 0 0 10.86 4.43 6.28 6.28 0 0 0 1.85-4.46V8.69a8.2 8.2 0 0 0 4.79 1.53V6.77a4.85 4.85 0 0 1-1.04-.08Z"/></svg>
+              </a>
+              <a href="#" onclick="showToast('Đang mở LinkedIn BloomNow Vietnam'); return false;" aria-label="LinkedIn" class="w-8 h-8 rounded-full bg-[#231F1D] hover:bg-[#C84B31] text-white flex items-center justify-center transition-colors">
+                <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M6.94 8.5H3.56V19.5H6.94V8.5ZM5.25 3.5C4.14 3.5 3.25 4.39 3.25 5.5C3.25 6.6 4.14 7.5 5.25 7.5C6.35 7.5 7.25 6.6 7.25 5.5C7.25 4.39 6.35 3.5 5.25 3.5ZM20.44 13.02C20.44 9.88 18.76 8.22 16.16 8.22C14.37 8.22 13.48 9.2 13.02 9.93V8.5H9.65C9.7 9.45 9.65 19.5 9.65 19.5H13.02V13.36C13.02 13.02 13.05 12.69 13.15 12.45C13.42 11.78 14.03 11.09 15.07 11.09C16.41 11.09 17.06 12.11 17.06 13.61V19.5H20.44V13.02Z"/></svg>
+              </a>
+            </div>
+          </div>
         </div>
 
-        <div class="space-y-2.5">
-          <div class="font-bold text-white uppercase tracking-wider text-[11px]">Trải nghiệm khách hàng</div>
-          <ul class="space-y-2 text-[#B8AEA2]">
-            <li class="flex items-center gap-2"><span class="w-1 h-1 rounded-full bg-[#E97A62]"></span>Lọc cửa hàng gần nhất (ETA 15–60 phút)</li>
-            <li class="flex items-center gap-2"><span class="w-1 h-1 rounded-full bg-[#E97A62]"></span>Bảng tin “Vừa Ra Lò” tự ẩn khi hết hàng</li>
-            <li class="flex items-center gap-2"><span class="w-1 h-1 rounded-full bg-[#E97A62]"></span>Khóa giỏ hàng 10 phút chống bán trùng</li>
-            <li class="flex items-center gap-2"><span class="w-1 h-1 rounded-full bg-[#E97A62]"></span>Chat trực tiếp &amp; gửi ảnh mẫu thiết kế riêng</li>
-          </ul>
-        </div>
+        <!-- RIGHT 6-COLUMN NAVIGATION LINKS (Matches Reference Layout) -->
+        <div class="lg:col-span-8 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-x-5 gap-y-8 text-[12.5px]">
 
-        <div class="space-y-2.5">
-          <div class="font-bold text-white uppercase tracking-wider text-[11px]">Thanh toán &amp; Giao nhận</div>
-          <ul class="space-y-2 text-[#B8AEA2]">
-            <li class="flex items-center gap-2"><span class="w-1 h-1 rounded-full bg-[#A7E3C1]"></span>Trả trước 100% qua VietQR / MoMo / ZaloPay</li>
-            <li class="flex items-center gap-2"><span class="w-1 h-1 rounded-full bg-[#A7E3C1]"></span>Đặt cọc 50% cho đơn thiết kế riêng / đặt trước</li>
-            <li class="flex items-center gap-2"><span class="w-1 h-1 rounded-full bg-[#A7E3C1]"></span>GrabExpress, Ahamove &amp; Tự đến lấy (Mô phỏng)</li>
-            <li class="flex items-center gap-2"><span class="w-1 h-1 rounded-full bg-[#A7E3C1]"></span>Theo dõi lộ trình 4 bước minh bạch</li>
-          </ul>
-        </div>
+          <!-- Col 1: Về BloomNow -->
+          <div class="space-y-3">
+            <h4 class="font-bold text-[#231F1D] text-[13px]">Về BloomNow</h4>
+            <ul class="space-y-2.5 text-[#4F4A46]">
+              <li><a href="#" onclick="resetAllFilters(); window.scrollTo({top:0,behavior:'smooth'}); return false;" class="hover:text-[#C84B31] transition-colors">Câu chuyện của BloomNow</a></li>
+              <li><a href="#" onclick="showToast('Cam kết 100% ảnh chụp thật tại quầy & giá công khai'); return false;" class="hover:text-[#C84B31] transition-colors">Inside BloomNow</a></li>
+              <li><a href="#" onclick="openPhase2Modal('partner'); return false;" class="hover:text-[#C84B31] transition-colors">Quan hệ đối tác</a></li>
+              <li><a href="#" onclick="toggleLocationPopover(); window.scrollTo({top:0,behavior:'smooth'}); return false;" class="hover:text-[#C84B31] transition-colors">Địa chỉ mạng lưới tiệm</a></li>
+              <li><a href="#" onclick="openCustomizerModal('flower'); return false;" class="hover:text-[#C84B31] transition-colors">Tin tưởng &amp; Minh bạch giá</a></li>
+              <li><a href="#" onclick="setCategory('truot-gia'); window.scrollTo({top:320,behavior:'smooth'}); return false;" class="hover:text-[#C84B31] transition-colors">Tác động giảm lãng phí</a></li>
+              <li><a href="#" onclick="showToast('Đang cập nhật mục Tin tức & Mùa hoa'); return false;" class="hover:text-[#C84B31] transition-colors">Tin tức</a></li>
+              <li><a href="#" onclick="showToast('Tuyển dụng: Liên hệ hr@bloomnow.vn'); return false;" class="hover:text-[#C84B31] transition-colors">Làm việc tại BloomNow</a></li>
+            </ul>
+          </div>
 
-        <div class="space-y-3">
-          <div class="font-bold text-white uppercase tracking-wider text-[11px]">Quản trị &amp; Doanh nghiệp</div>
-          <p class="leading-relaxed text-[#B8AEA2]">Trải nghiệm mô phỏng quy trình đăng mẻ hàng cho cửa hàng đối tác và ký hợp đồng/hóa đơn VAT B2B (Giai đoạn 2).</p>
-          <button onclick="openPhase2Modal('seller')" class="inline-flex items-center gap-2 px-4 py-2.5 font-bold text-[#231F1D] bg-[#FAF7F2] hover:bg-white rounded-full transition-colors">
-            <span>Mở Seller Dashboard &amp; B2B</span>
-            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/></svg>
-          </button>
+          <!-- Col 2: Người Dùng -->
+          <div class="space-y-3">
+            <h4 class="font-bold text-[#231F1D] text-[13px]">Người Dùng</h4>
+            <ul class="space-y-2.5 text-[#4F4A46]">
+              <li><a href="#" onclick="resetAllFilters(); window.scrollTo({top:320,behavior:'smooth'}); return false;" class="hover:text-[#C84B31] transition-colors">Bảng tin Vừa Ra Lò</a></li>
+              <li><a href="#" onclick="openCustomizerModal('flower'); return false;" class="hover:text-[#C84B31] transition-colors">Tự thiết kế từng bông hoa</a></li>
+              <li><a href="#" onclick="openCustomizerModal('cake'); return false;" class="hover:text-[#C84B31] transition-colors">Tự dựng bánh từng lớp</a></li>
+              <li><a href="#" onclick="setCategory('truot-gia'); window.scrollTo({top:320,behavior:'smooth'}); return false;" class="hover:text-[#C84B31] transition-colors">Sàn Trượt Giá Nhiệt Độ</a></li>
+              <li><a href="#" onclick="openMyLimitOrdersModal(); return false;" class="hover:text-[#C84B31] transition-colors">Lệnh khớp tự động</a></li>
+              <li><a href="#" onclick="setCategory('occ-partner'); window.scrollTo({top:320,behavior:'smooth'}); return false;" class="hover:text-[#C84B31] transition-colors">Quà tặng Partner &amp; Lễ</a></li>
+              <li><a href="#" onclick="setCategory('occ-sinh-nhat'); window.scrollTo({top:320,behavior:'smooth'}); return false;" class="hover:text-[#C84B31] transition-colors">Bánh &amp; Hoa Sinh Nhật</a></li>
+              <li><a href="#" onclick="openOrderTrackerModal(); return false;" class="hover:text-[#C84B31] transition-colors">Theo dõi đơn 4 bước</a></li>
+            </ul>
+          </div>
+
+          <!-- Col 3: Đối Tác Cửa Hàng -->
+          <div class="space-y-3">
+            <h4 class="font-bold text-[#231F1D] text-[13px]">Đối Tác Cửa Hàng</h4>
+            <ul class="space-y-2.5 text-[#4F4A46]">
+              <li><a href="#" onclick="openPhase2Modal('seller'); return false;" class="hover:text-[#C84B31] transition-colors">Seller Dashboard</a></li>
+              <li><a href="#" onclick="openPhase2Modal('partner'); return false;" class="hover:text-[#C84B31] transition-colors">Thống kê nhu cầu theo mùa</a></li>
+              <li><a href="#" onclick="openPhase2Modal('partner'); return false;" class="hover:text-[#C84B31] transition-colors">Lộ trình giảm phí sàn</a></li>
+              <li><a href="#" onclick="openPhase2Modal('partner'); return false;" class="hover:text-[#C84B31] transition-colors">Đặc quyền đối tác dài hạn</a></li>
+              <li><a href="#" onclick="openPhase2Modal('seller'); return false;" class="hover:text-[#C84B31] transition-colors">Cài đặt Giá Sàn Mù</a></li>
+              <li><a href="#" onclick="showToast('Học viện Nghệ nhân: Khóa chụp ảnh cận cảnh & tối ưu mẻ nướng'); return false;" class="hover:text-[#C84B31] transition-colors">BloomAcademy</a></li>
+            </ul>
+          </div>
+
+          <!-- Col 4: Hợp Tác Giao Nhận -->
+          <div class="space-y-3">
+            <h4 class="font-bold text-[#231F1D] text-[13px]">Hợp Tác Giao Nhận</h4>
+            <ul class="space-y-2.5 text-[#4F4A46]">
+              <li><a href="#" onclick="showToast('GrabExpress Hỏa Tốc: Túi giữ nhiệt & cố định form bánh'); return false;" class="hover:text-[#C84B31] transition-colors">GrabExpress Hỏa Tốc</a></li>
+              <li><a href="#" onclick="showToast('Ahamove Giao Nhanh: Cước tối ưu theo km thực tế'); return false;" class="hover:text-[#C84B31] transition-colors">Ahamove Giao Nhanh</a></li>
+              <li><a href="#" onclick="showToast('Tự đến lấy tại tiệm: Miễn phí 0đ trong 15–30 phút'); return false;" class="hover:text-[#C84B31] transition-colors">Tự đến lấy tại tiệm</a></li>
+              <li><a href="#" onclick="showToast('Quy chuẩn bảo quản lạnh kèm đá gel cho bánh kem & hoa'); return false;" class="hover:text-[#C84B31] transition-colors">Quy chuẩn bảo quản</a></li>
+              <li><a href="#" onclick="showToast('Thanh toán trả trước 100% hoặc cọc 50% qua VietQR / MoMo / ZaloPay'); return false;" class="hover:text-[#C84B31] transition-colors">Chính sách thanh toán</a></li>
+            </ul>
+          </div>
+
+          <!-- Col 5: Doanh Nghiệp / Công Ty -->
+          <div class="space-y-3">
+            <h4 class="font-bold text-[#231F1D] text-[13px]">Doanh Nghiệp / Công Ty</h4>
+            <ul class="space-y-2.5 text-[#4F4A46]">
+              <li><a href="#" onclick="openPhase2Modal('b2b'); return false;" class="hover:text-[#C84B31] transition-colors">BloomNow for Business</a></li>
+              <li><a href="#" onclick="openPhase2Modal('b2b'); return false;" class="hover:text-[#C84B31] transition-colors">Hợp đồng điện tử CA</a></li>
+              <li><a href="#" onclick="openPhase2Modal('b2b'); return false;" class="hover:text-[#C84B31] transition-colors">Xuất hóa đơn VAT cuối tháng</a></li>
+              <li><a href="#" onclick="setCategory('occ-ban-be'); window.scrollTo({top:320,behavior:'smooth'}); return false;" class="hover:text-[#C84B31] transition-colors">Tiệc trà văn phòng</a></li>
+              <li><a href="#" onclick="setCategory('occ-dip-le'); window.scrollTo({top:320,behavior:'smooth'}); return false;" class="hover:text-[#C84B31] transition-colors">Quà tặng đối tác &amp; Sự kiện</a></li>
+            </ul>
+          </div>
+
+          <!-- Col 6: Đường Dẫn Nhanh -->
+          <div class="space-y-3">
+            <h4 class="font-bold text-[#231F1D] text-[13px]">Đường Dẫn Nhanh</h4>
+            <ul class="space-y-2.5 text-[#4F4A46]">
+              <li><a href="#" onclick="openChatModal(); return false;" class="hover:text-[#C84B31] transition-colors">Trung tâm hỗ trợ</a></li>
+              <li><a href="#" onclick="openChatModal(); return false;" class="hover:text-[#C84B31] transition-colors">Chat trực tiếp cửa hàng</a></li>
+              <li><a href="#" onclick="openCartDrawer(); return false;" class="hover:text-[#C84B31] transition-colors">Giỏ hàng &amp; Soft-Lock</a></li>
+              <li><a href="#" onclick="openPhase2Modal('seller'); return false;" class="hover:text-[#C84B31] transition-colors">Cổng Đối tác &amp; B2B</a></li>
+              <li><span class="text-[#231F1D] font-semibold">Hotline: 1900 638 824</span></li>
+            </ul>
+          </div>
+
         </div>
       </div>
 
-      <div class="pt-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-[#9A9088]">
+      <div class="pt-5 border-t border-[#E2DDD5] flex flex-col sm:flex-row items-center justify-between gap-2 text-[11.5px] text-[#6E655F]">
         <span>© 2026 BloomNow Vietnam — Hyperlocal Artisan Bakery &amp; Floral Marketplace.</span>
-        <span>Hotline CSKH: 1900 638 824 • TP. Hồ Chí Minh</span>
+        <div class="flex items-center gap-4">
+          <a href="#" onclick="showToast('Điều khoản sử dụng & Chính sách hoàn hủy BloomNow'); return false;" class="hover:text-[#231F1D]">Điều khoản dịch vụ</a>
+          <span>•</span>
+          <a href="#" onclick="showToast('Chính sách bảo mật dữ liệu khách hàng'); return false;" class="hover:text-[#231F1D]">Chính sách bảo mật</a>
+        </div>
       </div>
     </div>
   </footer>
@@ -1008,6 +1153,9 @@
         <button id="p2TabB2b" onclick="switchPhase2Tab('b2b')" class="px-4 py-3 text-xs font-semibold border-b-2 border-transparent text-[#6E655F] hover:text-[#231F1D] shrink-0">
           2. Hợp đồng điện tử &amp; Xuất hóa đơn B2B
         </button>
+        <button id="p2TabPartner" onclick="switchPhase2Tab('partner')" class="px-4 py-3 text-xs font-semibold border-b-2 border-transparent text-[#6E655F] hover:text-[#231F1D] shrink-0">
+          3. Thống kê Mùa vụ &amp; Đặc quyền Đối tác
+        </button>
       </div>
 
       <!-- TAB 1: SELLER DASHBOARD -->
@@ -1061,6 +1209,20 @@
               <input id="slIsEod" type="checkbox" class="accent-[#B86B14]" />
               <span>Gắn nhãn “Ưu đãi cuối ngày -20%”</span>
             </label>
+          </div>
+          <div class="sm:col-span-2 bg-[#FCF0EC]/70 border border-[#F3D1C8] rounded-xl p-3.5 grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block font-semibold text-[#9B2F1D] mb-1">Chế độ Sàn Trượt Giá Nhiệt Độ</label>
+              <select id="slDecayCurve" class="w-full px-3 py-2 bg-white border border-[#E8E0D5] rounded-xl">
+                <option value="heat">🔥 Đường cong Bánh nóng (Trượt nhanh mỗi 12 phút)</option>
+                <option value="chilled">❄️ Đường cong Bánh lạnh / Đồ uống (Trượt đều mỗi 35 phút)</option>
+                <option value="floral">🌸 Đường cong Hoa tươi (Giữ giá lâu, trượt cuối ngày)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block font-semibold text-[#9B2F1D] mb-1">Giá Sàn Mù bảo vệ tiệm (% giá gốc — Ẩn với khách)</label>
+              <input id="slFloorPct" type="number" min="55" max="90" value="72" class="w-full px-3 py-2 bg-white border border-[#E8E0D5] rounded-xl font-mono tabular-nums" />
+            </div>
           </div>
           <div class="sm:col-span-2 pt-2">
             <button type="submit" class="px-6 py-3 text-xs font-bold text-white bg-[#C84B31] hover:bg-[#AD3B23] rounded-full shadow-md shadow-[#C84B31]/20 transition-all">
@@ -1125,6 +1287,174 @@
 
         <div id="b2bDemoResult" class="hidden bg-[#E9F3ED] border border-[#234E38]/30 rounded-2xl p-4 text-[#234E38] space-y-1"></div>
       </div>
+
+      <!-- TAB 3: SEASONAL DEMAND STATS & PARTNER LOYALTY PERKS -->
+      <div id="p2PartnerPanel" class="hidden p-5 sm:p-6 space-y-6 text-xs">
+        <!-- PART A: SEASONAL DEMAND ANALYTICS -->
+        <div class="bg-white border border-[#E8E0D5] rounded-2xl p-5 space-y-4 shadow-sm">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <span class="inline-block px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider bg-[#E9F3ED] text-[#234E38] rounded-full">Dữ liệu thị trường TP.HCM (Minh họa)</span>
+              <h4 class="text-base font-serif font-bold text-[#231F1D] mt-1">Thống kê &amp; Dự báo Nhu cầu Khách hàng theo Mùa</h4>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              <button onclick="renderSeasonalStats('all')" data-season="all" class="season-btn px-3 py-1.5 rounded-full text-[11px] font-bold bg-[#231F1D] text-white">Cả năm</button>
+              <button onclick="renderSeasonalStats('q1')" data-season="q1" class="season-btn px-3 py-1.5 rounded-full text-[11px] font-semibold bg-[#FAF7F2] text-[#6E655F] border border-[#E8E0D5]">Q1 • Valentine &amp; 8/3</button>
+              <button onclick="renderSeasonalStats('q2')" data-season="q2" class="season-btn px-3 py-1.5 rounded-full text-[11px] font-semibold bg-[#FAF7F2] text-[#6E655F] border border-[#E8E0D5]">Q2 • Mùa Hè &amp; Tốt nghiệp</button>
+              <button onclick="renderSeasonalStats('q3')" data-season="q3" class="season-btn px-3 py-1.5 rounded-full text-[11px] font-semibold bg-[#FAF7F2] text-[#6E655F] border border-[#E8E0D5]">Q3 • Trung Thu &amp; 20/10</button>
+              <button onclick="renderSeasonalStats('q4')" data-season="q4" class="season-btn px-3 py-1.5 rounded-full text-[11px] font-semibold bg-[#FAF7F2] text-[#6E655F] border border-[#E8E0D5]">Q4 • Noel &amp; Cuối năm</button>
+            </div>
+          </div>
+
+          <div id="seasonalStatsBody" class="space-y-4"></div>
+        </div>
+
+        <!-- PART B: PARTNER TIERS, COMMISSION REDUCTION & VALUE-ADDED PERKS -->
+        <div class="bg-white border border-[#E8E0D5] rounded-2xl p-5 space-y-5 shadow-sm">
+          <div>
+            <span class="inline-block px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider bg-[#FCF0EC] text-[#C84B31] rounded-full">Cam kết đồng hành dài hạn</span>
+            <h4 class="text-base font-serif font-bold text-[#231F1D] mt-1">Lộ trình Giảm Phí Sàn &amp; Giá Trị Bổ Sung cho Đối Tác</h4>
+            <p class="text-[#6E655F] mt-0.5">Đối tác đồng hành càng lâu và thu hút lượng khách hàng quay lại lớn sẽ được giảm trực tiếp hoa hồng sàn kèm các gói truyền thông &amp; vận hành độc quyền.</p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5">
+            <div class="p-4 rounded-2xl border border-[#E8E0D5] bg-[#FAF7F2]/70 space-y-2.5">
+              <div class="flex items-center justify-between">
+                <span class="px-2.5 py-0.5 rounded-full bg-white border border-[#E8E0D5] font-bold text-[10px] text-[#6E655F]">HẠNG KHỞI HÀNH</span>
+                <span class="text-lg font-extrabold text-[#231F1D] tabular-nums">12%</span>
+              </div>
+              <div class="text-[11px] text-[#6E655F]">0–3 tháng • &lt; 150 đơn/tháng</div>
+              <ul class="space-y-1.5 text-[11.5px] text-[#231F1D] pt-1 border-t border-[#E8E0D5]">
+                <li>✓ Mở gian hàng &amp; tồn kho theo mẻ</li>
+                <li>✓ Khóa mẫu Soft-Lock 10 phút</li>
+                <li>✓ Bảo vệ chống bom hàng (trả trước 100%)</li>
+              </ul>
+            </div>
+
+            <div class="p-4 rounded-2xl border border-[#234E38]/35 bg-[#E9F3ED]/60 space-y-2.5">
+              <div class="flex items-center justify-between">
+                <span class="px-2.5 py-0.5 rounded-full bg-[#234E38] font-bold text-[10px] text-white">HẠNG ĐỒNG HÀNH</span>
+                <span class="text-lg font-extrabold text-[#234E38] tabular-nums">8.5%</span>
+              </div>
+              <div class="text-[11px] text-[#234E38] font-medium">3–12 tháng • ≥ 150 đơn hoặc ≥ 80 khách mới</div>
+              <ul class="space-y-1.5 text-[11.5px] text-[#231F1D] pt-1 border-t border-[#234E38]/15">
+                <li>✓ <strong>Giảm ngay 3.5% phí sàn</strong></li>
+                <li>✓ Tặng gói quay video cận cảnh 12s &amp; chụp ảnh quầy mỗi tháng</li>
+                <li>✓ Ưu tiên đẩy Top tìm kiếm bán kính 3km</li>
+                <li>✓ Mở khóa báo cáo dự báo nhu cầu theo giờ &amp; mùa</li>
+              </ul>
+            </div>
+
+            <div class="p-4 rounded-2xl border-2 border-[#C84B31] bg-[#FCF0EC]/70 space-y-2.5 shadow-sm">
+              <div class="flex items-center justify-between">
+                <span class="px-2.5 py-0.5 rounded-full bg-[#C84B31] font-bold text-[10px] text-white">HẠNG CHIẾN LƯỢC</span>
+                <span class="text-lg font-extrabold text-[#C84B31] tabular-nums">5.5%</span>
+              </div>
+              <div class="text-[11px] text-[#9B2F1D] font-medium">≥ 12 tháng • ≥ 400 đơn hoặc ≥ 250 khách mới</div>
+              <ul class="space-y-1.5 text-[11.5px] text-[#231F1D] pt-1 border-t border-[#C84B31]/20">
+                <li>✓ <strong>Giảm sâu 6.5% phí sàn</strong> (+ hoàn 1.5% nếu đạt ≥ 4.8★)</li>
+                <li>✓ Miễn phí 100% banner trang chủ dịp 14/2, 8/3, 20/10</li>
+                <li>✓ Ưu tiên phân bổ đơn B2B tiệc trà &amp; hoa doanh nghiệp</li>
+                <li>✓ Tài trợ 50% hộp giữ nhiệt &amp; bao bì đồng thương hiệu</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Interactive Commission & Value Calculator -->
+          <div class="bg-[#FAF7F2] border border-[#E8E0D5] rounded-2xl p-4 space-y-4">
+            <div class="font-bold text-[#231F1D] text-xs uppercase tracking-wider">🧮 Bộ tính nhanh Phí Sàn &amp; Khoản Tiết Kiệm của tiệm</div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div>
+                <div class="flex justify-between mb-1">
+                  <label class="text-[11px] font-semibold text-[#6E655F]">Thời gian đồng hành</label>
+                  <span id="calcMonthsVal" class="font-mono font-bold text-[#231F1D]">8 tháng</span>
+                </div>
+                <input id="calcMonths" type="range" min="1" max="24" value="8" oninput="updatePartnerCalculator()" class="w-full accent-[#C84B31]" />
+              </div>
+              <div>
+                <div class="flex justify-between mb-1">
+                  <label class="text-[11px] font-semibold text-[#6E655F]">Số đơn trung bình / tháng</label>
+                  <span id="calcOrdersVal" class="font-mono font-bold text-[#231F1D]">220 đơn</span>
+                </div>
+                <input id="calcOrders" type="range" min="30" max="600" step="10" value="220" oninput="updatePartnerCalculator()" class="w-full accent-[#C84B31]" />
+              </div>
+              <div>
+                <div class="flex justify-between mb-1">
+                  <label class="text-[11px] font-semibold text-[#6E655F]">Khách hàng mới thu hút</label>
+                  <span id="calcNewCustVal" class="font-mono font-bold text-[#231F1D]">110 khách</span>
+                </div>
+                <input id="calcNewCust" type="range" min="10" max="400" step="10" value="110" oninput="updatePartnerCalculator()" class="w-full accent-[#C84B31]" />
+              </div>
+            </div>
+            <div id="partnerCalcResult" class="bg-white border border-[#E8E0D5] rounded-xl p-3.5 grid grid-cols-1 sm:grid-cols-3 gap-3 items-center"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== CUSTOMIZER STUDIO MODAL (ITEMIZED TRANSPARENT PRICING) ==================== -->
+  <div id="customizerModal" class="hidden fixed inset-0 z-50 bg-[#1B1715]/60 backdrop-blur-sm flex items-center justify-center p-2.5 sm:p-5 overflow-y-auto">
+    <div class="bg-[#FAF7F2] rounded-3xl max-w-5xl w-full max-h-[93vh] overflow-y-auto shadow-float border border-[#E8E0D5] my-auto modal-panel">
+      <div class="sticky top-0 bg-white/95 backdrop-blur-md px-5 sm:px-6 py-4 border-b border-[#E8E0D5] flex items-center justify-between gap-3 z-20">
+        <div>
+          <span class="inline-block px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider bg-[#E9F3ED] text-[#234E38] rounded-full">Công khai giá từng bông hoa &amp; từng lớp bánh</span>
+          <h3 class="text-lg sm:text-xl font-serif font-bold text-[#231F1D] mt-1">Xưởng Tự Thiết Kế Sản Phẩm — Minh Bạch 100%</h3>
+        </div>
+        <button onclick="closeCustomizerModal()" class="w-8 h-8 flex items-center justify-center text-[#6E655F] hover:text-[#231F1D] bg-[#FAF7F2] hover:bg-[#F4EFE6] border border-[#E8E0D5] rounded-full">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <!-- Mode Switcher Tabs -->
+      <div class="px-5 sm:px-6 pt-3 bg-white border-b border-[#E8E0D5] flex flex-wrap items-center justify-between gap-3">
+        <div class="flex gap-3">
+          <button id="custTabFlower" onclick="switchCustomizerMode('flower')" class="px-4 py-3 text-xs font-bold border-b-2 border-[#C84B31] text-[#C84B31]">
+            💐 Tự bó hoa (Chọn từng bông)
+          </button>
+          <button id="custTabCake" onclick="switchCustomizerMode('cake')" class="px-4 py-3 text-xs font-semibold border-b-2 border-transparent text-[#6E655F] hover:text-[#231F1D]">
+            🎂 Tự dựng bánh kem (Chọn từng lớp)
+          </button>
+        </div>
+        <div class="pb-2 flex items-center gap-2 text-xs">
+          <span class="text-[#6E655F] font-semibold">Tiệm thực hiện:</span>
+          <select id="custShopSelect" onchange="renderCustomizerBody()" class="px-3 py-1.5 bg-[#FAF7F2] border border-[#E8E0D5] rounded-full text-xs font-bold text-[#231F1D]"></select>
+        </div>
+      </div>
+
+      <div id="customizerBody" class="p-4 sm:p-6"></div>
+    </div>
+  </div>
+
+  <!-- ==================== LIMIT ORDER MODAL (AUTO-MATCH ON SLIDING PRICE) ==================== -->
+  <div id="limitOrderModal" class="hidden fixed inset-0 z-50 bg-[#1B1715]/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5 overflow-y-auto">
+    <div class="bg-[#FAF7F2] rounded-3xl max-w-lg w-full shadow-float border border-[#E8E0D5] my-auto overflow-hidden modal-panel">
+      <div class="px-5 py-4 bg-[#231F1D] text-white flex items-center justify-between">
+        <div>
+          <span class="inline-block px-2 py-0.5 rounded-full bg-[#C84B31] text-[10px] font-bold uppercase tracking-wider">Sàn Trượt Giá Nhiệt Độ</span>
+          <h3 class="text-base font-serif font-bold mt-1">Đặt Lệnh Chờ Tự Khớp (Limit Order)</h3>
+        </div>
+        <button onclick="closeLimitOrderModal()" class="w-8 h-8 flex items-center justify-center text-[#D8CFC2] hover:text-white bg-white/10 rounded-full">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div id="limitOrderModalBody" class="p-5 text-xs space-y-4"></div>
+    </div>
+  </div>
+
+  <!-- ==================== MY LIMIT ORDERS MODAL ==================== -->
+  <div id="myLimitOrdersModal" class="hidden fixed inset-0 z-50 bg-[#1B1715]/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5 overflow-y-auto">
+    <div class="bg-[#FAF7F2] rounded-3xl max-w-2xl w-full max-h-[88vh] overflow-y-auto shadow-float border border-[#E8E0D5] my-auto modal-panel">
+      <div class="sticky top-0 bg-white/95 backdrop-blur-md px-5 py-4 border-b border-[#E8E0D5] flex items-center justify-between z-10">
+        <div>
+          <h3 class="text-lg font-serif font-bold text-[#231F1D]">Sổ Lệnh Chờ Tự Khớp Của Bạn</h3>
+          <p class="text-[11px] text-[#6E655F]">Tự động khóa mẫu vào giỏ ngay khi giá trượt chạm mức bạn đặt</p>
+        </div>
+        <button onclick="closeMyLimitOrdersModal()" class="w-8 h-8 flex items-center justify-center text-[#6E655F] hover:text-[#231F1D] bg-[#FAF7F2] hover:bg-[#F4EFE6] border border-[#E8E0D5] rounded-full">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div id="myLimitOrdersBody" class="p-5 space-y-4 text-xs"></div>
     </div>
   </div>
 
@@ -1445,6 +1775,320 @@
           'https://images.unsplash.com/photo-1582794543139-8ac9cb0f7b11?auto=format&fit=crop&w=900&q=80'
         ],
         reviews: []
+      },
+      // ====== MẶT HÀNG MỞ RỘNG THEO DỊP LỄ, SINH NHẬT, PARTNER & BẠN BÈ ======
+      {
+        id: 'p13', sku: 'BN-PT01',
+        name: 'Bó Hoa Hồng Đỏ Ecuador & Baby Trắng Tặng Người Yêu (12 bông)',
+        shopId: 'nha-nang', category: 'hoa-nghe-thuat', catLabel: 'Hoa tặng Người Yêu / Partner',
+        occasions: ['occ-partner', 'occ-dip-le', 'occ-sinh-nhat'],
+        slot: '16:00', timestamp: 'Vừa cắm 16:06', freshnessRank: 1,
+        price: 590000, originalPrice: null, isEod: false, eodDiscountLabel: '',
+        stock: 2, unit: 'bó', soldTotal: 238, avgPerDay: 13,
+        specs: {
+          size: '12 bông hồng đỏ Ecuador + 2 cụm Baby Hà Lan • Cao 52cm',
+          flavor: 'Tông đỏ nhung lãng mạn, giấy lụa đen viền kem & nơ satin',
+          completedAt: '16:06 hôm nay tại tiệm',
+          storage: 'Có ống giữ nước từng cành, tươi 5–6 ngày'
+        },
+        breakdown: [
+          { name: 'Hồng Đỏ Ecuador nhập khẩu', qty: 12, unit: 'bông', unitPrice: 35000 },
+          { name: 'Cụm Baby trắng Hà Lan', qty: 2, unit: 'cụm', unitPrice: 35000 },
+          { name: 'Giấy lụa Hàn Quốc + Ruy băng satin', qty: 1, unit: 'bộ', unitPrice: 45000 },
+          { name: 'Công nghệ nhân bó & dưỡng gốc', qty: 1, unit: 'lần', unitPrice: 55000 }
+        ],
+        images: [
+          'https://images.unsplash.com/photo-1518895949257-7621c3c786d7?auto=format&fit=crop&w=900&q=80',
+          'https://images.unsplash.com/photo-1561181286-d3fee7d55364?auto=format&fit=crop&w=900&q=80'
+        ],
+        reviews: [
+          { user: 'Tuấn Kiệt', rating: 5, date: 'Hôm nay, 14:15', text: 'Công khai rõ giá từng bông hồng Ecuador nên đặt rất yên tâm, hoa to đẹp.', photo: '' }
+        ]
+      },
+      {
+        id: 'p14', sku: 'BN-PT02',
+        name: 'Hộp Hoa Tulip Hồng & 4 Bánh Macaron Pháp Kỷ Niệm Partner',
+        shopId: 'nha-nang', category: 'hoa-nghe-thuat', catLabel: 'Quà kỷ niệm Partner',
+        occasions: ['occ-partner', 'occ-sinh-nhat'],
+        slot: '16:00', timestamp: 'Hoàn thiện 16:00', freshnessRank: 2,
+        price: 540000, originalPrice: null, isEod: false, eodDiscountLabel: '',
+        stock: 2, unit: 'hộp', soldTotal: 164, avgPerDay: 9,
+        specs: {
+          size: '7 cành Tulip hồng Hà Lan + 4 Macaron vị dâu/vani • Hộp mica 25cm',
+          flavor: 'Tông hồng phấn ngọt ngào, kết hợp bánh thủ công ít ngọt',
+          completedAt: '16:00 hôm nay',
+          storage: 'Giữ mát dưới 24°C, bánh dùng ngon trong 24 giờ'
+        },
+        breakdown: [
+          { name: 'Tulip hồng Hà Lan', qty: 7, unit: 'cành', unitPrice: 35000 },
+          { name: 'Bánh Macaron Pháp thủ công', qty: 4, unit: 'cái', unitPrice: 28000 },
+          { name: 'Lá bạc & hoa phụ phối hộp', qty: 1, unit: 'bộ', unitPrice: 43000 },
+          { name: 'Hộp mica cao cấp + Công cắm', qty: 1, unit: 'bộ', unitPrice: 140000 }
+        ],
+        images: [
+          'https://images.unsplash.com/photo-1582794543139-8ac9cb0f7b11?auto=format&fit=crop&w=900&q=80',
+          'https://images.unsplash.com/photo-1558326567-98ae2405596b?auto=format&fit=crop&w=900&q=80'
+        ],
+        reviews: []
+      },
+      {
+        id: 'p15', sku: 'BN-BD01',
+        name: 'Combo Sinh Nhật Bento Kem Vani Dâu + Bó Cúc Tana Mini',
+        shopId: 'me-nuong', category: 'banh-kem', catLabel: 'Combo Quà Sinh Nhật',
+        occasions: ['occ-sinh-nhat', 'occ-partner', 'occ-ban-be'],
+        slot: '15:30', timestamp: 'Hoàn thiện 15:35', freshnessRank: 1,
+        price: 445000, originalPrice: 485000, isEod: true, eodDiscountLabel: 'Combo tiết kiệm -8%',
+        stock: 2, unit: 'set', soldTotal: 218, avgPerDay: 14,
+        specs: {
+          size: '1 bánh Bento 12cm + 1 bó Cúc Tana mini + thiệp & bộ nến xoắn',
+          flavor: 'Cốt vani Pháp, mứt dâu tây tươi, hoa cúc tana Đà Lạt',
+          completedAt: '15:35 hôm nay',
+          storage: 'Kèm túi giữ nhiệt đá gel khi giao hỏa tốc'
+        },
+        breakdown: [
+          { name: 'Cốt bánh Bento Vani 12cm', qty: 1, unit: 'ổ', unitPrice: 140000 },
+          { name: 'Lớp kem Whipping & mứt Dâu Đà Lạt', qty: 1, unit: 'phần', unitPrice: 75000 },
+          { name: 'Dâu tươi trang trí + Công vẽ chữ', qty: 1, unit: 'phần', unitPrice: 65000 },
+          { name: 'Bó Cúc Tana mini kèm giấy kraft', qty: 1, unit: 'bó', unitPrice: 120000 },
+          { name: 'Hộp đôi quà tặng + Nến & Thiệp', qty: 1, unit: 'bộ', unitPrice: 45000 }
+        ],
+        images: [
+          'https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?auto=format&fit=crop&w=900&q=80',
+          'https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=900&q=80'
+        ],
+        reviews: [
+          { user: 'Khánh Linh', rating: 5, date: 'Hôm qua', text: 'Mua 1 combo có đủ cả bánh lẫn hoa mừng sinh nhật bạn thân, siêu tiện!', photo: '' }
+        ]
+      },
+      {
+        id: 'p16', sku: 'BN-BD02',
+        name: 'Bánh Sinh Nhật Dâu Tằm Việt Quất Kem Mascarpone (Size 16cm)',
+        shopId: 'bo-lat', category: 'banh-kem', catLabel: 'Bánh kem thiết kế',
+        occasions: ['occ-sinh-nhat'],
+        slot: '11:30', timestamp: 'Trang trí 11:40', freshnessRank: 4,
+        price: 520000, originalPrice: null, isEod: false, eodDiscountLabel: '',
+        stock: 2, unit: 'ổ', soldTotal: 134, avgPerDay: 8,
+        specs: {
+          size: 'Size 16cm (6–8 người) • 3 lớp cốt chiffon mềm ẩm',
+          flavor: 'Kem phô mai Mascarpone, mứt việt quất chua nhẹ, dâu tằm tươi',
+          completedAt: '11:40 hôm nay',
+          storage: 'Bảo quản tủ mát 2–5°C, dùng ngon trong 24 giờ'
+        },
+        breakdown: [
+          { name: '3 lớp cốt Chiffon Vani Size 16cm', qty: 1, unit: 'bộ', unitPrice: 210000 },
+          { name: '2 lớp kem Mascarpone Ý ít ngọt', qty: 2, unit: 'lớp', unitPrice: 55000 },
+          { name: 'Mứt việt quất & dâu tằm tươi phủ mặt', qty: 1, unit: 'phần', unitPrice: 105000 },
+          { name: 'Hộp mica ruy băng + Công nghệ nhân', qty: 1, unit: 'bộ', unitPrice: 95000 }
+        ],
+        images: [
+          'https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?auto=format&fit=crop&w=900&q=80',
+          'https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&w=900&q=80'
+        ],
+        reviews: []
+      },
+      {
+        id: 'p17', sku: 'BN-HL01',
+        name: 'Lẵng Hoa Hồng Cam Spirit & Lan Hồ Điệp Chúc Mừng Khai Trương',
+        shopId: 'cuc-dai', category: 'hoa-nghe-thuat', catLabel: 'Hoa Dịp Lễ & Khai Trương',
+        occasions: ['occ-dip-le'],
+        slot: '16:00', timestamp: 'Vừa cắm 15:55', freshnessRank: 2,
+        price: 960000, originalPrice: null, isEod: false, eodDiscountLabel: '',
+        stock: 1, unit: 'lẵng', soldTotal: 88, avgPerDay: 5,
+        specs: {
+          size: '12 Hồng Cam Spirit + 3 cành Lan Hồ Điệp + 4 Hướng Dương • Cao 60cm',
+          flavor: 'Tông cam vàng tài lộc, tặng kèm bảng chúc mừng in tên công ty',
+          completedAt: '15:55 hôm nay',
+          storage: 'Xốp cắm giữ ẩm sâu, trưng đẹp 5–7 ngày'
+        },
+        breakdown: [
+          { name: 'Hồng Cam Spirit Đà Lạt loại 1', qty: 12, unit: 'cành', unitPrice: 28000 },
+          { name: 'Lan Hồ Điệp trắng/vàng cắt cành', qty: 3, unit: 'cành', unitPrice: 95000 },
+          { name: 'Hướng dương & lá bạc nhập khẩu', qty: 4, unit: 'cành', unitPrice: 30000 },
+          { name: 'Giỏ mây lớn + Bảng chúc mừng + Công cắm', qty: 1, unit: 'bộ', unitPrice: 219000 }
+        ],
+        images: [
+          'https://images.unsplash.com/photo-1563241527-3004b7be0ffd?auto=format&fit=crop&w=900&q=80',
+          'https://images.unsplash.com/photo-1526047932273-341f2a7631f9?auto=format&fit=crop&w=900&q=80'
+        ],
+        reviews: []
+      },
+      {
+        id: 'p18', sku: 'BN-HL02',
+        name: 'Bó Hoa Cẩm Tú Cầu Pastel & Hồng Ohara Quà 8/3 – 20/10',
+        shopId: 'nha-nang', category: 'hoa-nghe-thuat', catLabel: 'Hoa Dịp Lễ',
+        occasions: ['occ-dip-le', 'occ-partner', 'occ-sinh-nhat'],
+        slot: '16:00', timestamp: 'Vừa cắm 16:04', freshnessRank: 2,
+        price: 620000, originalPrice: null, isEod: false, eodDiscountLabel: '',
+        stock: 2, unit: 'bó', soldTotal: 192, avgPerDay: 11,
+        specs: {
+          size: '2 bông Cẩm Tú Cầu xanh pastel + 8 Hồng Ohara thơm • Cao 48cm',
+          flavor: 'Hương thơm dịu ngọt, giấy gói voan mờ phong cách Hàn Quốc',
+          completedAt: '16:04 hôm nay',
+          storage: 'Xịt ẩm nhẹ cánh cẩm tú cầu mỗi ngày, tươi 4–5 ngày'
+        },
+        breakdown: [
+          { name: 'Cẩm Tú Cầu pastel bông lớn', qty: 2, unit: 'bông', unitPrice: 85000 },
+          { name: 'Hồng Ohara hồng thơm loại 1', qty: 8, unit: 'bông', unitPrice: 35000 },
+          { name: 'Cành lá bạc & hoa sao tím phụ', qty: 1, unit: 'bó', unitPrice: 50000 },
+          { name: 'Giấy gói voan Hàn + Công nghệ nhân', qty: 1, unit: 'bộ', unitPrice: 120000 }
+        ],
+        images: [
+          'https://images.unsplash.com/photo-1525310072745-f49212b5ac6d?auto=format&fit=crop&w=900&q=80',
+          'https://images.unsplash.com/photo-1520763185298-1b434c919102?auto=format&fit=crop&w=900&q=80'
+        ],
+        reviews: []
+      },
+      {
+        id: 'p19', sku: 'BN-FR01',
+        name: 'Bó Hoa Cúc Tana & Hướng Dương Tặng Bạn Thân / Tốt Nghiệp',
+        shopId: 'cuc-dai', category: 'hoa-mini', catLabel: 'Hoa tặng Bạn Bè',
+        occasions: ['occ-ban-be', 'occ-dip-le', 'occ-sinh-nhat'],
+        slot: '16:00', timestamp: 'Vừa cắm 16:00', freshnessRank: 3,
+        price: 185000, originalPrice: null, isEod: false, eodDiscountLabel: '',
+        stock: 4, unit: 'bó', soldTotal: 312, avgPerDay: 20,
+        specs: {
+          size: '5 bông hướng dương rực rỡ + 2 cụm Cúc Tana • Cao 38cm',
+          flavor: 'Tông vàng trắng năng lượng tích cực, rất hợp chụp ảnh kỷ yếu & tặng bạn',
+          completedAt: '16:00 hôm nay',
+          storage: 'Cắm nước mát, giữ tươi 5 ngày'
+        },
+        breakdown: [
+          { name: 'Hoa Hướng Dương bông vừa', qty: 5, unit: 'bông', unitPrice: 18000 },
+          { name: 'Cụm Cúc Tana Đà Lạt', qty: 2, unit: 'cụm', unitPrice: 22000 },
+          { name: 'Giấy kraft chống thấm + Nơ bố', qty: 1, unit: 'bộ', unitPrice: 21000 },
+          { name: 'Công bó thủ công', qty: 1, unit: 'lần', unitPrice: 30000 }
+        ],
+        images: [
+          'https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=900&q=80',
+          'https://images.unsplash.com/photo-1597848212624-a19eb35e2651?auto=format&fit=crop&w=900&q=80'
+        ],
+        reviews: []
+      },
+      {
+        id: 'p20', sku: 'BN-FR02',
+        name: 'Hộp 6 Bánh Su Kem Vỏ Giòn Matcha & Hojicha Tặng Đồng Nghiệp',
+        shopId: 'bo-lat', category: 'banh-me', catLabel: 'Bánh ra lò theo mẻ',
+        occasions: ['occ-ban-be'],
+        slot: '15:30', timestamp: 'Vừa ra lò 15:30', freshnessRank: 1,
+        price: 118000, originalPrice: null, isEod: false, eodDiscountLabel: '',
+        stock: 4, unit: 'hộp', soldTotal: 276, avgPerDay: 18,
+        specs: {
+          size: '6 bánh Choux Craquelin (3 Matcha Uji + 3 Hojicha rang)',
+          flavor: 'Vỏ bánh quy giòn tan, nhân kem lạnh béo nhẹ thơm trà Nhật',
+          completedAt: '15:30 hôm nay',
+          storage: 'Bơm nhân ngay trước khi giao, giữ lạnh ngon trong 12 giờ'
+        },
+        breakdown: [
+          { name: 'Bánh Choux vỏ giòn nhân Matcha Uji', qty: 3, unit: 'cái', unitPrice: 18000 },
+          { name: 'Bánh Choux vỏ giòn nhân Hojicha rang', qty: 3, unit: 'cái', unitPrice: 18000 },
+          { name: 'Hộp giấy chia ngăn + Túi đá gel', qty: 1, unit: 'bộ', unitPrice: 10000 }
+        ],
+        images: [
+          'https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=900&q=80',
+          'https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=900&q=80'
+        ],
+        reviews: []
+      },
+      {
+        id: 'p21', sku: 'BN-FR03',
+        name: 'Set Trà Chiều Bạn Bè: 4 Croissant Mini + 2 Cold Brew Cam Vàng',
+        shopId: 'me-nuong', category: 'banh-me', catLabel: 'Quà Tặng Bạn Bè',
+        occasions: ['occ-ban-be', 'occ-sinh-nhat'],
+        slot: '15:30', timestamp: 'Vừa ra lò 15:32', freshnessRank: 2,
+        price: 195000, originalPrice: 220000, isEod: true, eodDiscountLabel: 'Ưu đãi cuối ngày -11%',
+        stock: 3, unit: 'set', soldTotal: 184, avgPerDay: 12,
+        specs: {
+          size: '4 Croissant bơ Pháp mini + 2 chai Cold Brew Cam Vàng 330ml',
+          flavor: 'Hộp quà có quai xách thanh lịch cho nhóm 2–3 người',
+          completedAt: '15:32 hôm nay',
+          storage: 'Bánh dùng nóng, Cold Brew uống lạnh trực tiếp'
+        },
+        breakdown: [
+          { name: 'Croissant Bơ Pháp mini nóng giòn', qty: 4, unit: 'cái', unitPrice: 22000 },
+          { name: 'Cold Brew Cam Vàng (chai 330ml)', qty: 2, unit: 'chai', unitPrice: 48000 },
+          { name: 'Hộp quà trà chiều có quai xách', qty: 1, unit: 'hộp', unitPrice: 11000 }
+        ],
+        images: [
+          'https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=900&q=80',
+          'https://images.unsplash.com/photo-1517701550927-30cf4ba1dba5?auto=format&fit=crop&w=900&q=80'
+        ],
+        reviews: []
+      },
+      {
+        id: 'p22', sku: 'BN-PT03',
+        name: 'Bình Hoa Mẫu Đơn Hồng Phấn Cao Cấp Dành Cho Partner',
+        shopId: 'nha-nang', category: 'hoa-nghe-thuat', catLabel: 'Hoa tặng Người Yêu / Partner',
+        occasions: ['occ-partner', 'occ-sinh-nhat', 'occ-dip-le'],
+        slot: '16:00', timestamp: 'Vừa cắm 16:05', freshnessRank: 1,
+        price: 780000, originalPrice: null, isEod: false, eodDiscountLabel: '',
+        stock: 1, unit: 'bình', soldTotal: 115, avgPerDay: 6,
+        specs: {
+          size: '5 cành Mẫu Đơn (Peony) hồng phấn + 4 Hồng kem + Bình gốm sứ mờ',
+          flavor: 'Hương mẫu đơn sang trọng, tinh tế cho kỷ niệm đặc biệt',
+          completedAt: '16:05 hôm nay (Duy nhất 1 bình)',
+          storage: 'Đặt phòng mát điều hòa, thay nước cách ngày'
+        },
+        breakdown: [
+          { name: 'Hoa Mẫu Đơn Peony nhập khẩu', qty: 5, unit: 'cành', unitPrice: 95000 },
+          { name: 'Hồng kem dâu phối tầng', qty: 4, unit: 'cành', unitPrice: 22000 },
+          { name: 'Bình gốm sứ mờ cao cấp', qty: 1, unit: 'bình', unitPrice: 120000 },
+          { name: 'Lá phụ + Công thiết kế nghệ nhân', qty: 1, unit: 'bộ', unitPrice: 97000 }
+        ],
+        images: [
+          'https://images.unsplash.com/photo-1526047932273-341f2a7631f9?auto=format&fit=crop&w=900&q=80',
+          'https://images.unsplash.com/photo-1561181286-d3fee7d55364?auto=format&fit=crop&w=900&q=80'
+        ],
+        reviews: []
+      },
+      {
+        id: 'p23', sku: 'BN-DR03',
+        name: 'Trà Đào Cam Sả Thủ Công & Mứt Tươi (Chai 350ml)',
+        shopId: 'me-nuong', category: 'do-uong', catLabel: 'Đồ uống thủ công',
+        occasions: ['occ-ban-be'],
+        slot: '11:30', timestamp: 'Pha mới 11:30', freshnessRank: 6,
+        price: 55000, originalPrice: null, isEod: false, eodDiscountLabel: '',
+        stock: 7, unit: 'chai', soldTotal: 289, avgPerDay: 19,
+        specs: {
+          size: 'Chai 350ml kèm 3 lát đào ngâm giòn & cam vàng tươi',
+          flavor: 'Hồng trà ủ lạnh thơm sả tươi, thanh mát ít đường',
+          completedAt: '11:30 hôm nay',
+          storage: 'Giữ lạnh, dùng ngon trong 36 giờ'
+        },
+        breakdown: [
+          { name: 'Cốt Hồng trà ủ lạnh & tinh dầu sả tươi', qty: 1, unit: 'phần', unitPrice: 24000 },
+          { name: 'Đào ngâm giòn & cam vàng lát', qty: 1, unit: 'phần', unitPrice: 21000 },
+          { name: 'Chai thủy tinh niêm phong nắp', qty: 1, unit: 'chai', unitPrice: 10000 }
+        ],
+        images: [
+          'https://images.unsplash.com/photo-1544145945-f90425340c7e?auto=format&fit=crop&w=900&q=80',
+          'https://images.unsplash.com/photo-1556679343-c7306c1976bc?auto=format&fit=crop&w=900&q=80'
+        ],
+        reviews: []
+      },
+      {
+        id: 'p24', sku: 'BN-HL03',
+        name: 'Hộp 6 Bánh Tart Trái Cây Tươi Mùa Lễ Hội (Mix 6 vị)',
+        shopId: 'bo-lat', category: 'banh-me', catLabel: 'Quà Tặng Dịp Lễ',
+        occasions: ['occ-dip-le', 'occ-ban-be', 'occ-sinh-nhat'],
+        slot: '15:30', timestamp: 'Vừa ra lò 15:35', freshnessRank: 1,
+        price: 235000, originalPrice: null, isEod: false, eodDiscountLabel: '',
+        stock: 3, unit: 'hộp', soldTotal: 156, avgPerDay: 10,
+        specs: {
+          size: '6 bánh Tart 7cm (Dâu tây, Việt quất, Xoài, Kiwi, Chanh dây, Socola)',
+          flavor: 'Đế bánh quy bơ hạnh nhân giòn, kem custard vani Madagascar',
+          completedAt: '15:35 hôm nay',
+          storage: 'Giữ ngăn mát, dùng ngon trong 24 giờ'
+        },
+        breakdown: [
+          { name: 'Đế Tart bơ hạnh nhân & kem Custard Vani', qty: 6, unit: 'cái', unitPrice: 22000 },
+          { name: 'Trái cây tươi nhập khẩu phủ mặt (6 vị)', qty: 6, unit: 'phần', unitPrice: 14000 },
+          { name: 'Hộp quà lễ hội có ruy băng', qty: 1, unit: 'hộp', unitPrice: 19000 }
+        ],
+        images: [
+          'https://images.unsplash.com/photo-1519915028121-7d3463d20b13?auto=format&fit=crop&w=900&q=80',
+          'https://images.unsplash.com/photo-1621303837174-89787a7d4729?auto=format&fit=crop&w=900&q=80'
+        ],
+        reviews: []
       }
     ];
 
@@ -1475,6 +2119,7 @@
       softLockExpired: false,
       activeOrderDraftCode: '',
       orders: [],
+      limitOrders: [],
       activeTrackOrderId: null,
       activeChatShopId: 'bo-lat',
       pendingChatImg: null,
@@ -1633,14 +2278,20 @@
       state.category = cat;
       document.querySelectorAll('.cat-pill').forEach(btn => {
         const active = btn.dataset.cat === cat;
+        const isSubRow = btn.dataset.cat.startsWith('occ-') || btn.dataset.cat === 'truot-gia';
+        const pad = isSubRow ? 'px-3.5 py-2' : 'px-4 py-2.5';
         if (btn.dataset.cat === 'uu-dai') {
           btn.className = active
-            ? 'cat-pill shrink-0 inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full text-xs font-bold bg-[#B86B14] text-white border border-[#B86B14] shadow-sm transition-all'
-            : 'cat-pill shrink-0 inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full text-xs font-bold bg-[#FEF4E2] text-[#B86B14] border border-[#F3D299] hover:bg-[#FDE9C4] transition-all';
+            ? `cat-pill shrink-0 inline-flex items-center gap-1.5 ${pad} rounded-full text-xs font-bold bg-[#B86B14] text-white border border-[#B86B14] shadow-sm transition-all`
+            : `cat-pill shrink-0 inline-flex items-center gap-1.5 ${pad} rounded-full text-xs font-bold bg-[#FEF4E2] text-[#B86B14] border border-[#F3D299] hover:bg-[#FDE9C4] transition-all`;
+        } else if (btn.dataset.cat === 'truot-gia') {
+          btn.className = active
+            ? `cat-pill shrink-0 inline-flex items-center gap-1.5 ${pad} rounded-full text-xs font-bold bg-[#C84B31] text-white border border-[#C84B31] shadow-sm transition-all`
+            : `cat-pill shrink-0 inline-flex items-center gap-1.5 ${pad} rounded-full text-xs font-bold bg-[#FCF0EC] text-[#C84B31] border border-[#F3D1C8] hover:bg-[#F9E1DA] transition-all`;
         } else {
           btn.className = active
-            ? 'cat-pill shrink-0 inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full text-xs font-bold bg-[#231F1D] text-white shadow-sm transition-all'
-            : 'cat-pill shrink-0 inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full text-xs font-semibold bg-white text-[#231F1D] border border-[#E8E0D5] hover:border-[#C84B31]/50 hover:bg-[#FCF0EC]/40 transition-all';
+            ? `cat-pill shrink-0 inline-flex items-center gap-1.5 ${pad} rounded-full text-xs font-bold bg-[#231F1D] text-white shadow-sm transition-all`
+            : `cat-pill shrink-0 inline-flex items-center gap-1.5 ${pad} rounded-full text-xs font-semibold bg-white text-[#231F1D] border border-[#E8E0D5] hover:border-[#C84B31]/50 hover:bg-[#FCF0EC]/40 transition-all`;
         }
       });
       renderFeed();
@@ -1721,6 +2372,10 @@
         if (km > state.maxRadius) return false;
         if (state.category === 'uu-dai') {
           if (!p.isEod) return false;
+        } else if (state.category === 'truot-gia') {
+          if (!p.ticker || !p.ticker.enabled || p.stock <= 0) return false;
+        } else if (state.category.startsWith('occ-')) {
+          if (!p.occasions || !p.occasions.includes(state.category)) return false;
         } else if (state.category !== 'all' && p.category !== state.category) {
           return false;
         }
@@ -1837,11 +2492,14 @@
                 <span>TB ${p.avgPerDay}/ngày</span>
               </div>
 
+              <!-- Live Freshness Decay Ticker Mini-Bar -->
+              ${renderCardTickerHtml(p)}
+
               <!-- Price + Actions -->
               <div class="mt-auto pt-3.5 border-t border-[#F4EFE6] flex items-center justify-between gap-2">
                 <div>
                   <div class="text-base font-extrabold text-[#C84B31] tabular-nums leading-none">${formatVND(p.price)}</div>
-                  ${p.originalPrice ? `<div class="text-[11px] text-[#9A9088] line-through tabular-nums mt-0.5">${formatVND(p.originalPrice)}</div>` : `<div class="text-[10px] text-[#6E655F] mt-0.5">Giá niêm yết</div>`}
+                  ${(p.originalPrice && p.originalPrice > p.price) ? `<div class="text-[11px] text-[#9A9088] line-through tabular-nums mt-0.5">${formatVND(p.originalPrice)}</div>` : `<div class="text-[10px] text-[#6E655F] mt-0.5">Giá niêm yết</div>`}
                 </div>
 
                 <div class="flex items-center gap-1.5 shrink-0">
@@ -1990,6 +2648,12 @@
               </div>
             </div>
 
+            <!-- Itemized Transparent Price Breakdown (Requirement #1) -->
+            ${renderProductBreakdownHtml(p)}
+
+            <!-- Live Ticker Status inside Modal (Requirement #3) -->
+            ${renderModalTickerBoxHtml(p)}
+
             <!-- Action Buttons -->
             <div class="space-y-2.5 pt-1">
               <div class="grid grid-cols-2 gap-2.5">
@@ -2000,9 +2664,25 @@
                   Mua ngay
                 </button>
               </div>
-              <button onclick="openChatForProduct('${p.shopId}', '${p.name.replace(/'/g, "\\'")}', '${p.sku}')" class="w-full py-2.5 px-4 text-xs font-bold text-[#234E38] bg-[#E9F3ED] hover:bg-[#DCECE3] border border-[#234E38]/25 rounded-full transition-colors">
-                💬 Chat đặt thiết kế riêng với ${shop.name}
-              </button>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                <button onclick="openCustomizerFromProduct('${p.id}')" class="py-2.5 px-3.5 text-xs font-bold text-white bg-[#234E38] hover:bg-[#1B3D2C] rounded-full transition-colors">
+                  🎨 Tùy chỉnh từng chi tiết
+                </button>
+                ${(!soldOut && p.ticker && p.ticker.enabled) ? `
+                  <button onclick="closeProductModal(); openLimitOrderModal('${p.id}');" class="py-2.5 px-3.5 text-xs font-bold text-[#C84B31] bg-[#FCF0EC] hover:bg-[#F8DED6] border border-[#F3D1C8] rounded-full transition-colors">
+                    🎯 Đặt lệnh chờ tự khớp
+                  </button>
+                ` : `
+                  <button onclick="openChatForProduct('${p.shopId}', '${p.name.replace(/'/g, "\\'")}', '${p.sku}')" class="py-2.5 px-3.5 text-xs font-bold text-[#234E38] bg-[#E9F3ED] hover:bg-[#DCECE3] border border-[#234E38]/25 rounded-full transition-colors">
+                    💬 Chat với ${shop.name}
+                  </button>
+                `}
+              </div>
+              ${(!soldOut && p.ticker && p.ticker.enabled) ? `
+                <button onclick="openChatForProduct('${p.shopId}', '${p.name.replace(/'/g, "\\'")}', '${p.sku}')" class="w-full py-2 px-4 text-[11px] font-semibold text-[#6E655F] hover:text-[#231F1D] bg-white border border-[#E8E0D5] rounded-full transition-colors">
+                  💬 Chat trực tiếp với ${shop.name} để duyệt mẫu riêng
+                </button>
+              ` : ''}
             </div>
           </div>
         </div>
@@ -2648,8 +3328,9 @@
         <div class="flex gap-3.5 p-3.5 bg-white border border-[#E8E0D5] rounded-2xl shadow-sm">
           <img src="${item.image}" alt="${item.name}" onerror="fallbackImg(this, '${item.sku}')" class="w-16 h-16 rounded-xl object-cover border border-[#E8E0D5] shrink-0" />
           <div class="flex-1 min-w-0">
-            <div class="text-[10px] font-mono font-semibold text-[#6E655F] tabular-nums">SKU: ${item.sku}</div>
+            <div class="text-[10px] font-mono font-semibold text-[#6E655F] tabular-nums">SKU: ${item.sku}${item.fromLimitOrder ? ' • <span class="text-[#234E38] font-bold">Khớp lệnh chờ</span>' : ''}</div>
             <div class="text-xs font-bold text-[#231F1D] line-clamp-2 mt-0.5">${item.name}</div>
+            ${item.customSummary ? `<div class="text-[10px] text-[#6E655F] mt-1 leading-snug line-clamp-2">${item.customSummary}</div>` : ''}
             <div class="flex items-center justify-between mt-2.5">
               <span class="text-xs font-extrabold text-[#C84B31] tabular-nums">${formatVND(item.price * item.qty)}</span>
               <div class="inline-flex items-center bg-[#FAF7F2] border border-[#E8E0D5] rounded-full p-0.5">
@@ -2917,6 +3598,7 @@
         if (prod) {
           prod.stock = Math.max(0, prod.stock - item.qty);
           prod.soldTotal += item.qty;
+          triggerDemandRebound(prod);
         }
       });
 
@@ -3147,10 +3829,18 @@
 
     function switchPhase2Tab(tab) {
       const isSeller = tab === 'seller';
+      const isB2b = tab === 'b2b';
+      const isPartner = tab === 'partner';
       document.getElementById('p2SellerPanel').classList.toggle('hidden', !isSeller);
-      document.getElementById('p2B2bPanel').classList.toggle('hidden', isSeller);
+      document.getElementById('p2B2bPanel').classList.toggle('hidden', !isB2b);
+      document.getElementById('p2PartnerPanel').classList.toggle('hidden', !isPartner);
       document.getElementById('p2TabSeller').className = `px-4 py-3 text-xs font-bold border-b-2 shrink-0 transition-colors ${isSeller ? 'border-[#C84B31] text-[#C84B31]' : 'border-transparent text-[#6E655F] hover:text-[#231F1D]'}`;
-      document.getElementById('p2TabB2b').className = `px-4 py-3 text-xs font-bold border-b-2 shrink-0 transition-colors ${!isSeller ? 'border-[#C84B31] text-[#C84B31]' : 'border-transparent text-[#6E655F] hover:text-[#231F1D]'}`;
+      document.getElementById('p2TabB2b').className = `px-4 py-3 text-xs font-bold border-b-2 shrink-0 transition-colors ${isB2b ? 'border-[#C84B31] text-[#C84B31]' : 'border-transparent text-[#6E655F] hover:text-[#231F1D]'}`;
+      document.getElementById('p2TabPartner').className = `px-4 py-3 text-xs font-bold border-b-2 shrink-0 transition-colors ${isPartner ? 'border-[#C84B31] text-[#C84B31]' : 'border-transparent text-[#6E655F] hover:text-[#231F1D]'}`;
+      if (isPartner) {
+        renderSeasonalStats('all');
+        updatePartnerCalculator();
+      }
     }
 
     function publishSellerBatch(e) {
@@ -3202,6 +3892,9 @@
         reviews: []
       };
 
+      const curveChoice = document.getElementById('slDecayCurve') ? document.getElementById('slDecayCurve').value : 'heat';
+      const floorPctVal = document.getElementById('slFloorPct') ? Math.max(55, Math.min(90, Number(document.getElementById('slFloorPct').value) || 72)) / 100 : 0.72;
+      initProductEnhancements(newProd, curveChoice, floorPctVal);
       PRODUCTS.unshift(newProd);
       document.getElementById('sellerPublishForm').reset();
       document.getElementById('slSku').value = 'BN-NEW0' + Math.floor(2 + Math.random() * 7);
@@ -3230,12 +3923,1056 @@
     }
 
     // =========================================================================
-    // 13. INITIALIZE APPLICATION
+    // 13. ITEMIZED CUSTOMIZER, FRESHNESS DECAY TICKER, LIMIT ORDERS & PARTNER STATS
+    // =========================================================================
+
+    const BASE_PRODUCT_EXTRAS = {
+      p1: {
+        occasions: ['occ-ban-be'],
+        breakdown: [
+          { name: 'Bột mì Pháp T55 & Men tự nhiên (2 bánh 85g)', qty: 2, unit: 'cái', unitPrice: 16000 },
+          { name: 'Bơ lạt Pháp Elle & Vire 82% tách lớp', qty: 2, unit: 'phần', unitPrice: 20000 },
+          { name: 'Công cán bột 24h & Hộp kraft thoáng khí', qty: 1, unit: 'hộp', unitPrice: 16000 }
+        ]
+      },
+      p2: {
+        occasions: ['occ-ban-be'],
+        breakdown: [
+          { name: 'Đế Tart ngàn lớp nướng bơ', qty: 4, unit: 'cái', unitPrice: 9000 },
+          { name: 'Nhân kem trứng sữa tươi caramel', qty: 4, unit: 'phần', unitPrice: 8000 },
+          { name: 'Hộp 4 ngăn giữ nhiệt', qty: 1, unit: 'hộp', unitPrice: 8000 }
+        ]
+      },
+      p3: {
+        occasions: ['occ-ban-be', 'occ-sinh-nhat'],
+        breakdown: [
+          { name: 'Phô mai Mascarpone Ý (180g)', qty: 1, unit: 'phần', unitPrice: 68000 },
+          { name: 'Bánh Savoiardi nhúng Espresso & Cacao', qty: 1, unit: 'phần', unitPrice: 37000 },
+          { name: 'Hộp thiếc tái sử dụng + Đá gel lạnh', qty: 1, unit: 'bộ', unitPrice: 20000 }
+        ]
+      },
+      p4: {
+        occasions: ['occ-ban-be'],
+        breakdown: [
+          { name: 'Bánh Cookies bơ nâu (60g/cái)', qty: 4, unit: 'cái', unitPrice: 10000 },
+          { name: 'Socola đen Marou 70% & Muối biển', qty: 1, unit: 'phần', unitPrice: 16000 },
+          { name: 'Túi zip giữ giòn', qty: 1, unit: 'túi', unitPrice: 6000 }
+        ]
+      },
+      p5: {
+        occasions: ['occ-ban-be', 'occ-dip-le'],
+        breakdown: [
+          { name: 'Hoa Hướng Dương mini Đà Lạt', qty: 3, unit: 'bông', unitPrice: 18000 },
+          { name: 'Cúc Tana phối phụ', qty: 1, unit: 'cụm', unitPrice: 20000 },
+          { name: 'Giấy kraft tối giản + Công bó', qty: 1, unit: 'bộ', unitPrice: 25000 }
+        ]
+      },
+      p6: {
+        occasions: ['occ-partner', 'occ-ban-be'],
+        breakdown: [
+          { name: 'Tulip trắng Hà Lan loại 1', qty: 5, unit: 'cành', unitPrice: 24000 },
+          { name: 'Bình thủy tinh tối giản 16cm', qty: 1, unit: 'bình', unitPrice: 35000 },
+          { name: 'Gói dưỡng hoa & Công cắm', qty: 1, unit: 'bộ', unitPrice: 20000 }
+        ]
+      },
+      p7: {
+        occasions: ['occ-ban-be'],
+        breakdown: [
+          { name: 'Cà phê Arabica Cầu Đất ủ lạnh 18h', qty: 1, unit: 'phần', unitPrice: 32000 },
+          { name: 'Nước ép & lát Cam Vàng tươi', qty: 1, unit: 'phần', unitPrice: 16000 },
+          { name: 'Chai thủy tinh 330ml', qty: 1, unit: 'chai', unitPrice: 10000 }
+        ]
+      },
+      p8: {
+        occasions: ['occ-ban-be'],
+        breakdown: [
+          { name: 'Trà lài Bảo Lộc ủ lạnh nguyên lá', qty: 1, unit: 'phần', unitPrice: 24000 },
+          { name: 'Vải tươi giòn (3 trái) & đường phèn', qty: 1, unit: 'phần', unitPrice: 18000 },
+          { name: 'Chai 350ml niêm phong', qty: 1, unit: 'chai', unitPrice: 10000 }
+        ]
+      },
+      p9: {
+        occasions: ['occ-sinh-nhat', 'occ-partner'],
+        breakdown: [
+          { name: 'Cốt bánh Vani mềm ẩm Size 12cm', qty: 1, unit: 'ổ', unitPrice: 140000 },
+          { name: 'Mứt dâu Đà Lạt tự nấu & Kem Whipping', qty: 1, unit: 'phần', unitPrice: 85000 },
+          { name: 'Dâu tây tươi trang trí (10 trái)', qty: 10, unit: 'trái', unitPrice: 6000 },
+          { name: 'Hộp bã mía, nến & Công trang trí', qty: 1, unit: 'bộ', unitPrice: 75000 }
+        ]
+      },
+      p10: {
+        occasions: ['occ-sinh-nhat'],
+        breakdown: [
+          { name: '3 lớp cốt Matcha Uji Nhật Size 16cm', qty: 1, unit: 'ổ', unitPrice: 240000 },
+          { name: '2 lớp kem tươi Uji ít ngọt', qty: 2, unit: 'lớp', unitPrice: 65000 },
+          { name: 'Trang trí socola & Công nghệ nhân', qty: 1, unit: 'bộ', unitPrice: 125000 }
+        ]
+      },
+      p11: {
+        occasions: ['occ-partner', 'occ-sinh-nhat', 'occ-dip-le'],
+        breakdown: [
+          { name: 'Hồng Juliet nhập khẩu', qty: 8, unit: 'bông', unitPrice: 35000 },
+          { name: 'Hồng kem dâu Đà Lạt', qty: 7, unit: 'bông', unitPrice: 20000 },
+          { name: 'Lá bạc nhập & Giấy lụa Hàn Quốc', qty: 1, unit: 'bộ', unitPrice: 120000 },
+          { name: 'Công thiết kế bó độc bản', qty: 1, unit: 'lần', unitPrice: 140000 }
+        ]
+      },
+      p12: {
+        occasions: ['occ-dip-le', 'occ-sinh-nhat'],
+        breakdown: [
+          { name: 'Cúc Mẫu Đơn nhập khẩu', qty: 6, unit: 'cành', unitPrice: 55000 },
+          { name: 'Tulip Hà Lan phối màu', qty: 5, unit: 'cành', unitPrice: 35000 },
+          { name: 'Hồng kem dâu & lá phụ', qty: 8, unit: 'cành', unitPrice: 18000 },
+          { name: 'Giỏ mây đan 45cm + Xốp & Công cắm', qty: 1, unit: 'bộ', unitPrice: 241000 }
+        ]
+      }
+    };
+
+    function initProductEnhancements(p, forcedCurve, forcedFloorPct) {
+      const extra = BASE_PRODUCT_EXTRAS[p.id];
+      if (extra) {
+        if (!p.occasions) p.occasions = extra.occasions;
+        if (!p.breakdown) p.breakdown = extra.breakdown;
+      }
+      if (!p.occasions) p.occasions = [];
+      if (!p.breakdown) {
+        p.breakdown = [
+          { name: 'Nguyên liệu tươi thủ công tại tiệm', qty: 1, unit: 'phần', unitPrice: Math.round(p.price * 0.72 / 1000) * 1000 },
+          { name: 'Bao bì bảo quản & Công nghệ nhân', qty: 1, unit: 'bộ', unitPrice: p.price - Math.round(p.price * 0.72 / 1000) * 1000 }
+        ];
+      }
+
+      let curve = forcedCurve;
+      if (!curve) {
+        if (p.category === 'banh-me') curve = 'heat';
+        else if (p.category === 'banh-kem' || p.category === 'do-uong') curve = 'chilled';
+        else curve = 'floral';
+      }
+
+      const curveConfig = {
+        heat:    { label: '🔥 Bánh nóng', intervalSec: 720,  stepPct: 0.03, defaultFloor: 0.68, note: 'Nhịp trượt nhanh 12 phút (-3%)' },
+        chilled: { label: '❄️ Bánh lạnh', intervalSec: 2100, stepPct: 0.02, defaultFloor: 0.74, note: 'Nhịp trượt đều 35 phút (-2%)' },
+        floral:  { label: '🌸 Hoa tươi',  intervalSec: 3600, stepPct: 0.03, defaultFloor: 0.72, note: 'Giữ giá lâu • Trượt cuối ngày (-3%)' }
+      };
+      const cfg = curveConfig[curve];
+      const basePrice = p.originalPrice && p.originalPrice > p.price ? p.originalPrice : p.price;
+      const roundTo = basePrice >= 200000 ? 5000 : 1000;
+      const rawStep = Math.max(roundTo, Math.floor((basePrice * cfg.stepPct) / roundTo) * roundTo);
+      const floorPct = forcedFloorPct || cfg.defaultFloor;
+      const blindFloorPrice = Math.ceil((basePrice * floorPct) / roundTo) * roundTo;
+
+      const seedHash = p.id.split('').reduce((acc, ch) => acc + ch.charCodeAt(0), 0);
+      const remainingSec = Math.max(95, (cfg.intervalSec - ((seedHash * 73) % Math.floor(cfg.intervalSec * 0.72))));
+      const competingBids = p.stock <= 2 ? (2 + (seedHash % 4)) : (1 + (seedHash % 3));
+
+      p.basePrice = basePrice;
+      p.ticker = {
+        enabled: true,
+        curve,
+        curveLabel: cfg.label,
+        curveNote: cfg.note,
+        intervalSec: cfg.intervalSec,
+        remainingSec,
+        stepAmount: rawStep,
+        roundTo,
+        blindFloorPrice,
+        reboundFreezeSec: 0,
+        atFloor: p.price <= blindFloorPrice,
+        competingBids
+      };
+    }
+
+    function formatCountdownMMSS(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${m < 10 ? '0' + m : m}:${s < 10 ? '0' + s : s}`;
+    }
+
+    function renderCardTickerHtml(p) {
+      if (!p.ticker || !p.ticker.enabled || p.stock <= 0) return '';
+      const tk = p.ticker;
+      const myOrdersCount = state.limitOrders.filter(o => o.productId === p.id && o.status === 'active').length;
+
+      if (tk.reboundFreezeSec > 0) {
+        return `
+          <div class="mt-2.5 px-2.5 py-1.5 rounded-xl bg-[#E9F3ED] border border-[#234E38]/25 text-[10px] flex items-center justify-between gap-1.5">
+            <span class="font-bold text-[#234E38] truncate">🛡️ Vừa có người chốt • Đóng băng <span class="font-mono tabular-nums" data-ticker-id="${p.id}">${formatCountdownMMSS(tk.reboundFreezeSec)}</span></span>
+          </div>
+        `;
+      }
+
+      if (tk.atFloor) {
+        return `
+          <div class="mt-2.5 px-2.5 py-1.5 rounded-xl bg-[#FEF4E2] border border-[#F3D299] text-[10px] flex items-center justify-between gap-1.5">
+            <span class="font-bold text-[#B86B14] truncate">🔒 Đã chạm giá bảo toàn của tiệm</span>
+          </div>
+        `;
+      }
+
+      return `
+        <div class="mt-2.5 px-2.5 py-1.5 rounded-xl bg-[#FCF0EC]/80 border border-[#F3D1C8] text-[10px] flex items-center justify-between gap-1.5">
+          <div class="min-w-0 truncate">
+            <span class="font-bold text-[#9B2F1D]">${tk.curveLabel}:</span>
+            <span class="text-[#7A271A]">Còn <strong class="font-mono tabular-nums" data-ticker-id="${p.id}">${formatCountdownMMSS(tk.remainingSec)}</strong> giảm ${formatVND(tk.stepAmount)}</span>
+          </div>
+          <button onclick="openLimitOrderModal('${p.id}')" class="shrink-0 px-2 py-0.5 rounded-full font-bold transition-colors ${myOrdersCount > 0 ? 'bg-[#234E38] text-white' : 'bg-white text-[#C84B31] border border-[#F3D1C8] hover:bg-[#C84B31] hover:text-white'}">
+            ${myOrdersCount > 0 ? `🎯 Đã đặt (${myOrdersCount})` : '🎯 Lệnh chờ'}
+          </button>
+        </div>
+      `;
+    }
+
+    function renderModalTickerBoxHtml(p) {
+      if (!p.ticker || !p.ticker.enabled || p.stock <= 0) return '';
+      const tk = p.ticker;
+      return `
+        <div class="bg-gradient-to-r from-[#FCF0EC] to-[#FEF4E2] border border-[#F3D1C8] rounded-2xl p-3.5 text-xs space-y-1.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="font-bold text-[#9B2F1D]">${tk.curveLabel} • ${tk.curveNote}</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-white border border-[#F3D1C8] text-[10px] font-bold text-[#C84B31] tabular-nums">
+              ${tk.reboundFreezeSec > 0 ? `🛡️ Đóng băng ${formatCountdownMMSS(tk.reboundFreezeSec)}` : (tk.atFloor ? '🔒 Đã chạm mức bảo toàn' : `⏱️ Giảm ${formatVND(tk.stepAmount)} sau ${formatCountdownMMSS(tk.remainingSec)}`)}
+            </span>
+          </div>
+          <div class="text-[11px] text-[#7A271A] flex flex-wrap items-center justify-between gap-2">
+            <span>Hiện có <strong>${tk.competingBids} người quanh bạn</strong> đang theo dõi / đặt lệnh chờ.</span>
+            <span class="italic text-[10px]">*Tiệm có Giá Sàn Mù bảo vệ độ tươi</span>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderProductBreakdownHtml(p) {
+      if (!p.breakdown || !p.breakdown.length) return '';
+      const totalParts = p.breakdown.reduce((s, b) => s + b.qty * b.unitPrice, 0);
+      return `
+        <div class="bg-white border border-[#E8E0D5] rounded-2xl p-4 space-y-2.5 text-xs shadow-sm">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-bold text-[#231F1D] flex items-center gap-1.5">
+              <span>🔍 Công khai giá từng chi tiết</span>
+            </span>
+            <span class="text-[10px] font-bold text-[#234E38] bg-[#E9F3ED] px-2 py-0.5 rounded-full">100% minh bạch</span>
+          </div>
+          <div class="divide-y divide-[#F4EFE6]">
+            ${p.breakdown.map(b => `
+              <div class="py-1.5 flex items-center justify-between gap-2 text-[11.5px]">
+                <span class="text-[#231F1D]">${b.name} <span class="text-[#6E655F]">(${b.qty} ${b.unit} × ${formatVND(b.unitPrice)})</span></span>
+                <span class="font-semibold text-[#231F1D] tabular-nums shrink-0">${formatVND(b.qty * b.unitPrice)}</span>
+              </div>
+            `).join('')}
+          </div>
+          <div class="pt-2 border-t border-[#E8E0D5] flex items-center justify-between text-[11.5px] font-bold">
+            <span class="text-[#6E655F]">Tổng giá trị cấu thành gốc</span>
+            <span class="text-[#234E38] tabular-nums">${formatVND(totalParts)}</span>
+          </div>
+        </div>
+      `;
+    }
+
+    function triggerDemandRebound(prod) {
+      if (!prod.ticker || !prod.ticker.enabled || prod.stock <= 0) return;
+      const tk = prod.ticker;
+      tk.reboundFreezeSec = 1200;
+      if (prod.price < prod.basePrice) {
+        prod.price = Math.min(prod.basePrice, prod.price + tk.stepAmount);
+        tk.atFloor = prod.price <= tk.blindFloorPrice;
+      }
+    }
+
+    function applyDecayDrop(p) {
+      const tk = p.ticker;
+      if (!tk || !tk.enabled || p.stock <= 0 || tk.atFloor || tk.reboundFreezeSec > 0) return false;
+
+      const nextPrice = Math.max(tk.blindFloorPrice, p.price - tk.stepAmount);
+      if (nextPrice < p.price) {
+        if (!p.originalPrice || p.originalPrice < p.basePrice) p.originalPrice = p.basePrice;
+        p.price = nextPrice;
+        tk.remainingSec = tk.intervalSec;
+        if (p.price <= tk.blindFloorPrice) tk.atFloor = true;
+        checkAutoMatchLimitOrders(p);
+        return true;
+      } else {
+        tk.atFloor = true;
+        return false;
+      }
+    }
+
+    let decayEngineInterval = null;
+    function startFreshnessDecayEngine() {
+      clearInterval(decayEngineInterval);
+      decayEngineInterval = setInterval(() => {
+        let needFullRerender = false;
+        PRODUCTS.forEach(p => {
+          if (!p.ticker || !p.ticker.enabled || p.stock <= 0) return;
+          const tk = p.ticker;
+          if (tk.reboundFreezeSec > 0) {
+            tk.reboundFreezeSec--;
+            const el = document.querySelector(`[data-ticker-id="${p.id}"]`);
+            if (el) el.textContent = formatCountdownMMSS(tk.reboundFreezeSec);
+            if (tk.reboundFreezeSec === 0) needFullRerender = true;
+            return;
+          }
+          if (tk.atFloor) return;
+          tk.remainingSec--;
+          if (tk.remainingSec <= 0) {
+            applyDecayDrop(p);
+            needFullRerender = true;
+          } else {
+            const el = document.querySelector(`[data-ticker-id="${p.id}"]`);
+            if (el) el.textContent = formatCountdownMMSS(tk.remainingSec);
+          }
+        });
+        if (needFullRerender) renderFeed();
+      }, 1000);
+    }
+
+    function simulateDecayStep() {
+      let droppedCount = 0;
+      PRODUCTS.forEach(p => {
+        if (!p.ticker || !p.ticker.enabled || p.stock <= 0) return;
+        const tk = p.ticker;
+        if (tk.reboundFreezeSec > 0 || tk.atFloor) return;
+        if (tk.curve === 'heat') {
+          if (applyDecayDrop(p)) droppedCount++;
+        } else if (tk.curve === 'chilled') {
+          tk.remainingSec = Math.max(0, tk.remainingSec - Math.ceil(tk.intervalSec * 0.55));
+          if (tk.remainingSec <= 0) {
+            if (applyDecayDrop(p)) droppedCount++;
+          }
+        } else {
+          tk.remainingSec = Math.max(0, tk.remainingSec - Math.ceil(tk.intervalSec * 0.45));
+          if (tk.remainingSec <= 0) {
+            if (applyDecayDrop(p)) droppedCount++;
+          }
+        }
+      });
+      renderFeed();
+      if (!document.getElementById('myLimitOrdersModal').classList.contains('hidden')) renderMyLimitOrdersBody();
+      showToast(droppedCount > 0
+        ? `⚡ Đã trượt giá ${droppedCount} mẻ hàng (Bánh nóng giảm nhanh hơn Bánh lạnh & Hoa)!`
+        : '⏱️ Đã tua nhanh đồng hồ độ tươi — Bấm thêm lần nữa để kích hoạt nhịp trượt tiếp theo!');
+    }
+
+    function checkAutoMatchLimitOrders(p) {
+      const matching = state.limitOrders.filter(o => o.productId === p.id && o.status === 'active' && p.price <= o.targetPrice);
+      matching.forEach(order => {
+        if (p.stock <= 0) {
+          order.status = 'missed';
+          return;
+        }
+        order.status = 'matched';
+        order.matchedPrice = p.price;
+        order.matchedAt = getNowTimeStr();
+
+        const existing = state.cart.find(c => c.id === p.id);
+        if (existing) {
+          existing.price = p.price;
+          existing.fromLimitOrder = true;
+        } else {
+          state.cart.push({
+            id: p.id, sku: p.sku, name: p.name, price: p.price,
+            shopId: p.shopId, category: p.category, image: p.images[0],
+            qty: 1, isCustom: false, maxStock: p.stock, fromLimitOrder: true
+          });
+        }
+        updateCartUI();
+        updateLimitOrderBadges();
+        showToast(`🎯 KHỚP LỆNH TỰ ĐỘNG: "${p.name}" ở giá ${formatVND(p.price)} — Đã khóa vào giỏ hàng!`);
+      });
+    }
+
+    function updateLimitOrderBadges() {
+      const activeCnt = state.limitOrders.filter(o => o.status === 'active').length;
+      const b1 = document.getElementById('limitOrderCountBadge');
+      const b2 = document.getElementById('tickerLimitCount');
+      if (b1) b1.textContent = activeCnt;
+      if (b2) b2.textContent = activeCnt;
+    }
+
+    function openLimitOrderModal(productId) {
+      const p = PRODUCTS.find(x => x.id === productId);
+      if (!p || !p.ticker || p.stock <= 0) return;
+      const tk = p.ticker;
+      const minBid = Math.max(20000, Math.floor((p.basePrice * 0.55) / tk.roundTo) * tk.roundTo);
+      const maxBid = Math.max(minBid, p.price - tk.roundTo);
+      const suggestedBid = Math.max(minBid, p.price - tk.stepAmount);
+
+      document.getElementById('limitOrderModalBody').innerHTML = `
+        <div class="flex gap-3 bg-white border border-[#E8E0D5] rounded-2xl p-3">
+          <img src="${p.images[0]}" alt="${p.name}" onerror="fallbackImg(this, '${p.sku}')" class="w-16 h-16 rounded-xl object-cover border border-[#E8E0D5] shrink-0" />
+          <div class="min-w-0 flex-1">
+            <div class="text-[10px] font-bold text-[#234E38]">${tk.curveLabel} • ${tk.curveNote}</div>
+            <div class="font-bold text-[#231F1D] line-clamp-2 mt-0.5">${p.name}</div>
+            <div class="text-[11px] mt-1">Giá hiện tại: <strong class="text-[#C84B31] tabular-nums">${formatVND(p.price)}</strong> • Tồn kho: <strong>${p.stock} ${p.unit}</strong></div>
+          </div>
+        </div>
+
+        <form onsubmit="submitLimitOrder(event, '${p.id}')" class="space-y-4">
+          <div class="bg-white border border-[#E8E0D5] rounded-2xl p-4 space-y-3">
+            <div class="flex items-center justify-between">
+              <label class="font-bold text-[#231F1D]">Chọn mức giá bạn muốn tự động chốt:</label>
+              <span id="loTargetDisplay" class="text-base font-extrabold text-[#C84B31] font-mono tabular-nums">${formatVND(suggestedBid)}</span>
+            </div>
+            <input id="loTargetRange" type="range" min="${minBid}" max="${maxBid}" step="${tk.roundTo}" value="${suggestedBid}" oninput="document.getElementById('loTargetDisplay').textContent = formatVND(Number(this.value))" class="w-full accent-[#C84B31]" />
+            <div class="flex justify-between text-[10px] text-[#6E655F] font-mono tabular-nums">
+              <span>${formatVND(minBid)}</span>
+              <span>Mức giảm tiếp theo: ${formatVND(Math.max(minBid, p.price - tk.stepAmount))}</span>
+              <span>${formatVND(maxBid)}</span>
+            </div>
+          </div>
+
+          <div class="bg-[#FEF4E2] border border-[#F3D299] rounded-xl p-3 text-[11px] text-[#7A4A0B] space-y-1">
+            <div class="font-bold">⚠️ Lưu ý về Giá Sàn Mù &amp; Tranh mua</div>
+            <p>• Đang có <strong>${tk.competingBids} khách hàng khác</strong> theo dõi sản phẩm này. Nếu ai đó chốt mua trước, giá sẽ <strong>đóng băng &amp; bật ngược</strong>.</p>
+            <p>• Tiệm cài đặt <strong>Giá Sàn Mù (ẩn)</strong>; nếu bạn đặt giá quá thấp dưới mức bảo toàn, lệnh sẽ không khớp.</p>
+          </div>
+
+          <div class="flex gap-2">
+            <button type="button" onclick="closeLimitOrderModal()" class="flex-1 py-2.5 font-semibold text-[#231F1D] bg-white border border-[#E8E0D5] rounded-full">Hủy</button>
+            <button type="submit" class="flex-1 py-2.5 font-bold text-white bg-[#C84B31] hover:bg-[#AD3B23] rounded-full shadow-sm">Đặt lệnh chờ tự khớp</button>
+          </div>
+        </form>
+      `;
+      document.getElementById('limitOrderModal').classList.remove('hidden');
+    }
+
+    function closeLimitOrderModal() {
+      document.getElementById('limitOrderModal').classList.add('hidden');
+    }
+
+    function submitLimitOrder(e, productId) {
+      e.preventDefault();
+      const p = PRODUCTS.find(x => x.id === productId);
+      if (!p) return;
+      const targetPrice = Number(document.getElementById('loTargetRange').value);
+
+      state.limitOrders.unshift({
+        id: 'LO-' + Math.floor(1000 + Math.random() * 8999),
+        productId: p.id,
+        sku: p.sku,
+        name: p.name,
+        image: p.images[0],
+        targetPrice,
+        createdAt: getNowTimeStr(),
+        status: 'active',
+        matchedPrice: null
+      });
+      p.ticker.competingBids++;
+
+      updateLimitOrderBadges();
+      closeLimitOrderModal();
+      renderFeed();
+      showToast(`🎯 Đã đặt lệnh chờ "${p.name}" ở giá ${formatVND(targetPrice)}! Thử bấm "Tua nhanh 1 nhịp" để xem khớp lệnh.`);
+    }
+
+    function openMyLimitOrdersModal() {
+      renderMyLimitOrdersBody();
+      document.getElementById('myLimitOrdersModal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeMyLimitOrdersModal() {
+      document.getElementById('myLimitOrdersModal').classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    function cancelLimitOrder(orderId) {
+      state.limitOrders = state.limitOrders.filter(o => o.id !== orderId);
+      updateLimitOrderBadges();
+      renderMyLimitOrdersBody();
+      renderFeed();
+      showToast('Đã hủy lệnh chờ');
+    }
+
+    function renderMyLimitOrdersBody() {
+      const body = document.getElementById('myLimitOrdersBody');
+      if (state.limitOrders.length === 0) {
+        body.innerHTML = `
+          <div class="py-10 text-center space-y-3 bg-white border border-[#E8E0D5] rounded-2xl p-6">
+            <div class="text-2xl">🎯</div>
+            <div class="text-sm font-serif font-bold text-[#231F1D]">Bạn chưa đặt Lệnh Chờ nào</div>
+            <p class="text-xs text-[#6E655F] max-w-sm mx-auto">Bấm nút <strong>"🎯 Lệnh chờ"</strong> trên bất kỳ món bánh nóng hay bó hoa nào để cài mức giá mục tiêu tự động khớp khi giá trượt.</p>
+            <button onclick="closeMyLimitOrdersModal(); setCategory('truot-gia');" class="px-5 py-2.5 text-xs font-bold text-white bg-[#C84B31] rounded-full">Xem Sàn Trượt Giá Live</button>
+          </div>
+        `;
+        return;
+      }
+
+      body.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2 bg-[#FEF4E2] border border-[#F3D299] rounded-xl p-3">
+          <span class="text-[#7A4A0B] font-medium">Muốn kiểm tra cơ chế tự khớp ngay?</span>
+          <button onclick="simulateDecayStep()" class="px-3.5 py-1.5 rounded-full bg-[#231F1D] hover:bg-[#C84B31] text-white font-bold text-[11px] transition-colors">⚡ Tua nhanh 1 nhịp trượt giá</button>
+        </div>
+        <div class="space-y-2.5">
+          ${state.limitOrders.map(o => {
+            const p = PRODUCTS.find(x => x.id === o.productId);
+            const currPrice = p ? p.price : o.targetPrice;
+            const atFloor = p && p.ticker && p.ticker.atFloor;
+            const statusBadge = o.status === 'matched'
+              ? '<span class="px-2.5 py-0.5 rounded-full bg-[#E9F3ED] text-[#234E38] font-bold text-[10px]">✓ Đã khớp tự động • Đã vào giỏ</span>'
+              : (o.status === 'missed'
+                ? '<span class="px-2.5 py-0.5 rounded-full bg-[#E8E0D5] text-[#6E655F] font-bold text-[10px]">Đã hết hàng trước khi chạm giá</span>'
+                : (atFloor
+                  ? '<span class="px-2.5 py-0.5 rounded-full bg-[#FEF4E2] text-[#B86B14] font-bold text-[10px]">🔒 Tiệm đã chạm Giá Sàn Mù</span>'
+                  : '<span class="px-2.5 py-0.5 rounded-full bg-[#FCF0EC] text-[#C84B31] font-bold text-[10px]">⏳ Đang rình khớp...</span>'));
+
+            return `
+              <div class="bg-white border border-[#E8E0D5] rounded-2xl p-3.5 flex items-center gap-3 shadow-sm">
+                <img src="${o.image}" alt="${o.name}" onerror="fallbackImg(this, '${o.sku}')" class="w-14 h-14 rounded-xl object-cover border border-[#E8E0D5] shrink-0" />
+                <div class="flex-1 min-w-0 space-y-1">
+                  <div class="flex flex-wrap items-center gap-1.5">${statusBadge}<span class="text-[10px] font-mono text-[#6E655F]">#${o.id}</span></div>
+                  <div class="font-bold text-[#231F1D] truncate">${o.name}</div>
+                  <div class="text-[11px] text-[#6E655F] tabular-nums">
+                    Giá đặt lệnh: <strong class="text-[#C84B31]">${formatVND(o.targetPrice)}</strong> • Giá sàn hiện tại: <strong class="text-[#231F1D]">${formatVND(currPrice)}</strong>
+                  </div>
+                </div>
+                <div class="shrink-0">
+                  ${o.status === 'matched'
+                    ? `<button onclick="closeMyLimitOrdersModal(); openCartDrawer();" class="px-3 py-1.5 rounded-full bg-[#234E38] text-white font-bold text-[11px]">Mở giỏ →</button>`
+                    : `<button onclick="cancelLimitOrder('${o.id}')" class="px-3 py-1.5 rounded-full bg-[#FAF7F2] hover:bg-[#FCF0EC] text-[#6E655F] hover:text-[#C84B31] border border-[#E8E0D5] font-semibold text-[11px]">Hủy</button>`
+                  }
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 14. ITEMIZED CUSTOMIZER STUDIO (REQUIREMENT #1)
+    // =========================================================================
+    const FLOWER_PARTS = {
+      stems: [
+        { id: 'f-juliet', name: 'Hồng Juliet nhập khẩu', unit: 'bông', price: 32000, tag: 'Cao cấp' },
+        { id: 'f-ecuador', name: 'Hồng Đỏ Ecuador', unit: 'bông', price: 35000, tag: 'Tặng Partner' },
+        { id: 'f-kemdau', name: 'Hồng Kem Dâu Đà Lạt', unit: 'bông', price: 18000, tag: 'Pastel' },
+        { id: 'f-tulip', name: 'Tulip Hà Lan', unit: 'cành', price: 35000, tag: 'Bán chạy' },
+        { id: 'f-maudon', name: 'Cúc Mẫu Đơn nhập', unit: 'cành', price: 48000, tag: 'Khai trương' },
+        { id: 'f-huongduong', name: 'Hướng Dương tươi', unit: 'bông', price: 16000, tag: 'Tặng Bạn bè' },
+        { id: 'f-camtucau', name: 'Cẩm Tú Cầu pastel', unit: 'bông', price: 45000, tag: 'Dịp lễ' },
+        { id: 'f-cuctana', name: 'Cụm Cúc Tana / Baby trắng', unit: 'cụm', price: 25000, tag: 'Hoa phụ' },
+        { id: 'f-labac', name: 'Lá Bạc / Khuynh Diệp nhập', unit: 'nhánh', price: 15000, tag: 'Lá đệm' }
+      ],
+      wraps: [
+        { id: 'w-kraft', name: 'Giấy Kraft tối giản + Nơ bố', price: 25000 },
+        { id: 'w-han', name: 'Giấy lụa Hàn Quốc nhiều lớp + Ruy băng satin', price: 45000 },
+        { id: 'w-binh', name: 'Bình thủy tinh / gốm mờ kèm nước dưỡng', price: 75000 },
+        { id: 'w-gio', name: 'Giỏ mây đan thủ công + Xốp giữ ẩm', price: 105000 }
+      ]
+    };
+
+    const CAKE_PARTS = {
+      sizes: [
+        { id: 's-12', name: 'Size 12cm Bento (2–4 người)', price: 140000 },
+        { id: 's-16', name: 'Size 16cm Tiêu chuẩn (6–8 người)', price: 240000 },
+        { id: 's-20', name: 'Size 20cm Tiệc lớn (10–14 người)', price: 360000 }
+      ],
+      sponges: [
+        { id: 'sp-vani', name: 'Cốt Vani Bơ Pháp mềm ẩm', price: 0 },
+        { id: 'sp-matcha', name: 'Cốt Trà xanh Matcha Uji Nhật', price: 35000 },
+        { id: 'sp-choco', name: 'Cốt Socola Bỉ 70% đậm vị', price: 30000 },
+        { id: 'sp-redvelvet', name: 'Cốt Red Velvet cacao nhẹ', price: 25000 }
+      ],
+      layers: [
+        { id: 'l-whip', name: 'Lớp kem Whipping tươi ít ngọt', unit: 'lớp', price: 30000 },
+        { id: 'l-dau', name: 'Lớp mứt Dâu Tây Đà Lạt tự nấu', unit: 'lớp', price: 45000 },
+        { id: 'l-mascarpone', name: 'Lớp kem Phô Mai Mascarpone Ý', unit: 'lớp', price: 50000 },
+        { id: 'l-chanhday', name: 'Lớp sốt Chanh Dây chua dịu', unit: 'lớp', price: 35000 }
+      ],
+      toppings: [
+        { id: 't-dau', name: 'Dâu tây tươi Đà Lạt', unit: 'trái', price: 6000 },
+        { id: 't-macaron', name: 'Bánh Macaron Pháp mini', unit: 'cái', price: 18000 },
+        { id: 't-choco', name: 'Bảng Socola viết chữ chúc mừng', unit: 'bảng', price: 20000 },
+        { id: 't-no', name: 'Nơ ruy băng & Nến xoắn thủ công', unit: 'bộ', price: 15000 },
+        { id: 't-vang', name: 'Vàng lá thực phẩm trang trí', unit: 'lát', price: 25000 }
+      ]
+    };
+
+    const custState = {
+      mode: 'flower',
+      flowerQty: { 'f-juliet': 5, 'f-kemdau': 3, 'f-cuctana': 1, 'f-labac': 2 },
+      flowerWrap: 'w-han',
+      cakeSize: 's-12',
+      cakeSponge: 'sp-vani',
+      cakeLayers: { 'l-whip': 1, 'l-dau': 1 },
+      cakeToppings: { 't-dau': 6, 't-choco': 1 },
+      note: ''
+    };
+
+    function openCustomizerModal(mode = 'flower') {
+      custState.mode = mode;
+      syncCustomizerShopDropdown();
+      updateCustomizerTabsUI();
+      renderCustomizerBody();
+      document.getElementById('customizerModal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function openCustomizerFromProduct(productId) {
+      const p = PRODUCTS.find(x => x.id === productId);
+      closeProductModal();
+      if (!p) { openCustomizerModal('flower'); return; }
+      const isCake = p.category === 'banh-kem' || p.category === 'banh-me';
+      openCustomizerModal(isCake ? 'cake' : 'flower');
+      showToast(`Đã mở Xưởng Tự Thiết Kế theo nhóm "${p.catLabel}" — Tùy chỉnh thoải mái từng chi tiết!`);
+    }
+
+    function closeCustomizerModal() {
+      document.getElementById('customizerModal').classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    function switchCustomizerMode(mode) {
+      custState.mode = mode;
+      syncCustomizerShopDropdown();
+      updateCustomizerTabsUI();
+      renderCustomizerBody();
+    }
+
+    function syncCustomizerShopDropdown() {
+      const sel = document.getElementById('custShopSelect');
+      const eligible = custState.mode === 'flower'
+        ? SHOPS.filter(s => s.id === 'nha-nang' || s.id === 'cuc-dai')
+        : SHOPS.filter(s => s.id === 'bo-lat' || s.id === 'me-nuong');
+      sel.innerHTML = eligible.map(s => `<option value="${s.id}">${s.name} (${getShopKm(s.id)} km)</option>`).join('');
+    }
+
+    function updateCustomizerTabsUI() {
+      const isF = custState.mode === 'flower';
+      document.getElementById('custTabFlower').className = `px-4 py-3 text-xs font-bold border-b-2 transition-colors ${isF ? 'border-[#C84B31] text-[#C84B31]' : 'border-transparent text-[#6E655F] hover:text-[#231F1D]'}`;
+      document.getElementById('custTabCake').className = `px-4 py-3 text-xs font-bold border-b-2 transition-colors ${!isF ? 'border-[#C84B31] text-[#C84B31]' : 'border-transparent text-[#6E655F] hover:text-[#231F1D]'}`;
+    }
+
+    function adjCustQty(group, id, delta) {
+      const map = group === 'flower' ? custState.flowerQty : (group === 'layer' ? custState.cakeLayers : custState.cakeToppings);
+      const maxVal = group === 'layer' ? 4 : 30;
+      const next = Math.max(0, Math.min(maxVal, (map[id] || 0) + delta));
+      if (next === 0) delete map[id];
+      else map[id] = next;
+      renderCustomizerBody();
+    }
+
+    function getCustomizerReceipt() {
+      const lines = [];
+      let rawSum = 0;
+      let packFee = 0;
+      let craftFee = 0;
+
+      if (custState.mode === 'flower') {
+        let totalStems = 0;
+        FLOWER_PARTS.stems.forEach(st => {
+          const q = custState.flowerQty[st.id] || 0;
+          if (q > 0) {
+            totalStems += q;
+            const sub = q * st.price;
+            rawSum += sub;
+            lines.push({ name: st.name, qty: q, unit: st.unit, unitPrice: st.price, sub });
+          }
+        });
+        const wrap = FLOWER_PARTS.wraps.find(w => w.id === custState.flowerWrap) || FLOWER_PARTS.wraps[0];
+        packFee = wrap.price;
+        craftFee = totalStems === 0 ? 0 : (totalStems >= 10 ? 70000 : 45000);
+        lines.push({ name: `Kiểu gói: ${wrap.name}`, qty: 1, unit: 'bộ', unitPrice: wrap.price, sub: wrap.price });
+        if (craftFee > 0) lines.push({ name: 'Công nghệ nhân bó & dưỡng gốc (cố định)', qty: 1, unit: 'lần', unitPrice: craftFee, sub: craftFee });
+      } else {
+        const sz = CAKE_PARTS.sizes.find(s => s.id === custState.cakeSize) || CAKE_PARTS.sizes[0];
+        const sp = CAKE_PARTS.sponges.find(s => s.id === custState.cakeSponge) || CAKE_PARTS.sponges[0];
+        rawSum += sz.price + sp.price;
+        lines.push({ name: `Cốt bánh: ${sz.name}`, qty: 1, unit: 'ổ', unitPrice: sz.price, sub: sz.price });
+        if (sp.price > 0) lines.push({ name: `Vị cốt: ${sp.name}`, qty: 1, unit: 'phần', unitPrice: sp.price, sub: sp.price });
+        CAKE_PARTS.layers.forEach(ly => {
+          const q = custState.cakeLayers[ly.id] || 0;
+          if (q > 0) {
+            const sub = q * ly.price;
+            rawSum += sub;
+            lines.push({ name: ly.name, qty: q, unit: ly.unit, unitPrice: ly.price, sub });
+          }
+        });
+        CAKE_PARTS.toppings.forEach(tp => {
+          const q = custState.cakeToppings[tp.id] || 0;
+          if (q > 0) {
+            const sub = q * tp.price;
+            rawSum += sub;
+            lines.push({ name: tp.name, qty: q, unit: tp.unit, unitPrice: tp.price, sub });
+          }
+        });
+        packFee = 20000;
+        craftFee = 35000;
+        lines.push({ name: 'Hộp bảo quản + Túi đá gel giữ lạnh', qty: 1, unit: 'bộ', unitPrice: packFee, sub: packFee });
+        lines.push({ name: 'Công nghệ nhân chà láng & trang trí', qty: 1, unit: 'lần', unitPrice: craftFee, sub: craftFee });
+      }
+
+      return { lines, rawSum, packFee, craftFee, total: rawSum + packFee + craftFee };
+    }
+
+    function renderCustomizerBody() {
+      const receipt = getCustomizerReceipt();
+      const body = document.getElementById('customizerBody');
+
+      const leftHtml = custState.mode === 'flower' ? `
+        <div class="space-y-4">
+          <div class="bg-white border border-[#E8E0D5] rounded-2xl p-4 space-y-3 shadow-sm">
+            <div class="flex items-center justify-between">
+              <h4 class="text-xs font-bold uppercase tracking-wider text-[#231F1D]">1. Chọn từng bông hoa &amp; lá phụ (Giá niêm yết từng cành)</h4>
+              <button onclick="custState.flowerQty={}; renderCustomizerBody();" class="text-[11px] font-semibold text-[#C84B31] hover:underline">Xóa chọn lại</button>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              ${FLOWER_PARTS.stems.map(st => {
+                const q = custState.flowerQty[st.id] || 0;
+                return `
+                  <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl border transition-all ${q > 0 ? 'border-[#C84B31]/50 bg-[#FCF0EC]/50' : 'border-[#E8E0D5] bg-[#FAF7F2]/60'}">
+                    <div class="min-w-0">
+                      <div class="text-xs font-bold text-[#231F1D] truncate">${st.name}</div>
+                      <div class="text-[11px] text-[#6E655F] tabular-nums"><strong class="text-[#C84B31]">${formatVND(st.price)}</strong> / ${st.unit}</div>
+                    </div>
+                    <div class="inline-flex items-center bg-white border border-[#E8E0D5] rounded-full p-0.5 shrink-0">
+                      <button onclick="adjCustQty('flower','${st.id}',-1)" class="w-6 h-6 rounded-full text-xs font-bold text-[#6E655F] hover:text-[#231F1D] hover:bg-[#FAF7F2]">-</button>
+                      <span class="px-2 text-xs font-bold tabular-nums">${q}</span>
+                      <button onclick="adjCustQty('flower','${st.id}',1)" class="w-6 h-6 rounded-full text-xs font-bold text-white bg-[#C84B31] hover:bg-[#AD3B23]">+</button>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+
+          <div class="bg-white border border-[#E8E0D5] rounded-2xl p-4 space-y-2.5 shadow-sm">
+            <h4 class="text-xs font-bold uppercase tracking-wider text-[#231F1D]">2. Chọn kiểu giấy gói / bình cắm</h4>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              ${FLOWER_PARTS.wraps.map(w => `
+                <label class="cursor-pointer flex items-center justify-between gap-2 p-3 rounded-xl border text-xs transition-all ${custState.flowerWrap === w.id ? 'border-[#234E38] bg-[#E9F3ED] font-bold' : 'border-[#E8E0D5] bg-[#FAF7F2]/60'}">
+                  <div class="flex items-center gap-2 min-w-0">
+                    <input type="radio" name="custWrap" ${custState.flowerWrap === w.id ? 'checked' : ''} onchange="custState.flowerWrap='${w.id}'; renderCustomizerBody();" class="accent-[#234E38]" />
+                    <span class="truncate">${w.name}</span>
+                  </div>
+                  <span class="text-[#234E38] font-bold tabular-nums shrink-0">${formatVND(w.price)}</span>
+                </label>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      ` : `
+        <div class="space-y-4">
+          <div class="bg-white border border-[#E8E0D5] rounded-2xl p-4 space-y-3 shadow-sm">
+            <h4 class="text-xs font-bold uppercase tracking-wider text-[#231F1D]">1. Chọn kích thước &amp; Vị cốt bánh</h4>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+              ${CAKE_PARTS.sizes.map(sz => `
+                <button onclick="custState.cakeSize='${sz.id}'; renderCustomizerBody();" class="p-3 rounded-xl border text-left text-xs transition-all ${custState.cakeSize === sz.id ? 'border-[#C84B31] bg-[#FCF0EC] ring-1 ring-[#C84B31]' : 'border-[#E8E0D5] bg-[#FAF7F2]/60'}">
+                  <div class="font-bold text-[#231F1D]">${sz.name}</div>
+                  <div class="text-[#C84B31] font-extrabold tabular-nums mt-0.5">${formatVND(sz.price)}</div>
+                </button>
+              `).join('')}
+            </div>
+            <div class="grid grid-cols-2 gap-2 pt-1">
+              ${CAKE_PARTS.sponges.map(sp => `
+                <button onclick="custState.cakeSponge='${sp.id}'; renderCustomizerBody();" class="p-2.5 rounded-xl border text-left text-xs flex items-center justify-between transition-all ${custState.cakeSponge === sp.id ? 'border-[#234E38] bg-[#E9F3ED] font-bold' : 'border-[#E8E0D5] bg-[#FAF7F2]/60'}">
+                  <span>${sp.name}</span>
+                  <span class="text-[#234E38] font-bold tabular-nums">${sp.price === 0 ? 'Bao gồm' : '+' + formatVND(sp.price)}</span>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="bg-white border border-[#E8E0D5] rounded-2xl p-4 space-y-2.5 shadow-sm">
+            <h4 class="text-xs font-bold uppercase tracking-wider text-[#231F1D]">2. Chọn từng lớp kem &amp; nhân mứt</h4>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              ${CAKE_PARTS.layers.map(ly => {
+                const q = custState.cakeLayers[ly.id] || 0;
+                return `
+                  <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl border ${q > 0 ? 'border-[#C84B31]/50 bg-[#FCF0EC]/50' : 'border-[#E8E0D5] bg-[#FAF7F2]/60'}">
+                    <div class="min-w-0">
+                      <div class="text-xs font-bold text-[#231F1D] truncate">${ly.name}</div>
+                      <div class="text-[11px] text-[#C84B31] font-bold tabular-nums">${formatVND(ly.price)} / ${ly.unit}</div>
+                    </div>
+                    <div class="inline-flex items-center bg-white border border-[#E8E0D5] rounded-full p-0.5 shrink-0">
+                      <button onclick="adjCustQty('layer','${ly.id}',-1)" class="w-6 h-6 rounded-full text-xs font-bold text-[#6E655F]">-</button>
+                      <span class="px-2 text-xs font-bold tabular-nums">${q}</span>
+                      <button onclick="adjCustQty('layer','${ly.id}',1)" class="w-6 h-6 rounded-full text-xs font-bold text-white bg-[#C84B31]">+</button>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+
+          <div class="bg-white border border-[#E8E0D5] rounded-2xl p-4 space-y-2.5 shadow-sm">
+            <h4 class="text-xs font-bold uppercase tracking-wider text-[#231F1D]">3. Chọn Topping trang trí từng món lẻ</h4>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              ${CAKE_PARTS.toppings.map(tp => {
+                const q = custState.cakeToppings[tp.id] || 0;
+                return `
+                  <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl border ${q > 0 ? 'border-[#C84B31]/50 bg-[#FCF0EC]/50' : 'border-[#E8E0D5] bg-[#FAF7F2]/60'}">
+                    <div class="min-w-0">
+                      <div class="text-xs font-bold text-[#231F1D] truncate">${tp.name}</div>
+                      <div class="text-[11px] text-[#C84B31] font-bold tabular-nums">${formatVND(tp.price)} / ${tp.unit}</div>
+                    </div>
+                    <div class="inline-flex items-center bg-white border border-[#E8E0D5] rounded-full p-0.5 shrink-0">
+                      <button onclick="adjCustQty('topping','${tp.id}',-1)" class="w-6 h-6 rounded-full text-xs font-bold text-[#6E655F]">-</button>
+                      <span class="px-2 text-xs font-bold tabular-nums">${q}</span>
+                      <button onclick="adjCustQty('topping','${tp.id}',1)" class="w-6 h-6 rounded-full text-xs font-bold text-white bg-[#C84B31]">+</button>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+
+      body.innerHTML = `
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-7">${leftHtml}</div>
+          <div class="lg:col-span-5">
+            <div class="bg-white border border-[#E8E0D5] rounded-2xl p-5 space-y-4 sticky top-20 shadow-soft text-xs">
+              <div class="flex items-center justify-between">
+                <h4 class="text-base font-serif font-bold text-[#231F1D]">Hóa đơn cấu thành minh bạch</h4>
+                <span class="px-2.5 py-0.5 rounded-full bg-[#E9F3ED] text-[#234E38] font-bold text-[10px]">Không phí ẩn</span>
+              </div>
+
+              <div class="divide-y divide-[#F4EFE6] max-h-60 overflow-y-auto pr-1">
+                ${receipt.lines.length ? receipt.lines.map(l => `
+                  <div class="py-2 flex items-start justify-between gap-2">
+                    <div class="min-w-0">
+                      <div class="font-semibold text-[#231F1D]">${l.name}</div>
+                      <div class="text-[10px] text-[#6E655F] tabular-nums">${l.qty} ${l.unit} × ${formatVND(l.unitPrice)}</div>
+                    </div>
+                    <span class="font-bold text-[#231F1D] tabular-nums shrink-0">${formatVND(l.sub)}</span>
+                  </div>
+                `).join('') : '<p class="py-6 text-center text-[#6E655F]">Hãy chọn ít nhất 1 bông hoa hoặc thành phần bên trái.</p>'}
+              </div>
+
+              <div>
+                <label class="block text-[11px] font-semibold text-[#6E655F] mb-1">Ghi chú phối màu / cách trang trí:</label>
+                <input id="custNoteInput" type="text" value="${custState.note.replace(/"/g, '&quot;')}" oninput="custState.note=this.value" placeholder="VD: Bó tròn gọn, tông pastel nhẹ nhàng..." class="w-full px-3 py-2 bg-[#FAF7F2] border border-[#E8E0D5] rounded-xl text-xs focus:outline-none focus:bg-white focus:border-[#C84B31]" />
+              </div>
+
+              <div class="pt-3 border-t border-[#E8E0D5] space-y-1.5">
+                <div class="flex justify-between text-[#6E655F]"><span>Nguyên liệu tươi đã chọn</span><span class="font-semibold text-[#231F1D] tabular-nums">${formatVND(receipt.rawSum)}</span></div>
+                <div class="flex justify-between text-[#6E655F]"><span>Bao bì / Bình &amp; Công nghệ nhân</span><span class="font-semibold text-[#231F1D] tabular-nums">${formatVND(receipt.packFee + receipt.craftFee)}</span></div>
+                <div class="flex justify-between items-baseline text-sm font-extrabold text-[#231F1D] pt-2 border-t border-[#F4EFE6]">
+                  <span>Tổng giá tự thiết kế</span>
+                  <span class="text-xl text-[#C84B31] tabular-nums">${formatVND(receipt.total)}</span>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-2 gap-2 pt-1">
+                <button onclick="addCustomizedToCart(false)" class="py-3 px-3 text-xs font-bold text-[#231F1D] bg-[#FAF7F2] hover:bg-[#F4EFE6] border border-[#231F1D] rounded-full transition-colors">
+                  + Thêm vào giỏ
+                </button>
+                <button onclick="addCustomizedToCart(true)" class="py-3 px-3 text-xs font-bold text-white bg-[#C84B31] hover:bg-[#AD3B23] rounded-full shadow-md shadow-[#C84B31]/20 transition-all">
+                  Thanh toán ngay
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function addCustomizedToCart(checkoutNow) {
+      const receipt = getCustomizerReceipt();
+      if (receipt.rawSum <= 0) {
+        showToast('Vui lòng chọn ít nhất 1 bông hoa hoặc lớp bánh trước khi đặt!');
+        return;
+      }
+      const shopId = document.getElementById('custShopSelect').value;
+      const shop = getShop(shopId);
+      const isFlower = custState.mode === 'flower';
+      const sku = (isFlower ? 'BN-DIY-FL-' : 'BN-DIY-CK-') + Math.floor(100 + Math.random() * 899);
+      const summaryParts = receipt.lines.slice(0, 4).map(l => `${l.qty}× ${l.name}`).join(', ');
+
+      state.cart.push({
+        id: 'diy-' + Date.now(),
+        sku,
+        name: isFlower ? `Bó Hoa Tự Thiết Kế (${shop.name})` : `Bánh Kem Tự Dựng Từng Lớp (${shop.name})`,
+        price: receipt.total,
+        shopId,
+        category: 'custom',
+        image: isFlower
+          ? 'https://images.unsplash.com/photo-1561181286-d3fee7d55364?auto=format&fit=crop&w=400&q=80'
+          : 'https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=400&q=80',
+        qty: 1,
+        isCustom: true,
+        maxStock: 1,
+        customSummary: summaryParts + (custState.note ? ` • Ghi chú: ${custState.note}` : '')
+      });
+
+      updateCartUI();
+      closeCustomizerModal();
+      if (checkoutNow) openCheckoutModal(true);
+      else showToast(`Đã thêm sản phẩm tự thiết kế (${formatVND(receipt.total)}) vào giỏ!`);
+    }
+
+    // =========================================================================
+    // 15. PARTNER SEASONAL DEMAND STATS & TIER CALCULATOR (REQUIREMENT #2)
+    // =========================================================================
+    const SEASONAL_DATA = {
+      all: {
+        title: 'Biểu đồ chỉ số nhu cầu 4 mùa tại TP.HCM (Chỉ số nền = 100)',
+        bars: [
+          { label: 'Q1 • Valentine & 8/3', floral: 98, cake: 72, pastry: 65, b2b: 60 },
+          { label: 'Q2 • Hè & Tốt nghiệp', floral: 78, cake: 80, pastry: 82, b2b: 70 },
+          { label: 'Q3 • Trung Thu & 20/10', floral: 94, cake: 76, pastry: 88, b2b: 85 },
+          { label: 'Q4 • Noel & Cuối năm', floral: 84, cake: 95, pastry: 92, b2b: 98 }
+        ],
+        insights: [
+          { k: 'Khung giờ vàng đặt đơn', v: '15:00 – 17:30 (chiếm 44% tổng đơn ngày)' },
+          { k: 'Tỷ lệ quay lại (Retention)', v: '62% khách mua bánh theo mẻ quay lại đặt hoa dịp lễ' },
+          { k: 'Đề xuất nhập nguyên liệu', v: 'Tăng 2.2× tồn kho Hồng Juliet/Tulip trước 14/2, 8/3 & 20/10' }
+        ]
+      },
+      q1: {
+        title: 'Mùa Cao Điểm Quý 1 — Valentine 14/2 & Quốc tế Phụ nữ 8/3',
+        bars: [
+          { label: 'Hoa Tặng Partner', floral: 100, cake: 68, pastry: 54, b2b: 58 },
+          { label: 'Combo Hoa + Bánh Bento', floral: 92, cake: 88, pastry: 62, b2b: 64 },
+          { label: 'Bánh Ngọt Quà Tặng', floral: 65, cake: 78, pastry: 74, b2b: 72 }
+        ],
+        insights: [
+          { k: 'Tăng trưởng đột biến', v: 'Hoa Hồng Ecuador & Tulip tăng +240% so với tuần thường' },
+          { k: 'Hành vi nổi bật', v: '71% khách nam chuộng tự chọn số bông & đặt trước 24h (cọc 50%)' },
+          { k: 'Gợi ý vận hành', v: 'Mở khung giờ cắm 07:30 & 14:00, gắn Giá Sàn Mù 80% để tối đa lợi nhuận' }
+        ]
+      },
+      q2: {
+        title: 'Mùa Hè & Lễ Tốt Nghiệp (Tháng 4 – Tháng 6)',
+        bars: [
+          { label: 'Hoa Hướng Dương / Cúc Tana', floral: 94, cake: 60, pastry: 72, b2b: 55 },
+          { label: 'Đồ Uống Thủ Công & Bánh Mát', floral: 58, cake: 76, pastry: 90, b2b: 68 },
+          { label: 'Bánh Kem Sinh Nhật', floral: 66, cake: 85, pastry: 70, b2b: 60 }
+        ],
+        insights: [
+          { k: 'Mặt hàng dẫn đầu', v: 'Bó Hướng Dương mini & Cold Brew Cam Vàng tăng +135%' },
+          { k: 'Nhóm khách chính', v: 'Sinh viên & nhóm bạn trẻ đặt giao nhanh tới trường/quán cà phê' },
+          { k: 'Gợi ý vận hành', v: 'Đẩy mạnh combo dưới 200.000đ và bật Sàn Trượt Giá cho mẻ bánh chiều' }
+        ]
+      },
+      q3: {
+        title: 'Mùa Trung Thu & Ngày Phụ Nữ Việt Nam 20/10',
+        bars: [
+          { label: 'Hoa Nghệ Thuật 20/10', floral: 96, cake: 70, pastry: 75, b2b: 90 },
+          { label: 'Hộp Quà Bánh Thủ Công', floral: 70, cake: 82, pastry: 95, b2b: 92 },
+          { label: 'Tiệc Trà Văn Phòng B2B', floral: 74, cake: 68, pastry: 86, b2b: 96 }
+        ],
+        insights: [
+          { k: 'Đơn hàng doanh nghiệp (B2B)', v: 'Tăng +185% nhu cầu xuất hóa đơn VAT tập trung cho quà 20/10' },
+          { k: 'Xu hướng bao bì', v: 'Khách ưu tiên hộp quà có sẵn thiệp viết tay & giá cấu thành minh bạch' },
+          { k: 'Gợi ý vận hành', v: 'Kích hoạt Hợp đồng điện tử B2B trước 3 tuần để nhận phân bổ đơn lớn' }
+        ]
+      },
+      q4: {
+        title: 'Mùa Lễ Hội Giáng Sinh & Tổng Kết Cuối Năm (Tháng 11 – 12)',
+        bars: [
+          { label: 'Bánh Kem Thiết Kế & Tart Lễ', floral: 75, cake: 98, pastry: 95, b2b: 94 },
+          { label: 'Set Trà Chiều & Quà Đối Tác', floral: 82, cake: 86, pastry: 92, b2b: 100 },
+          { label: 'Hoa Bình / Giỏ Chúc Mừng', floral: 88, cake: 72, pastry: 68, b2b: 92 }
+        ],
+        insights: [
+          { k: 'Giá trị đơn trung bình (AOV)', v: 'Đạt đỉnh năm (~615.000đ/đơn) nhờ combo bánh lễ + hoa bình' },
+          { k: 'Điểm nghẽn cần lưu ý', v: 'Tỷ lệ đặt trước tăng 3×; nên giới hạn số lượng từng khung giờ ra lò' },
+          { k: 'Gợi ý vận hành', v: 'Mở rộng mẻ nướng 15:30 và chuẩn bị set 6 bánh Tart/Choux chia sẻ văn phòng' }
+        ]
+      }
+    };
+
+    function renderSeasonalStats(seasonKey) {
+      document.querySelectorAll('.season-btn').forEach(btn => {
+        const active = btn.dataset.season === seasonKey;
+        btn.className = active
+          ? 'season-btn px-3 py-1.5 rounded-full text-[11px] font-bold bg-[#231F1D] text-white'
+          : 'season-btn px-3 py-1.5 rounded-full text-[11px] font-semibold bg-[#FAF7F2] text-[#6E655F] border border-[#E8E0D5] hover:text-[#231F1D]';
+      });
+
+      const data = SEASONAL_DATA[seasonKey] || SEASONAL_DATA.all;
+      document.getElementById('seasonalStatsBody').innerHTML = `
+        <div class="text-xs font-bold text-[#231F1D]">${data.title}</div>
+        <div class="flex flex-wrap gap-3 text-[11px] text-[#6E655F]">
+          <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-[#C84B31]"></span>Hoa dịp lễ &amp; Partner</span>
+          <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-[#234E38]"></span>Bánh kem thiết kế</span>
+          <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-[#B86B14]"></span>Bánh ra lò theo mẻ</span>
+          <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-[#231F1D]"></span>Đơn doanh nghiệp B2B</span>
+        </div>
+
+        <div class="space-y-3 bg-[#FAF7F2] border border-[#E8E0D5] rounded-xl p-4">
+          ${data.bars.map(b => `
+            <div class="space-y-1.5">
+              <div class="flex justify-between text-[11px] font-bold text-[#231F1D]">
+                <span>${b.label}</span>
+                <span class="font-mono text-[#6E655F] tabular-nums">Hoa ${b.floral} • Bánh kem ${b.cake} • Bánh mẻ ${b.pastry} • B2B ${b.b2b}</span>
+              </div>
+              <div class="grid grid-cols-4 gap-1.5">
+                <div class="h-2.5 bg-white rounded-full overflow-hidden border border-[#E8E0D5]"><div class="h-full bg-[#C84B31] rounded-full" style="width:${b.floral}%"></div></div>
+                <div class="h-2.5 bg-white rounded-full overflow-hidden border border-[#E8E0D5]"><div class="h-full bg-[#234E38] rounded-full" style="width:${b.cake}%"></div></div>
+                <div class="h-2.5 bg-white rounded-full overflow-hidden border border-[#E8E0D5]"><div class="h-full bg-[#B86B14] rounded-full" style="width:${b.pastry}%"></div></div>
+                <div class="h-2.5 bg-white rounded-full overflow-hidden border border-[#E8E0D5]"><div class="h-full bg-[#231F1D] rounded-full" style="width:${b.b2b}%"></div></div>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+          ${data.insights.map(ins => `
+            <div class="p-3 bg-[#FAF7F2] border border-[#E8E0D5] rounded-xl space-y-1">
+              <div class="text-[10px] font-bold uppercase tracking-wider text-[#234E38]">${ins.k}</div>
+              <div class="text-[11.5px] font-semibold text-[#231F1D] leading-snug">${ins.v}</div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function updatePartnerCalculator() {
+      const months = Number(document.getElementById('calcMonths').value);
+      const orders = Number(document.getElementById('calcOrders').value);
+      const newCust = Number(document.getElementById('calcNewCust').value);
+
+      document.getElementById('calcMonthsVal').textContent = `${months} tháng`;
+      document.getElementById('calcOrdersVal').textContent = `${orders} đơn`;
+      document.getElementById('calcNewCustVal').textContent = `${newCust} khách`;
+
+      let tier = 'Hạng Khởi Hành';
+      let fee = 12.0;
+      let perks = 'Gian hàng tiêu chuẩn & Bảo vệ chống bom hàng';
+
+      if (months >= 12 || orders >= 400 || newCust >= 250) {
+        tier = 'Hạng Chiến Lược';
+        fee = 5.5;
+        perks = 'Miễn phí banner 14/2–8/3–20/10 • Ưu tiên đơn B2B • Tài trợ 50% bao bì giữ nhiệt';
+      } else if (months >= 3 || orders >= 150 || newCust >= 80) {
+        tier = 'Hạng Đồng Hành';
+        fee = 8.5;
+        perks = 'Tặng gói quay video 12s/ảnh quầy hàng tháng • Đẩy Top 3km • Báo cáo nhu cầu theo giờ';
+      }
+
+      const estRevenue = orders * 260000;
+      const savedPerMonth = Math.round(estRevenue * ((12.0 - fee) / 100));
+
+      document.getElementById('partnerCalcResult').innerHTML = `
+        <div>
+          <div class="text-[10px] font-bold uppercase text-[#6E655F]">Hạng đối tác đạt được</div>
+          <div class="text-sm font-extrabold text-[#234E38] mt-0.5">${tier} — Phí sàn ${fee}%</div>
+        </div>
+        <div>
+          <div class="text-[10px] font-bold uppercase text-[#6E655F]">Ước tính tiết kiệm phí sàn / tháng</div>
+          <div class="text-sm font-extrabold text-[#C84B31] tabular-nums mt-0.5">${formatVND(savedPerMonth)} <span class="text-[10px] font-normal text-[#6E655F]">(so với 12%)</span></div>
+        </div>
+        <div>
+          <div class="text-[10px] font-bold uppercase text-[#6E655F]">Giá trị bổ sung mở khóa</div>
+          <div class="text-[11px] font-semibold text-[#231F1D] mt-0.5 leading-snug">${perks}</div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 16. INITIALIZE APPLICATION
     // =========================================================================
     window.onload = function () {
+      PRODUCTS.forEach(p => initProductEnhancements(p));
       renderQuickShops();
       renderFeed();
       updateCartUI();
+      updateLimitOrderBadges();
+      startFreshnessDecayEngine();
     };
   </script>
 </body>
